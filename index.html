@@ -237,6 +237,21 @@ textarea.field{min-height:88px;resize:vertical}
 .pm{display:flex;gap:4px;flex:none}
 .pm i{font-style:normal;font-size:11px;font-weight:700;min-width:26px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;box-sizing:border-box;color:var(--muted)}
 .pm i.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.topbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:12px;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));background:var(--bg);border-bottom:1px solid var(--line);max-width:640px;margin:0 auto}
+.mbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--accent);font:inherit;font-weight:600}
+.mbtn svg,.mitem svg,.moit svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mtitle{font-family:var(--serif);font-size:18px;color:var(--accent)}
+.mveil{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.mdrawer{position:fixed;top:0;bottom:0;left:0;width:84%;max-width:330px;background:var(--surface);border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .22s;z-index:21;padding:12px 10px 24px;overflow-y:auto}
+.mopen .mveil{opacity:1;pointer-events:auto}.mopen .mdrawer{transform:none}
+.mdh{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 8px;font-family:var(--serif);font-size:20px;color:var(--accent)}
+.mgrp{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:14px 10px 4px}
+.mitem{display:flex;align-items:center;gap:14px;width:100%;min-height:48px;padding:0 10px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;font-size:16px;text-align:left}
+.mitem svg{color:var(--gold-ink)}.mitem.on{background:var(--soft)}
+.moig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.moit{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:116px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;text-align:left}
+.moit svg{width:28px;height:28px;color:var(--gold-ink);margin-bottom:4px}.moit b{font-weight:600}.moit span{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.mveil,.mdrawer{transition:none}}
 .tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
 .tabbar-in{display:grid;grid-template-columns:repeat(6,1fr);width:100%;max-width:520px;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;padding:6px 0;border:0;background:none;color:var(--muted);font-size:10px;font-weight:500;min-width:0;white-space:nowrap}
@@ -268,6 +283,9 @@ textarea.field{min-height:88px;resize:vertical}
 .dcnt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}.dcnt b{width:100%;font-size:14px}.dcnt small{width:100%;color:var(--muted,#777);font-size:12px}.dcbtn{min-width:120px;min-height:52px;padding:10px 18px;border-radius:26px;border:2px solid var(--accent);background:transparent;color:var(--ink);font:inherit;font-size:18px;font-weight:700;cursor:pointer}.dcbtn:active{transform:scale(.97)}.dcbtn.full{background:#2e7d5b;border-color:#2e7d5b;color:#fff}
 </style>
 
+<div class="topbar"><button class="mbtn" id="mbtn" aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><span class="mtitle">Lumière du jour</span></div>
+<div class="mveil" id="mveil"></div>
+<nav class="mdrawer" id="mdrawer" aria-label="Menu principal"></nav>
 <main class="app" id="app"></main>
 
 <nav class="tabbar" aria-label="Navigation">
@@ -686,7 +704,7 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.
 var S=load()||defaults();
 function applyPalette(){try{document.documentElement.setAttribute('data-palette',S.palette||'creme');document.documentElement.setAttribute('data-mode',S.mode||'auto')}catch(e){}}
 applyPalette();
-var V={tab:'today',date:todayKey(),today:todayKey(),del:null,exp:'',msg:'',imp:'',open:null,dsub:'lib',msub:'cal',cwhen:'any',nopen:null,mg:null,pn:null,qdays:0,qpp:0,qram:false,qmsg:'',skind:'argent',smsg:'',sx:0};
+var V={dets:{},tab:'today',date:todayKey(),today:todayKey(),del:null,exp:'',msg:'',imp:'',open:null,dsub:'lib',msub:'cal',cwhen:'any',nopen:null,mg:null,pn:null,qdays:0,qpp:0,qram:false,qmsg:'',skind:'argent',smsg:'',sx:0};
 
 function peek(k){return S.days[k]||null}
 function W(k){if(!S.days[k])S.days[k]=normDay({});return S.days[k]}
@@ -971,28 +989,43 @@ function brandLine(){return '<div class="brand"><span class="brand-n">Lumière d
 function welcomeHidden(){try{return localStorage.getItem('ldj_welcome_hide')==='1'}catch(e){return false}}
 function welcomeCard(){
   if(welcomeHidden()||V.date!==todayKey())return '';
-  return '<section class="card remind"><h2 style="margin:0 0 6px">Bienvenue dans Lumière du jour</h2><p class="muted" style="margin:0 0 10px">Votre coin à vous, pour tout noter et garder au même endroit votre rituel de chaque jour. Voici à quoi servent les boutons en bas de l’écran :</p><div class="muted" style="margin:0 0 12px;line-height:1.55"><div><b>Accueil</b> : votre journée (prières, habitudes, gratitude).</div><div><b>Coran</b> : votre plan de lecture et vos notes.</div><div><b>Invocations</b> : la bibliothèque et les Noms d’Allah.</div><div><b>Jeûne</b> : vos jours de jeûne et le Ramadan.</div><div><b>Sadaqa</b> : ce que vous donnez et vos projets de foi.</div><div><b>Plus</b> : Agenda, Planning, Notes, Bilan, Habitudes, Progrès, Réglages et Aide.</div></div><button class="btn" data-a="goto" data-t="more" data-s="help" style="width:100%">Comment utiliser l’appli ?</button><div class="remb" style="margin-top:8px"><span></span><button class="link" data-a="welcome-hide" style="margin-top:0">Je connais, masquer</button></div></section>';
+  return '<section class="card remind"><h2 style="margin:0 0 6px">Bienvenue dans Lumière du jour</h2><p class="muted" style="margin:0 0 10px">Votre coin à vous, pour tout noter et garder au même endroit votre rituel de chaque jour. En haut à gauche, le bouton <b>Menu</b> ouvre toutes les rubriques. En bas, voici à quoi servent les boutons :</p><div class="muted" style="margin:0 0 12px;line-height:1.55"><div><b>Accueil</b> : votre journée (prières, habitudes, gratitude).</div><div><b>Coran</b> : votre plan de lecture et vos notes.</div><div><b>Invocations</b> : la bibliothèque et les Noms d’Allah.</div><div><b>Jeûne</b> : vos jours de jeûne et le Ramadan.</div><div><b>Sadaqa</b> : ce que vous donnez et vos projets de foi.</div><div><b>Plus</b> : Agenda, Planning, Notes, Bilan, Habitudes, Progrès, Réglages et Aide.</div></div><button class="btn" data-a="goto" data-t="more" data-s="help" style="width:100%">Comment utiliser l’appli ?</button><div class="remb" style="margin-top:8px"><span></span><button class="link" data-a="welcome-hide" style="margin-top:0">Je connais, masquer</button></div></section>';
 }
 function viewToday(){
   var d=view(V.date),s=score(V.date),dc=duaCount(V.date),h='';
-  h+=banner()+brandLine()+header()+welcomeCard()+remindCard();
+  h+=banner()+header()+welcomeCard()+remindCard();
   h+='<section class="card score"><div class="ring-wrap">'+ring(s.pct)+'<div class="ring-num" id="scoreNum">'+s.done+'/'+s.total+'</div></div><div><div class="score-title">Ma journée</div><div class="muted" id="scoreMsg">'+scoreText(s.pct)+'</div></div></section>';
   h+=ptCard();
-  h+=quickCard();
   h+=ramCard();
   var yb=(V.date===todayKey()&&peek(addDays(V.date,-1)))?peek(addDays(V.date,-1)).bilan.better.trim():'';
   if(yb)h+='<section class="card"><h2>Mon effort du jour</h2><p class="fr" style="margin:0">'+esc(yb)+'</p></section>';
-  h+='<section class="card"><h2>À ne pas oublier aujourd’hui</h2><p class="muted" style="margin:0 0 10px">'+dc.n+' sur '+dc.t+' invocations dites</p>'+duaRows(V.date)+fastLine()+'</section>';
-  h+=taskCard();
-  h+='<section class="card"><h2>Mon intention du jour</h2><input id="niyya" class="field" dir="auto" type="text" maxlength="1000" data-f="niyya" placeholder="Aujourd’hui, j’ai l’intention de…" value="'+esc(d.niyya)+'"><div class="chips">'+INTENT_IDEAS.map(function(t){return '<button class="chip" data-a="intent" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div></section>';
+  h+='<section class="card"><h2>À ne pas oublier aujourd’hui</h2><p class="muted" style="margin:0 0 10px">'+dc.n+' sur '+dc.t+' invocations dites</p><button class="btn ghost" style="width:100%" data-a="dtog" data-k="dua" aria-expanded="'+(!!V.dets.dua)+'">'+(V.dets.dua?'Masquer la liste':'Voir la liste')+'</button>'+(V.dets.dua?duaRows(V.date):'')+fastLine()+'</section>';
   h+='<section class="card"><h2>Mes prières</h2><div class="prayers">'+PRAYERS.map(function(p){var on=!!d.prayers[p[0]];return '<button class="pray'+(on?' on':'')+'" data-a="pray" data-id="'+p[0]+'" aria-pressed="'+on+'"><span class="dot"></span><span>'+p[1]+'</span></button>'}).join('')+'</div>'+
-    guideChips()+rawatibHtml(d)+'<div class="sub">Prières en plus</div><div class="chips" style="margin-top:0">'+SUNNA.concat(S.extraPrayers.map(function(x){return [x.id,x.name]})).map(function(p){var on=!!d.sunna[p[0]];return '<button class="chip'+(on?' on':'')+'" data-a="sunna" data-id="'+p[0]+'" aria-pressed="'+on+'">'+p[1]+'</button>'}).join('')+'</div>'+mgrHtml('prayer',false,'Nom de la prière')+'</section>';
-  h+=feelCard(d);
+    '<button class="link" data-a="dtog" data-k="pp" aria-expanded="'+(!!V.dets.pp)+'">'+(V.dets.pp?'Masquer les prières en plus et le guide':'Prières en plus, guide et suivi')+'</button>'+(!V.dets.pp?'</section>':
+    guideChips()+rawatibHtml(d)+'<div class="sub">Prières en plus</div><div class="chips" style="margin-top:0">'+SUNNA.concat(S.extraPrayers.map(function(x){return [x.id,x.name]})).map(function(p){var on=!!d.sunna[p[0]];return '<button class="chip'+(on?' on':'')+'" data-a="sunna" data-id="'+p[0]+'" aria-pressed="'+on+'">'+p[1]+'</button>'}).join('')+'</div>'+mgrHtml('prayer',false,'Nom de la prière')+'</section>');
+  h+='<section class="card"><h2>Aller plus loin</h2><div class="chips" style="margin:0"><button class="chip" data-a="nav" data-t="moi" data-s="ecrire">Écrire à Allah</button><button class="chip" data-a="nav" data-t="moi" data-s="dhikr">Dhikr</button><button class="chip" data-a="nav" data-t="moi" data-s="habits">Mes habitudes</button><button class="chip" data-a="nav" data-t="moi" data-s="taches">Mes tâches</button><button class="chip" data-a="nav" data-t="moi" data-s="hub">Moi</button></div></section>';
+  return h;
+}
+function intentionCard(d){
+  var h='';
+  h+='<section class="card"><h2>Mon intention du jour</h2><input id="niyya" class="field" dir="auto" type="text" maxlength="1000" data-f="niyya" placeholder="Aujourd’hui, j’ai l’intention de…" value="'+esc(d.niyya)+'"><div class="chips">'+INTENT_IDEAS.map(function(t){return '<button class="chip" data-a="intent" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div></section>';
+  return h;
+}
+function habitsCard(d){
+  var h='';
   h+='<section class="card"><h2>Mes habitudes</h2>';
   if(S.habits.length){h+=S.habits.map(function(x){var on=!!d.habits[x.id];return '<button class="row'+(on?' on':'')+'" data-a="habit" data-id="'+esc(x.id)+'" aria-pressed="'+on+'"><span class="box"></span><span>'+esc(x.name)+'</span></button>'}).join('')}
   else{h+='<p class="muted" style="margin:0">Ajoutez votre première habitude dans Plus, puis Habitudes.</p>'}
   h+='</section>';
+  return h;
+}
+function dhikrCard(d){
+  var h='';
   h+='<section class="card"><h2>Dhikr</h2><div class="dhikr">'+dhList().map(function(p){var n=d.dhikr[p.id]||0;return '<button class="tasbih'+(n>=p.goal?' full':'')+'" data-a="dhikr" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name)+' : '+n+' sur '+p.goal+'"><span class="bead" aria-hidden="true"></span><span class="t-name" dir="auto">'+esc(p.name)+'</span><span class="t-n" id="dh-'+esc(p.id)+'">'+n+'</span><span class="t-goal">sur '+p.goal+'</span></button>'}).join('')+'</div><button class="link" data-a="dhikr-reset">Remettre à zéro</button>'+mgrHtml('dhikr',true,'Nom du dhikr')+'</section>';
+  return h;
+}
+function gratitudeCard(d){
+  var h='';
   h+='<section class="card"><h2>Ma gratitude</h2><div class="stack">'+d.gratitude.map(function(g,i){return '<input class="field" dir="auto" type="text" data-f="grat" data-i="'+i+'" aria-label="Gratitude '+(i+1)+'" placeholder="Alhamdulillah pour…" value="'+esc(g)+'">'}).join('')+'</div>'+(d.gratitude.length<20?'<button class="link" data-a="grat-add">Ajouter une ligne</button>':'')+'</section>';
   return h;
 }
@@ -1230,7 +1263,7 @@ function viewFast(){
     '<button class="row'+(d.fast==='missed'?' on':'')+'" data-a="fast" data-v="missed"'+(f.ban?' disabled':'')+' aria-pressed="'+(d.fast==='missed')+'"><span class="box"></span><span>Je n’ai pas jeûné (jour à rattraper)</span></button>'+(d.fast==='missed'?'<p class="muted" style="margin:4px 0 0;font-size:13px">Pourquoi ? (pour vous rappeler)</p>'+whyChips(d):'')+
     '<button class="row'+(d.fast==='qada'?' on':'')+'" data-a="fast" data-v="qada"'+(f.ban?' disabled':'')+' aria-pressed="'+(d.fast==='qada')+'" style="margin-bottom:0"><span class="box"></span><span>Jour de rattrapage de Ramadan</span></button></section>';
   var nx=nextRec();
-  out+='<section class="card"><h2>Les jours blancs</h2><p class="muted" style="margin:0 0 10px">Ce sont les <b>13, 14 et 15</b> de chaque mois du calendrier hégirien. On les appelle « blancs » parce que les nuits sont éclairées par la pleine lune. Jeûner trois jours par mois est une sunna recommandée.</p><details class="hp-q"><summary>Ce que dit le Prophète ﷺ</summary><div><p style="margin:0 0 8px"><b>Trois jours par mois (hadith authentique, Boukhari 1981).</b> Abou Hourayra a rapporté que son ami, le Prophète ﷺ, lui a recommandé trois choses : jeûner trois jours chaque mois, prier deux rak’at du Duha, et prier le Witr avant de dormir.</p><p style="margin:0"><b>Les 13, 14 et 15 (hadith hasan, Tirmidhi 761 et Nasaï 2424).</b> Le Prophète ﷺ a dit à Abou Dharr : « Si tu jeûnes trois jours du mois, jeûne les 13, 14 et 15. » Ce hadith est jugé <i>hasan</i> (bon), pas <i>sahih</i> : je vous le précise pour être honnête.</p></div></details><details class="hp-q"><summary>Comment les repérer dans l’appli</summary><div>Dans l’Agenda et dans « Prochains jours conseillés » ci-dessous, ils apparaissent sous le nom « Jours blancs ». La date hégirienne est calculée : elle peut varier d’un jour selon l’observation de la lune dans votre pays.</div></details></section>';
+  out+='<section class="card" id="jb"><h2>Les jours blancs</h2><p class="muted" style="margin:0 0 10px">Ce sont les <b>13, 14 et 15</b> de chaque mois du calendrier hégirien. On les appelle « blancs » parce que les nuits sont éclairées par la pleine lune. Jeûner trois jours par mois est une sunna recommandée.</p><details class="hp-q"><summary>Ce que dit le Prophète ﷺ</summary><div><p style="margin:0 0 8px"><b>Trois jours par mois (hadith authentique, Boukhari 1981).</b> Abou Hourayra a rapporté que son ami, le Prophète ﷺ, lui a recommandé trois choses : jeûner trois jours chaque mois, prier deux rak’at du Duha, et prier le Witr avant de dormir.</p><p style="margin:0"><b>Les 13, 14 et 15 (hadith hasan, Tirmidhi 761 et Nasaï 2424).</b> Le Prophète ﷺ a dit à Abou Dharr : « Si tu jeûnes trois jours du mois, jeûne les 13, 14 et 15. » Ce hadith est jugé <i>hasan</i> (bon), pas <i>sahih</i> : je vous le précise pour être honnête.</p></div></details><details class="hp-q"><summary>Comment les repérer dans l’appli</summary><div>Dans l’Agenda et dans « Prochains jours conseillés » ci-dessous, ils apparaissent sous le nom « Jours blancs ». La date hégirienne est calculée : elle peut varier d’un jour selon l’observation de la lune dans votre pays.</div></details></section>';
   out+='<section class="card"><h2>Prochains jours conseillés</h2>';
   if(!nx.length)out+='<p class="muted" style="margin:0">Aucun jour conseillé dans les 75 prochains jours.</p>';
   else out+=nx.map(function(n){return '<div class="up"><div>'+esc(frShort(n.k))+'<small>'+esc(n.f.labels.join(' · '))+(hijriStr(n.k)?' · '+esc(hijriStr(n.k)):'')+'</small></div><div class="when">'+when(n.i)+'</div></div>'}).join('');
@@ -1948,8 +1981,25 @@ function viewGuide(){
 function guideChips(){
   return '<div class="sub">Guide de la prière</div><div class="chips" style="margin-top:0"><button class="chip" data-a="gopen" data-v="five">Les 5 prières</button><button class="chip" data-a="gopen" data-v="extra">Prières en plus</button><button class="chip" data-a="gopen" data-v="night">La nuit</button><button class="chip" data-a="gopen" data-v="istikhara">Prière de consultation</button><button class="chip" data-a="gopen" data-v="wudu">Ablution</button><button class="chip" data-a="gopen" data-v="dry">Ablutions sèches</button><button class="chip" data-a="gopen" data-v="ghusl">Bain rituel</button><button class="chip" data-a="gopen" data-v="women">Femme indisposée</button></div>';
 }
+function moiTile(t,s,l,sub,ic){return '<button class="moit" data-a="nav" data-t="'+t+'" data-s="'+s+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+MIC[ic]+'</svg><b>'+l+'</b><span>'+sub+'</span></button>'}
+function viewMoi(){
+  var sub=V.moi||'hub',d=view(V.date),h=banner();
+  var T={ecrire:'Écrire à Allah',dhikr:'Dhikr',habits:'Mes habitudes',taches:'Mes tâches'};
+  if(sub==='hub'){
+    h+=plain('Moi','Un espace rien que pour vous.');
+    h+='<div class="moig">'+moiTile('moi','ecrire','Écrire à Allah','Intention, ressenti, gratitude','ecrire')+moiTile('more','notes','Mes notes','Tout ce que vous gardez','notes')+moiTile('guide','women','Quand je suis indisposée','Ce que je peux faire','femme')+moiTile('fast','','Mes jours à rattraper','Jeûne et rattrapage','fast')+moiTile('moi','dhikr','Dhikr','Un compteur à vous','dhikr')+moiTile('moi','habits','Mes habitudes','Chaque jour','habits')+moiTile('moi','taches','Mes tâches','À ne pas oublier','taches')+moiTile('sadaqa','mine','Ma sadaqa','Ce que je donne','sadaqa')+'</div>';
+    return h;
+  }
+  h+='<div class="gd-top"><button class="btn ghost gd-back" data-a="nav" data-t="moi" data-s="hub">← Moi</button></div>'+plain(T[sub]||'Moi','');
+  if(sub==='ecrire')h+=intentionCard(d)+feelCard(d)+gratitudeCard(d);
+  else if(sub==='dhikr')h+=dhikrCard(d);
+  else if(sub==='habits')h+=habitsCard(d);
+  else if(sub==='taches')h+=taskCard();
+  return h;
+}
+var MIC={ecrire:'<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/>',notes:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',femme:'<circle cx="12" cy="9" r="3"/><path d="M12 12v9M9 17c1.5 0 3-1 3-2.5M15 17c-1.5 0-3-1-3-2.5"/>',fast:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',dhikr:'<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/>',habits:'<path d="M5 12l4 4 10-10"/>',taches:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',sadaqa:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'};
 function render(){
-  var v={today:viewToday,quran:viewQuran,duas:viewDuas,fast:viewFast,sadaqa:viewSadaqa,more:viewMore,guide:viewGuide}[V.tab]();
+  var v={today:viewToday,quran:viewQuran,duas:viewDuas,fast:viewFast,sadaqa:viewSadaqa,more:viewMore,guide:viewGuide,moi:viewMoi}[V.tab]();
   app.innerHTML=v;
   Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){
     var on=b.dataset.tab===(V.tab==='guide'?'today':V.tab);b.classList.toggle('on',on);
@@ -1963,6 +2013,44 @@ function render(){
 }
 
 /* ---------- Actions ---------- */
+var MENU=[
+ ['Principal'],
+ ['Accueil','sun','today'],['Coran','book','quran','plan'],['Invocations','star2','duas','lib'],['Noms d’Allah','star','duas','noms'],['Jeûne','clock','fast'],['Jours blancs','moon','fast','','jb'],['Sadaqa','heart','sadaqa','mine'],
+ ['Moi'],
+ ['Écrire à Allah','pen','moi','ecrire'],['Moi (mon espace)','user','moi','hub'],['Quand je suis indisposée','flower','guide','women'],['Dhikr','beads','moi','dhikr'],['Mes habitudes','check','moi','habits'],['Mes tâches','list','moi','taches'],
+ ['Prière'],
+ ['Guide de la prière','compass','guide','five'],
+ ['Organisation'],
+ ['Agenda','cal','more','cal'],['Mes notes','notes','more','notes'],['Bilan du soir','chart','more','bilan'],['Mes progrès','chart','more','progress'],['Réglages','gear','more','settings'],['Aide','help','more','help']
+];
+var MENU_IC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>',book:'<path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13"/>',star2:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',star:'<path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',pen:MIC.ecrire,user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',flower:MIC.femme,beads:MIC.dhikr,check:MIC.habits,list:MIC.taches,compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',notes:MIC.notes,chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 .900-1 1.700M12 17h.01"/>'};
+function navTo(t,s,anc){
+  V.del=null;V.msg='';V.tab=t;
+  if(t==='more'&&s)V.msub=s;else if(t==='quran'&&s)V.qsub=s;else if(t==='duas'&&s)V.dsub=s;else if(t==='sadaqa'&&s){V.ssub=s;V.jar=''}else if(t==='guide'&&s)V.gsub=s;else if(t==='moi')V.moi=s||'hub';
+  if(t==='more'&&s==='cal')calInit();
+  closeDrawer();render();
+  var e=anc?document.getElementById(anc):null;
+  if(e&&e.scrollIntoView)e.scrollIntoView();else window.scrollTo(0,0);
+}
+function drawerHtml(){
+  var h='<div class="mdh"><b>Menu</b><button class="mbtn" id="mclose" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+  MENU.forEach(function(m){
+    if(m.length===1){h+='<div class="mgrp">'+m[0]+'</div>';return}
+    var cur=(V.tab===m[2]&&(m[2]!=='moi'||(V.moi||'hub')===m[3]));
+    h+='<button class="mitem'+(cur&&!m[4]?' on':'')+'" data-a="nav" data-t="'+m[2]+'" data-s="'+(m[3]||'')+'" data-anc="'+(m[4]||'')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+MENU_IC[m[1]]+'</svg>'+m[0]+'</button>';
+  });
+  return h;
+}
+function openDrawer(){var d=document.getElementById('mdrawer');d.innerHTML=drawerHtml();document.body.classList.add('mopen');document.getElementById('mbtn').setAttribute('aria-expanded','true')}
+function closeDrawer(){document.body.classList.remove('mopen');var b=document.getElementById('mbtn');if(b)b.setAttribute('aria-expanded','false')}
+document.getElementById('mbtn').addEventListener('click',openDrawer);
+document.getElementById('mveil').addEventListener('click',closeDrawer);
+document.getElementById('mdrawer').addEventListener('click',function(e){
+  if(e.target.closest('#mclose')){closeDrawer();return}
+  var b=e.target.closest('[data-a="nav"]');if(b)navTo(b.dataset.t,b.dataset.s,b.dataset.anc);
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer()});
+
 document.querySelector('.tabbar').addEventListener('click',function(e){
   var b=e.target.closest('.tab');if(!b)return;
   V.tab=b.dataset.tab;V.del=null;V.msg='';render();window.scrollTo(0,0);
@@ -1987,6 +2075,8 @@ app.addEventListener('click',function(e){
   else if(a==='flip'){t.classList.toggle('flipped');t.setAttribute('aria-pressed',t.classList.contains('flipped')?'true':'false')}
   else if(a==='msub'){V.msub=t.dataset.v;V.del=null;render()}
   else if(a==='goto'){var gt=t.dataset.t,gs=t.dataset.s;V.tab=gt;V.del=null;if(gt==='more'&&gs)V.msub=gs;else if(gt==='quran'&&gs)V.qsub=gs;else if(gt==='duas'&&gs)V.dsub=gs;else if(gt==='sadaqa'&&gs){V.ssub=gs;V.jar=''}if(gt==='more'&&gs==='cal')calInit();render();window.scrollTo(0,0)}
+  else if(a==='dtog'){var dk=t.dataset.k;V.dets[dk]=!V.dets[dk];render()}
+  else if(a==='nav'){navTo(t.dataset.t,t.dataset.s,t.dataset.anc)}
   else if(a==='gopen'){V.tab='guide';V.gsub=t.dataset.v||'five';V.del=null;render();window.scrollTo(0,0)}
   else if(a==='gsub'){V.gsub=t.dataset.v;render();window.scrollTo(0,0)}
   else if(a==='goto'){V.tab=t.dataset.v;if(t.dataset.s)V.dsub=t.dataset.s;V.del=null;render();window.scrollTo(0,0)}
