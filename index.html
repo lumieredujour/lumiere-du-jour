@@ -2444,7 +2444,7 @@ render();
   var hs=location.hash||'';if(hs.length<2||!cloudOn())return false;
   var q={};hs.slice(1).split('&').forEach(function(x){var i=x.indexOf('=');if(i>0){try{q[x.slice(0,i)]=decodeURIComponent(x.slice(i+1).replace(/\+/g,' '))}catch(e){}}});
   if(q.type==='recovery'&&q.access_token){RECV={access_token:q.access_token,refresh_token:q.refresh_token||'',expires_in:parseInt(q.expires_in||'3600',10)};try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}authOpen('newpw','recovery');return;}
-  if(q.error_code==='otp_expired'||q.error==='access_denied'){AUV.note='Ce lien a expiré ou a déjà servi. Demande-en un nouveau ci-dessous.';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}authOpen('reset','recovery');return;}
+  if(q.error_code==='otp_expired'||q.error==='access_denied'){AUV.note='Ce lien a expiré ou a déjà servi. Demandez-en un nouveau ci-dessous.';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}authOpen('reset','recovery');return;}
 })();
 if(cloudOn()&&!RECV&&!AUV.note){if(AU)syncStart();else if(lsGet(SKIPK)!=='1')authOpen('in','start')}
 })();
