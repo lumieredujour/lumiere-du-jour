@@ -655,6 +655,7 @@ function normDay(d){
     pnote:d.pnote&&typeof d.pnote==='object'?d.pnote:{},
     mood:['bien','joie','paix','gratitude','fatigue','tristesse','inquietude','colere'].indexOf(d.mood)>=0?d.mood:'',
     mnote:(function(){var o={},src=d.mnote&&typeof d.mnote==='object'?d.mnote:{};['why','react','help','thanks'].forEach(function(k){if(typeof src[k]==='string')o[k]=src[k].slice(0,3000)});return o})(),
+    reform:(function(){var o={},src=d.reform&&typeof d.reform==='object'?d.reform:{};['good','step'].forEach(function(k){if(typeof src[k]==='string')o[k]=src[k].slice(0,3000)});return o})(),
     ecrits:(Array.isArray(d.ecrits)?d.ecrits:[]).filter(function(e){return e&&typeof e.t==='string'&&e.t.trim()}).slice(0,100).map(function(e){return {t:e.t.slice(0,5000),at:Number(e.at)||0}}),
     pentries:(function(){var o={},src=d.pentries&&typeof d.pentries==='object'?d.pentries:{};['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){if(Array.isArray(src[k]))o[k]=src[k].filter(function(e){return e&&typeof e.t==='string'&&e.t.trim()}).slice(0,60).map(function(e){return {t:e.t.slice(0,3000),at:Number(e.at)||0}})});return o})(),
     fast:['sunna','ramadan','qada','missed'].indexOf(d.fast)>=0?d.fast:'',
@@ -1689,7 +1690,7 @@ function pnList(d,pid){
 function ecritsCard(d){
   var h='<section class="card"><h2>Écrire à Allah</h2><p class="muted" style="margin:0 0 10px">Écrivez ce que vous voulez : ce que vous ressentez, ce que vous demandez, ce que vous confiez. Chaque message s’ajoute à la liste, vous pouvez en écrire autant que vous voulez.</p>';
   h+='<textarea id="ec-new" dir="auto" class="field" style="min-height:90px" maxlength="5000" placeholder="Écrire à Allah…" aria-label="Écrire à Allah"></textarea><button class="btn" style="width:100%;margin-top:8px" data-a="ec-add">Ajouter</button>';
-  if(d.ecrits.length)h+='<div class="stack" style="margin-top:12px">'+d.ecrits.map(function(e,i){var key='ec'+i,sure=V.del===key,tm=e.at?new Date(e.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';return '<div class="ent" style="align-items:flex-start"><span dir="auto" style="white-space:pre-wrap;flex:1">'+esc(e.t)+(tm?'<br><small class="muted">'+tm+'</small>':'')+'</span><button class="del'+(sure?' sure':'')+'" style="min-height:40px;min-width:84px" data-a="ec-del" data-i="'+i+'">'+(sure?'Confirmer':'Supprimer')+'</button></div>'}).join('')+'</div>';
+  if(d.ecrits.length)h+='<div class="stack" style="margin-top:12px">'+d.ecrits.map(ecRow).join('')+'</div>';
   var days=Object.keys(S.days).filter(function(k){return k!==V.date&&S.days[k].ecrits&&S.days[k].ecrits.length}).sort().reverse().slice(0,30);
   if(days.length){h+='<button class="link" data-a="dtog" data-k="ecold" aria-expanded="'+(!!V.dets.ecold)+'">'+(V.dets.ecold?'Masquer mes messages précédents':'Voir mes messages précédents ('+days.length+' jour'+(days.length>1?'s':'')+')')+'</button>';
     if(V.dets.ecold)h+=days.map(function(k){return '<div class="sub">'+esc(frShort(k))+'</div>'+S.days[k].ecrits.map(function(e){return '<div class="fr" style="margin:0 0 6px;white-space:pre-wrap" dir="auto">'+esc(e.t)+'</div>'}).join('')}).join('')}
@@ -2142,17 +2143,45 @@ function lockSetCard(){
   return h+'</section>';
 }
 function moiTile(t,s,l,sub,ic){return '<button class="moit" data-a="nav" data-t="'+t+'" data-s="'+s+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+MIC[ic]+'</svg><b>'+l+'</b><span>'+sub+'</span></button>'}
+function ecRow(e,i){
+  var key='ec'+i,sure=V.del===key,tm=e.at?new Date(e.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';
+  if(V.ecedit===i)return '<div class="ent" style="display:block"><textarea id="ec-ed" dir="auto" class="field" style="min-height:90px" maxlength="5000" aria-label="Modifier ce message">'+esc(e.t)+'</textarea><div class="btnrow" style="margin-top:8px"><button class="btn" data-a="ec-save" data-i="'+i+'">Enregistrer</button><button class="btn ghost" data-a="ec-cancel">Annuler</button></div></div>';
+  return '<div class="ent" style="align-items:flex-start;gap:8px"><span dir="auto" style="white-space:pre-wrap;flex:1">'+esc(e.t)+(tm?'<br><small class="muted">'+tm+'</small>':'')+'</span><span style="display:flex;flex-direction:column;gap:6px"><button class="btn ghost" style="min-height:40px;min-width:84px" data-a="ec-edit" data-i="'+i+'">Modifier</button><button class="del'+(sure?' sure':'')+'" style="min-height:40px;min-width:84px" data-a="ec-del" data-i="'+i+'">'+(sure?'Confirmer':'Supprimer')+'</button></span></div>';
+}
+function reformCard(d){
+  var r=d.reform||{};
+  return '<section class="card"><h2>Ma réforme positive</h2><p class="muted" style="margin:0 0 10px">On avance doucement, sans se juger. Chaque jour compte, même un tout petit pas.</p>'+
+   '<label class="sub" style="display:block;margin:0 0 4px">Une chose que j’ai bien faite aujourd’hui</label><textarea dir="auto" class="field" style="min-height:70px" maxlength="3000" data-f="reform" data-k="good" aria-label="Une chose que j’ai bien faite aujourd’hui">'+esc(r.good||'')+'</textarea>'+
+   '<label class="sub" style="display:block;margin:12px 0 4px">Un petit pas que je veux faire demain</label><textarea dir="auto" class="field" style="min-height:70px" maxlength="3000" data-f="reform" data-k="step" aria-label="Un petit pas que je veux faire demain">'+esc(r.step||'')+'</textarea></section>';
+}
+function viewJournal(){
+  var keys=Object.keys(S.days).filter(function(k){var x=S.days[k];return x.mood||(x.mnote&&Object.keys(x.mnote).some(function(q){return x.mnote[q]}))||(x.ecrits&&x.ecrits.length)||(x.reform&&(x.reform.good||x.reform.step))}).sort().reverse();
+  var h='<section class="card"><p class="muted" style="margin:0">Tout ce que vous avez écrit, jour après jour. Touchez « Modifier ce jour » pour reprendre, corriger ou ajouter.</p></section>';
+  if(!keys.length)return h+'<p class="muted" style="text-align:center">Rien d’écrit pour le moment. Votre journal se remplira au fil des jours.</p>';
+  var ML={};MOODS.forEach(function(m){ML[m[0]]=m[1]});
+  var QL={why:'Pourquoi',react:'Ma réaction',help:'Ce qui pourrait m’aider',thanks:'Un merci à Allah'};
+  return h+keys.map(function(k){
+    var x=S.days[k],b='<section class="card"><h2 style="margin-bottom:6px">'+esc(frDate(k))+'</h2>';
+    if(x.mood)b+='<p style="margin:0 0 6px"><b>Ce jour-là : '+esc(ML[x.mood]||'')+'</b></p>';
+    ['why','react','help','thanks'].forEach(function(q){if(x.mnote&&x.mnote[q])b+='<p class="muted" style="margin:0 0 2px;font-size:13px">'+QL[q]+'</p><p style="margin:0 0 8px;white-space:pre-wrap" dir="auto">'+esc(x.mnote[q])+'</p>'});
+    (x.ecrits||[]).forEach(function(e){b+='<p class="muted" style="margin:0 0 2px;font-size:13px">Écrit à Allah</p><p style="margin:0 0 8px;white-space:pre-wrap" dir="auto">'+esc(e.t)+'</p>'});
+    if(x.reform&&x.reform.good)b+='<p class="muted" style="margin:0 0 2px;font-size:13px">Ce que j’ai bien fait</p><p style="margin:0 0 8px;white-space:pre-wrap" dir="auto">'+esc(x.reform.good)+'</p>';
+    if(x.reform&&x.reform.step)b+='<p class="muted" style="margin:0 0 2px;font-size:13px">Mon petit pas</p><p style="margin:0 0 8px;white-space:pre-wrap" dir="auto">'+esc(x.reform.step)+'</p>';
+    return b+'<button class="btn ghost" style="width:100%" data-a="jr-open" data-d="'+k+'">Modifier ce jour</button></section>';
+  }).join('');
+}
 function viewMoi(){
   var sub=V.moi||'hub',d=view(V.date),h=banner();
-  if((sub==='hub'||sub==='ecrire')&&moiCode()&&!V.moiOK)return h+plain('Moi','Cet espace est protégé.')+lockHtml();
-  var T={ecrire:'Écrire à Allah',dhikr:'Dhikr',habits:'Mes habitudes',taches:'Mes tâches'};
+  if((sub==='hub'||sub==='ecrire'||sub==='journal')&&moiCode()&&!V.moiOK)return h+plain('Moi','Cet espace est protégé.')+lockHtml();
+  var T={ecrire:'Écrire à Allah',journal:'Mon journal',dhikr:'Dhikr',habits:'Mes habitudes',taches:'Mes tâches'};
   if(sub==='hub'){
     h+=plain('Moi','Votre espace à vous : écrire, comprendre, garder.')+moodCard(d);
-    h+='<div class="moig">'+moiTile('moi','ecrire','Écrire à Allah','Mon espace pour écrire','ecrire')+moiTile('guide','women','Quand je suis indisposée','Ce que je peux faire','femme')+moiTile('duas','mine','Mes invocations','Ajouter les miennes','ecrire')+moiTile('fast','','Mes jours à rattraper','Jeûne et rattrapage','fast')+moiTile('more','notes','Mes notes','Tout ce que je garde','notes')+'</div>'+lockSetCard();
+    h+='<div class="moig">'+moiTile('moi','ecrire','Écrire à Allah','Mon espace pour écrire','ecrire')+moiTile('moi','journal','Mon journal','Relire, modifier','notes')+moiTile('guide','women','Quand je suis indisposée','Ce que je peux faire','femme')+moiTile('duas','mine','Mes invocations','Ajouter les miennes','ecrire')+moiTile('fast','','Mes jours à rattraper','Jeûne et rattrapage','fast')+moiTile('more','notes','Mes notes','Tout ce que je garde','notes')+'</div>'+lockSetCard();
     return h;
   }
-  h+=(sub==='ecrire'?'<div class="gd-top"><button class="btn ghost gd-back" data-a="nav" data-t="moi" data-s="hub">← Moi</button></div>':'<div class="gd-top"><button class="btn ghost gd-back" data-a="nav" data-t="today" data-s="">← Accueil</button></div>')+plain(T[sub]||'Moi','');
-  if(sub==='ecrire')h+=intentionCard(d)+ecritsCard(d)+gratitudeCard(d);
+  h+=((sub==='ecrire'||sub==='journal')?'<div class="gd-top"><button class="btn ghost gd-back" data-a="nav" data-t="moi" data-s="hub">← Moi</button></div>':'<div class="gd-top"><button class="btn ghost gd-back" data-a="nav" data-t="today" data-s="">← Accueil</button></div>')+plain(T[sub]||'Moi','');
+  if(sub==='ecrire')h+=intentionCard(d)+ecritsCard(d)+gratitudeCard(d)+reformCard(d);
+  else if(sub==='journal')h+=viewJournal();
   else if(sub==='dhikr')h+=dhikrCard(d)+whyDhikr();
   else if(sub==='habits')h+=habitsCard(d);
   else if(sub==='taches')h+=taskCard();
@@ -2174,6 +2203,7 @@ var HOWTO={
  'sadaqa.jar':['À quoi ça sert ?','Découvrir des idées de sadaqa jariya, une aumône dont la récompense continue.'],
  'sadaqa.proj':['À quoi ça sert ?','Suivre ce que vous préparez, vos dépenses et les livres lus pour Allah.','Comment faire : choisissez En cours, Dépenses ou Livres lus.'],
  'moi.hub':['À quoi ça sert ?','Un espace rien que pour vous, comme un journal : vous dites comment vous allez, vous vous confiez à Allah, et vous avancez doucement.','Comment faire : choisissez un mot pour votre journée, répondez aux questions si vous en avez envie, ou ouvrez une case.'],
+ 'moi.journal':['À quoi ça sert ?','Relire ce que vous avez écrit, jour après jour, et voir comment vous avancez.','Comment faire : touchez « Modifier ce jour » pour reprendre ce que vous avez écrit ce jour-là.'],
  'moi.ecrire':['À quoi ça sert ?','Un endroit rien que pour écrire : votre intention du jour, ce que vous confiez à Allah, et ce pour quoi vous Le remerciez.','Comment faire : écrivez, puis touchez Ajouter. Chaque message reste dans la liste.'],
  'moi.dhikr':['À quoi ça sert ?','Compter vos dhikr : SubhanAllah, Alhamdulillah, Allahu akbar, ou les vôtres.','Comment faire : touchez le grand bouton pour compter, l’anneau se remplit et un petit bruit se fait entendre. Le bouton ↑ sur le côté envoie un dhikr tout en haut. Plus bas, vous pouvez ajouter votre propre dhikr (écrivez ce que vous voulez dire et combien de fois), retirer ceux de base ou couper le son.'],
  'moi.habits':['À quoi ça sert ?','Suivre les bonnes habitudes que vous voulez installer.','Comment faire : choisissez vos habitudes, puis cochez-les chaque jour.'],
@@ -2387,10 +2417,14 @@ app.addEventListener('click',function(e){
   }
   else if(a==='mood'){d=W(V.date);d.mood=(d.mood===t.dataset.v?'':t.dataset.v);persist();render()}
   else if(a==='lk-go'){var li=(document.getElementById('lk-in')||{value:''}).value;if(codeHash(li)===moiCode()){V.moiOK=true;V.lkmsg='';V.del=null}else V.lkmsg='Code incorrect.';render()}
-  else if(a==='lk-forget'){if(V.del==='lkforget'){try{localStorage.removeItem(MOILK)}catch(e){}Object.keys(S.days).forEach(function(k){var x=S.days[k];x.ecrits=[];x.mnote={};x.mood=''});V.del=null;V.moiOK=true;V.lkmsg='';persist()}else V.del='lkforget';render()}
+  else if(a==='lk-forget'){if(V.del==='lkforget'){try{localStorage.removeItem(MOILK)}catch(e){}Object.keys(S.days).forEach(function(k){var x=S.days[k];x.ecrits=[];x.mnote={};x.mood='';x.reform={}});V.del=null;V.moiOK=true;V.lkmsg='';persist()}else V.del='lkforget';render()}
   else if(a==='lk-save'){var n1=(document.getElementById('lk-new')||{value:''}).value,n2=(document.getElementById('lk-new2')||{value:''}).value;if(!/^\d{4}$/.test(n1))V.lkmsg='Le code doit avoir 4 chiffres.';else if(n1!==n2)V.lkmsg='Les deux codes ne sont pas identiques.';else{try{localStorage.setItem(MOILK,codeHash(n1));V.lkmsg='';V.dets.lkset=false;V.moiOK=true}catch(e){V.lkmsg='Impossible d’enregistrer le code sur cet appareil.'}}render()}
   else if(a==='lk-off'){if(V.del==='lkoff'){try{localStorage.removeItem(MOILK)}catch(e){}V.del=null}else V.del='lkoff';render()}
   else if(a==='ec-add'){var ev=(document.getElementById('ec-new')||{value:''}).value.trim();if(ev){d=W(V.date);if(d.ecrits.length<100){d.ecrits.push({t:ev.slice(0,5000),at:Date.now()});persist()}render()}}
+  else if(a==='ec-edit'){V.ecedit=Number(t.dataset.i);V.del=null;render()}
+  else if(a==='ec-cancel'){V.ecedit=undefined;render()}
+  else if(a==='ec-save'){var si=Number(t.dataset.i),sv=(document.getElementById('ec-ed')||{value:''}).value.trim();d=W(V.date);if(sv&&d.ecrits[si]){d.ecrits[si].t=sv.slice(0,5000);persist()}V.ecedit=undefined;render()}
+  else if(a==='jr-open'){var jk=t.dataset.d;if(KEYRE.test(jk)){V.date=jk;V.moi='ecrire';V.tab='moi';V.ecedit=undefined;V.del=null;render();window.scrollTo(0,0)}}
   else if(a==='ec-del'){var ei=Number(t.dataset.i),ek='ec'+ei;if(V.del===ek){d=W(V.date);d.ecrits.splice(ei,1);V.del=null;persist()}else V.del=ek;render()}
   else if(a==='pn-add'){var pi=t.dataset.p,pv=(document.getElementById('pn-new')||{value:''}).value.trim();if(pv){d=W(V.date);if(!d.pentries[pi])d.pentries[pi]=[];if(d.pentries[pi].length<60){d.pentries[pi].push({t:pv.slice(0,3000),at:Date.now()});persist()}render()}}
   else if(a==='pn-del'){var dp=t.dataset.p,di=t.dataset.i,dk2='pe'+dp+di;if(V.del===dk2){d=W(V.date);if(di==='o')d.pnote[dp]='';else if(d.pentries[dp])d.pentries[dp].splice(Number(di),1);V.del=null;persist()}else V.del=dk2;render()}
@@ -2634,6 +2668,7 @@ app.addEventListener('input',function(e){
   else if(f==='qnedit'){var es=S.quran.sr[Number(t.dataset.s)];if(es)es.n.forEach(function(y){if(y.id===t.dataset.id)y.t=t.value.slice(0,20000)});persist()}
   else if(f==='qnq'){V.qnq=t.value;var pos=t.selectionStart;render();var nq=document.getElementById('qn-q');if(nq){nq.focus();try{nq.setSelectionRange(pos,pos)}catch(x){}}}
   else if(f==='surq'){V.surq=t.value;surFilterDom()}
+  else if(f==='reform'){d=W(V.date);d.reform[t.dataset.k]=t.value.slice(0,3000);persist()}
   else if(f==='mnote'){d=W(V.date);d.mnote[t.dataset.k]=t.value.slice(0,3000);persist()}
   else if(f==='pnote'){d=W(V.date);d.pnote[t.dataset.p]=t.value.slice(0,20000);persist()}
   else if(f==='cdtitle'){S.customDuas.forEach(function(x){if(x.id===t.dataset.id)x.title=t.value.slice(0,200)||'Sans titre'});persist()}
