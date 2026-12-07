@@ -893,7 +893,7 @@ function refreshScore(){
 function header(title){
   var isToday=V.date===todayKey();
   var hi=title||('ʾas-salāmu ʿalaykum'+(S.name?', '+esc(S.name):''));
-  var addn=(!title&&!S.name)?'<div style="margin-top:6px"><button class="linkbtn" data-a="nav" data-t="more" data-s="settings" style="background:none;border:0;padding:0;font:inherit;font-size:15px;color:var(--gold-ink);text-decoration:underline;cursor:pointer">Ajouter mon prénom pour qu’on vous salue</button></div>':'';
+  var addn=(!title&&!S.name)?'<div style="margin-top:6px"><button class="linkbtn" data-a="nav" data-t="more" data-s="settings" data-anc="prenom-card" style="background:none;border:0;padding:0;font:inherit;font-size:15px;color:var(--gold-ink);text-decoration:underline;cursor:pointer">Ajouter mon prénom pour qu’on vous salue</button></div>':'';
   var hj=hijriStr(V.date);
   return '<header class="top"><div class="hello">'+hi+'</div>'+addn+'<div class="toprow"><div class="date">'+esc(frDate(V.date))+(hj?' · '+esc(hj):'')+(isToday?'':' · jour passé')+'</div>'+
     '<div class="nav-d"><button class="cal-btn" data-a="open-cal" aria-label="Ouvrir l’agenda">Agenda</button><button class="icon-btn" data-a="prev" aria-label="Jour précédent">‹</button><button class="icon-btn" data-a="next" aria-label="Jour suivant"'+(isToday?' disabled':'')+'>›</button></div></div></header>';
@@ -1857,9 +1857,8 @@ function proCard(){
     '<p class="muted" style="margin:12px 0 0;font-size:13px">Ce partage est une proposition : on le décidera ensemble avant la mise en vente.</p>'+trialPreview()+'</section>';
 }
 function viewSettings(){
-  var h=accountCard()+proCard();
+  var h='<section class="card" id="prenom-card"><h2>Mon prénom</h2><p class="muted" style="margin:0 0 8px">Écrivez-le ici : l’Accueil vous saluera par votre prénom.</p><input id="myname" class="field" dir="auto" type="text" maxlength="30" data-f="name" placeholder="Votre prénom" value="'+esc(S.name)+'"></section>'+accountCard()+proCard();
   h+='<section class="card"><h2>Mon thème</h2><div class="sub" style="margin-top:0">Jour ou nuit</div><div class="seg" style="grid-template-columns:repeat(3,1fr)">'+[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(function(x){var on=(S.mode||'auto')===x[0];return '<button class="'+(on?'on':'')+'" data-a="mode" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join('')+'</div><p class="muted" style="margin:0 0 14px;font-size:13px">« Automatique » suit votre téléphone ou votre tablette. « Clair » et « Sombre » restent toujours comme vous les avez choisis.</p><div class="sub" style="margin-top:0">Les couleurs</div><p class="muted" style="margin:0 0 12px">Choisissez les couleurs qui vous plaisent. Vous pouvez changer quand vous voulez.</p>'+PALS.map(function(p){var on=S.palette===p[0];return '<button class="pal'+(on?' on':'')+'" data-a="palette" data-v="'+p[0]+'" aria-pressed="'+on+'"><span class="sw"><i style="background:'+p[3][0]+'"></i><i style="background:'+p[3][1]+'"></i></span><span>'+p[1]+' · '+p[2]+'</span></button>'}).join('')+'</section>';
-  h+='<section class="card"><h2>Mon prénom</h2><input id="myname" class="field" dir="auto" type="text" maxlength="30" data-f="name" placeholder="Votre prénom" value="'+esc(S.name)+'"></section>';
   h+='<section class="card"><h2>Mes données</h2><p class="muted" style="margin:0 0 12px">Version d’essai : vos données restent sur cet appareil. Copiez-les pour les garder en sécurité.</p><button class="btn ghost" data-a="export">Copier mes données</button>';
   if(V.exp){h+='<textarea class="field" readonly aria-label="Mes données" style="margin-top:10px" id="expbox">'+esc(V.exp)+'</textarea>'}
   h+='<div class="sub">Restaurer mes données (remplace les actuelles)</div><textarea class="field" id="impbox" data-f="imp" aria-label="Données à restaurer" placeholder="Collez ici vos données copiées">'+esc(V.imp)+'</textarea><div style="margin-top:10px"><button class="btn ghost" data-a="import">Restaurer</button></div><p class="msg" role="status" aria-live="polite">'+esc(V.msg)+'</p></section>';
@@ -2397,7 +2396,7 @@ app.addEventListener('click',function(e){
   else if(a==='msub'){V.msub=t.dataset.v;V.del=null;render()}
   else if(a==='goto'){var gt=t.dataset.t,gs=t.dataset.s;V.tab=gt;V.del=null;if(gt==='more'&&gs)V.msub=gs;else if(gt==='quran'&&gs)V.qsub=gs;else if(gt==='duas'&&gs)V.dsub=gs;else if(gt==='sadaqa'&&gs){V.ssub=gs;V.jar=''}if(gt==='more'&&gs==='cal')calInit();render();window.scrollTo(0,0)}
   else if(a==='dtog'){var dk=t.dataset.k;V.dets[dk]=!V.dets[dk];render()}
-  else if(a==='nav'){navTo(t.dataset.t,t.dataset.s,t.dataset.anc)}
+  else if(a==='nav'){navTo(t.dataset.t,t.dataset.s,t.dataset.anc);if(t.dataset.anc==='prenom-card'){setTimeout(function(){var i=document.getElementById('myname');if(i&&i.focus)i.focus()},50)}}
   else if(a==='gopen'){V.tab='guide';V.gsub=t.dataset.v||'five';V.del=null;render();window.scrollTo(0,0)}
   else if(a==='gsub'){V.gsub=t.dataset.v;render();window.scrollTo(0,0)}
   else if(a==='goto'){V.tab=t.dataset.v;if(t.dataset.s)V.dsub=t.dataset.s;V.del=null;render();window.scrollTo(0,0)}
