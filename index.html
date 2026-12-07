@@ -210,6 +210,7 @@ textarea.field{min-height:88px;resize:vertical}
 .pbar i{display:block;height:100%;background:var(--accent);border-radius:999px}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
 .btnrow .btn{flex:1;min-width:84px}
+.rep{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.repb{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer}.repb .rl{display:block;font-size:13px;color:var(--muted)}.repb .rn{display:block;font-size:30px;font-weight:700;line-height:1.15;color:var(--accent)}.repb .rs{display:block;font-size:13px;line-height:1.35}.repdh{width:100%;margin-top:0}
 .howto{background:var(--soft);border-radius:12px;padding:11px 13px;margin:0 0 12px;font-size:14px;line-height:1.55}.howto b{display:block;margin-bottom:3px;font-size:14px}.howto p{margin:0}.howto p+p{margin-top:5px}
 .warn{background:var(--soft);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px}
 .ent{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
@@ -698,7 +699,7 @@ function normState(o){
   var df=(Array.isArray(o.depf)?o.depf:[]).filter(function(e){return e&&e.id&&KEYRE.test(e.date)}).slice(0,3000).map(function(e){return {id:String(e.id).slice(0,40),date:e.date,amt:nAmt(e.amt),cat:['livre','cours','pelerinage','autre'].indexOf(e.cat)>=0?e.cat:'autre',note:typeof e.note==='string'?e.note.slice(0,80):''}});
   var lv=(Array.isArray(o.livres)?o.livres:[]).filter(function(e){return e&&e.id&&typeof e.title==='string'&&e.title.trim()}).slice(0,2000).map(function(e){return {id:String(e.id).slice(0,40),title:e.title.slice(0,100),date:KEYRE.test(e.date)?e.date:'',note:typeof e.note==='string'?e.note.slice(0,200):''}});
   var sg=parseFloat(o.sadaqaGoal);if(!(sg>=0))sg=0;if(sg>100000)sg=100000;
-  return {name:typeof o.name==='string'?o.name.slice(0,30):'',habits:habits,days:days,hijriOffset:off,qadaTotal:q,carnet:carnet,customDuas:cdu,quran:{start:KEYRE.test(qs.start)?qs.start:'',days:qd,log:qlog,cur:qcur,sr:qsr},sadaqa:sad,sadaqaGoal:sg,projets:pr,depf:df,livres:lv,duaOff:duaOff,notes:notes,tasks:tasks,palette:palette,mode:mode,paletteSet:!!(o.paletteSet&&['creme','noir','rose','lilas','marine'].indexOf(o.palette)>=0),dhikrs:dhikrs,dhHide:dhHide,dhOrder:dhOrder,extraPrayers:extraPrayers,ramItems:ramItems,pt:pt};
+  return {name:typeof o.name==='string'?o.name.slice(0,30):'',habits:habits,days:days,hijriOffset:off,qadaTotal:q,carnet:carnet,customDuas:cdu,quran:{start:KEYRE.test(qs.start)?qs.start:'',days:qd,log:qlog,cur:qcur,sr:qsr},sadaqa:sad,sadaqaGoal:sg,projets:pr,depf:df,livres:lv,duaOff:duaOff,notes:notes,tasks:tasks,palette:palette,mode:mode,paletteSet:!!(o.paletteSet&&['creme','noir','rose','lilas','marine'].indexOf(o.palette)>=0),dhikrs:dhikrs,dhHide:dhHide,dhOrder:dhOrder,dhSound:o.dhSound===false?false:true,extraPrayers:extraPrayers,ramItems:ramItems,pt:pt};
 }
 function defaults(){return {name:'',habits:[{id:'h1',name:'Dhikr du matin'},{id:'h2',name:'Lecture du Coran'},{id:'h3',name:'Boire 8 verres d’eau'}],days:{},hijriOffset:0,qadaTotal:0,carnet:[],customDuas:[],quran:{start:'',days:30,log:{},cur:{s:0,v:'',p:''},sr:{}},sadaqa:[],sadaqaGoal:0,projets:[],depf:[],livres:[],duaOff:{},notes:[],tasks:[],palette:'creme',mode:'auto',paletteSet:false,dhikrs:[],extraPrayers:[],ramItems:[],pt:{set:false,city:'paris',name:'',lat:48.8566,lon:2.3522,method:'',asr:'std',adj:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0}}}}
 function load(){try{var r=localStorage.getItem(KEY);if(r)return normState(JSON.parse(r))}catch(e){storageOk=false}return null}
@@ -892,6 +893,24 @@ function header(title){
 function banner(){
   return storageOk?'':'<div class="banner">Votre navigateur ne garde pas les données ici. Allez dans Plus, puis Réglages, et copiez vos données pour ne rien perdre.</div>';
 }
+function qadaLeft(){var made=Object.keys(S.days).filter(function(x){return S.days[x].fast==='qada'}).length;return Math.max(0,missedDays().length+S.qadaTotal-made)}
+function repCard(){
+  if(V.date!==todayKey())return '';
+  var t=todayKey(),h=hijri(t),i,hh,wd=null,wl='',ws='',rn='',rl='',rs='',nm,q=qadaLeft();
+  if(h){
+    if(h.m!==9&&h.m!==12&&h.d>=13&&h.d<=15){wl='Jours blancs';wd='En cours';ws='Jour '+(h.d-12)+' sur 3 aujourd’hui'}
+    else{for(i=1;i<45;i++){hh=hijri(addDays(t,i));if(hh&&hh.d===13&&hh.m!==9&&hh.m!==12){wl='Avant les jours blancs';wd=String(i);ws='jour'+(i>1?'s':'')+' · le '+frShort(addDays(t,i));break}}}
+    if(h.m===9){var left=null;for(i=1;i<32;i++){hh=hijri(addDays(t,i));if(hh&&hh.m===10){left=i;break}}rl='Ramadan : jour '+h.d;rn=left===null?'':String(left);rs=left===null?'':'jour'+(left>1?'s':'')+' restant'+(left>1?'s':'')}
+    else{nm=nextRamadan();if(nm){rl='Avant Ramadan';rn=String(nm.i);rs='jour'+(nm.i>1?'s':'')+' · vers le '+frShort(nm.k)}}
+  }
+  var o='<section class="card"><h2 style="margin:0 0 10px">Les dates à retenir</h2><div class="rep">';
+  if(wd!==null)o+='<button class="repb" data-a="nav" data-t="fast" data-s=""><span class="rl">'+wl+'</span><span class="rn">'+wd+'</span><span class="rs">'+ws+'</span></button>';
+  if(rn)o+='<button class="repb" data-a="nav" data-t="fast" data-s=""><span class="rl">'+rl+'</span><span class="rn">'+rn+'</span><span class="rs">'+rs+'</span></button>';
+  o+='</div>';
+  if(q>0)o+='<p class="muted" style="margin:0 0 10px">Jours de jeûne à rattraper : <b>'+q+'</b></p>';
+  o+='<button class="btn ghost repdh" data-a="nav" data-t="moi" data-s="dhikr">Compter mes dhikr (SubhanAllah, Alhamdulillah…)</button><p class="muted" style="margin:8px 0 0;font-size:12px">Selon le pays ou la mosquée, les dates peuvent varier d’un jour.</p></section>';
+  return o;
+}
 function whiteDaysCard(){
   if(V.date!==todayKey())return '';
   var h=hijri(V.date);if(!h||h.m===9||h.m===12||h.d<11||h.d>12)return '';
@@ -1002,7 +1021,7 @@ function welcomeCard(){
 }
 function viewToday(){
   var d=view(V.date),s=score(V.date),dc=duaCount(V.date),h='';
-  h+=banner()+header()+welcomeCard()+remindCard();
+  h+=banner()+header()+repCard()+welcomeCard()+remindCard();
   h+='<section class="card score"><div class="ring-wrap">'+ring(s.pct)+'<div class="ring-num" id="scoreNum">'+s.done+'/'+s.total+'</div></div><div><div class="score-title">Ma journée</div><div class="muted" id="scoreMsg">'+scoreText(s.pct)+'</div></div></section>';
   h+=whiteDaysCard();
   h+=ptCard();
@@ -1029,9 +1048,20 @@ function habitsCard(d){
   h+='</section>';
   return h;
 }
+var AC=null;
+function dhSnd(full){
+  try{
+    if(navigator.vibrate)navigator.vibrate(full?[30,40,30]:12);
+    if(S.dhSound===false)return;
+    var A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+    if(!AC)AC=new A();if(AC.state==='suspended')AC.resume();
+    var fr=full?[660,990]:[520];
+    fr.forEach(function(f,k){var o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+k*0.12;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.25,t0+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t0+(full?0.35:0.09));o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+(full?0.4:0.12))});
+  }catch(e){}
+}
 function dhikrCard(d){
   var h='';
-  h+='<section class="card"><h2>Dhikr</h2><div class="dhikr">'+dhList().map(function(p,pi){var n=d.dhikr[p.id]||0;return '<div class="dhw"><button class="tasbih'+(n>=p.goal?' full':'')+'" data-a="dhikr" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name)+' : '+n+' sur '+p.goal+'"><span class="bead" aria-hidden="true"></span><span class="t-name" dir="auto">'+esc(p.name)+'</span><span class="t-n" id="dh-'+esc(p.id)+'">'+n+'</span><span class="t-goal">sur '+p.goal+'</span></button>'+(pi>0?'<button class="dh-top" data-a="dh-top" data-id="'+esc(p.id)+'" aria-label="Mettre '+esc(p.name)+' en haut">↑</button>':'')+'</div>'}).join('')+'</div><button class="link" data-a="dhikr-reset">Remettre à zéro</button>'+mgrHtml('dhikr',true,'Nom du dhikr')+'</section>';
+  h+='<section class="card"><h2>Dhikr</h2><div class="dhikr">'+dhList().map(function(p,pi){var n=d.dhikr[p.id]||0;return '<div class="dhw"><button class="tasbih'+(n>=p.goal?' full':'')+'" data-a="dhikr" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name)+' : '+n+' sur '+p.goal+'"><span class="bead" aria-hidden="true"></span><span class="t-name" dir="auto">'+esc(p.name)+'</span><span class="t-n" id="dh-'+esc(p.id)+'">'+n+'</span><span class="t-goal">sur '+p.goal+'</span></button>'+(pi>0?'<button class="dh-top" data-a="dh-top" data-id="'+esc(p.id)+'" aria-label="Mettre '+esc(p.name)+' en haut">↑</button>':'')+'</div>'}).join('')+'</div><button class="link" data-a="dhikr-reset">Remettre à zéro</button> <button class="link" data-a="dh-snd">'+(S.dhSound===false?'Son : coupé (réactiver)':'Son : activé (couper)')+'</button>'+mgrHtml('dhikr',true,'Nom du dhikr')+'</section>';
   return h;
 }
 function gratitudeCard(d){
@@ -1213,14 +1243,14 @@ function filterNoms(){
 }
 function viewNoms(){
   var themes=NOMTH.map(function(t){return t[0]});
-  var h='<div class="warn" style="margin:0 0 10px"><b>Touchez un nom pour le retourner</b> : vous y trouverez une courte invocation. Touchez encore pour revenir.</div><p class="muted" style="margin:0 0 6px">Allah a de très beaux noms. Dans le Coran, Il dit d’invoquer par eux.</p>'+
+  var h='<p class="muted" style="margin:0 0 6px">Allah a de très beaux noms. Dans le Coran, Il dit d’invoquer par eux.</p>'+
     '<p class="muted" style="margin:0 0 12px;font-size:13px">Ces invocations sont de simples formules pour t’aider à utiliser le nom. Ce ne sont pas des hadiths. Pour quelques noms (Al-Mudhill, Aḍ-Ḍārr), on les cite avec leur nom associé. Al-Qarīb et Ash-Shāfī sont à part (« Autre liste ») : ils ne sont pas dans la liste des 99 que nous suivons. Ash-Shāfī vient de l’invocation du Prophète ﷺ pour le malade, rapportée par Bukhari et Muslim.</p>'+
     '<input id="nm-q" class="field" type="search" autocomplete="off" placeholder="Un mot : tristesse, peur, argent, colère…" aria-label="Chercher un nom d’Allah par mot" style="margin-bottom:8px">'+
     '<div class="chips" style="margin:0 0 8px">'+themes.map(function(t){return '<button class="chip" data-a="nm-tag" data-v="'+t+'">'+t+'</button>'}).join('')+'</div>'+
     '<p id="nm-msg" class="muted" style="margin:0 0 10px;font-size:13px" aria-live="polite"></p><div class="nmg">';
   h+=NOMS.map(function(n,i){var c=NOMCOL[i%NOMCOL.length],big=n[1].length>13?' style="font-size:24px"':'';
     return '<button class="nmc" data-a="flip" aria-pressed="false" data-n="'+n[0]+'" data-s="'+nmNorm(n[2]+' '+n[3]+' '+n[5]+' '+n[4])+'" aria-label="'+n[2]+', '+n[3]+'. Touchez pour lire l’invocation"><span class="nmi">'+
-      '<span class="nmf" style="background:'+c[0]+';color:'+c[1]+'"><span class="nmh" style="margin:0 0 4px">'+(n[0]>99?'Autre liste':'Nom '+n[0]+' sur 99')+'</span><span class="nma"'+big+' dir="rtl" lang="ar">'+n[1]+'</span><span class="nmt">'+n[2]+'</span><span class="nmm" style="color:'+c[2]+'">'+n[3]+'</span><span class="nmh" style="color:'+c[2]+'">Touchez pour l’invocation</span></span>'+
+      '<span class="nmf" style="background:'+c[0]+';color:'+c[1]+'"><span class="nmh" style="margin:0 0 4px">'+(n[0]>99?'Autre liste':'Nom '+n[0]+' sur 99')+'</span><span class="nma"'+big+' dir="rtl" lang="ar">'+n[1]+'</span><span class="nmt">'+n[2]+'</span><span class="nmm" style="color:'+c[2]+'">'+n[3]+'</span><span class="nmh" style="color:'+c[2]+'">↻ Touchez pour retourner la carte</span></span>'+
       '<span class="nmb" style="background:'+c[1]+';color:'+c[0]+'"><span class="nmt">'+n[2]+'</span><span class="nmp">'+n[4]+'</span><span class="nmh">Touchez pour revenir</span></span></span></button>'}).join('');
   return h+'</div>';
 }
@@ -2015,6 +2045,7 @@ var HOWTO={
  'quran.idx':['À quoi ça sert ?','Vous orienter parmi les sourates.','Comment faire : touchez une sourate pour l’ouvrir.'],
  'quran.notes':['À quoi ça sert ?','Retrouver au même endroit toutes vos notes sur le Coran.'],
  'duas.lib':['À quoi ça sert ?','Lire des invocations vérifiées dans des sources reconnues.','Comment faire : touchez une invocation pour la lire, la marquer comme dite, ou choisir si elle apparaît dans votre liste du jour.'],
+ 'duas.noms':['Comment ça marche ?','Chaque carte est un nom d’Allah. Touchez la carte pour la retourner : au dos, vous trouvez une courte invocation avec ce nom.','Touchez encore pour revenir au nom. Vous pouvez aussi chercher un mot (tristesse, peur, argent…) pour trouver le bon nom.'],
  'duas.mine':['À quoi ça sert ?','Garder vos propres invocations et vos demandes à Allah.','Comment faire : ajoutez une invocation (elle apparaîtra dans « À ne pas oublier »), ou écrivez une demande et marquez-la quand elle est exaucée.'],
  'duas.notes':['À quoi ça sert ?','Garder ce que vous voulez retenir : une leçon, un rappel, une invocation entendue.','Comment faire : écrivez, il n’y a pas de format imposé.'],
  'fast':['À quoi ça sert ?','Suivre vos jeûnes et les jours à rattraper.','Comment faire : pour chaque jour, notez si vous avez jeûné, pas jeûné, ou rattrapé. Plus bas, vous voyez les jours blancs et les prochains jours conseillés.'],
@@ -2023,7 +2054,7 @@ var HOWTO={
  'sadaqa.proj':['À quoi ça sert ?','Suivre ce que vous préparez, vos dépenses et les livres lus pour Allah.','Comment faire : choisissez En cours, Dépenses ou Livres lus.'],
  'moi.hub':['À quoi ça sert ?','Un espace rien que pour vous, avec tout ce qui vous est utile au même endroit.','Comment faire : touchez une case pour l’ouvrir.'],
  'moi.ecrire':['À quoi ça sert ?','Écrire votre intention du jour, ce que vous ressentez et ce pour quoi vous remerciez Allah.'],
- 'moi.dhikr':['À quoi ça sert ?','Compter vos dhikr.','Comment faire : touchez un dhikr pour compter. Le bouton ↑ sur le côté l’envoie tout en haut. Vous pouvez en retirer ou ajouter les vôtres.'],
+ 'moi.dhikr':['À quoi ça sert ?','Compter vos dhikr : SubhanAllah, Alhamdulillah, Allahu akbar, ou les vôtres.','Comment faire : touchez le grand bouton pour compter, la perle tourne et un petit bruit se fait entendre. Le bouton ↑ sur le côté envoie un dhikr tout en haut. Vous pouvez couper le son, retirer des dhikr ou ajouter les vôtres plus bas.'],
  'moi.habits':['À quoi ça sert ?','Suivre les bonnes habitudes que vous voulez installer.','Comment faire : choisissez vos habitudes, puis cochez-les chaque jour.'],
  'moi.taches':['À quoi ça sert ?','Ne rien oublier de ce que vous avez à faire.','Comment faire : ajoutez une tâche, puis cochez-la quand c’est fait.']
 };
@@ -2124,10 +2155,11 @@ app.addEventListener('click',function(e){
   else if(a==='gsub'){V.gsub=t.dataset.v;render();window.scrollTo(0,0)}
   else if(a==='goto'){V.tab=t.dataset.v;if(t.dataset.s)V.dsub=t.dataset.s;V.del=null;render();window.scrollTo(0,0)}
   else if(a==='dhikr'){
-    d=W(V.date);d.dhikr[id]=(d.dhikr[id]||0)+1;persist();
+    d=W(V.date);d.dhikr[id]=(d.dhikr[id]||0)+1;persist();dhSnd(d.dhikr[id]===dhGoal(id));
     var bd=t.querySelector('.bead');if(bd){bd.classList.remove('spin');void bd.offsetWidth;bd.classList.add('spin')}
     var el=document.getElementById('dh-'+id);if(el){el.textContent=d.dhikr[id];t.classList.toggle('full',d.dhikr[id]>=dhGoal(id))}
   }
+  else if(a==='dh-snd'){S.dhSound=(S.dhSound===false);persist();render()}
   else if(a==='dhikr-reset'){d=W(V.date);Object.keys(d.dhikr).forEach(function(k){d.dhikr[k]=0});persist();render()}
   else if(a==='intent'){
     d=W(V.date);d.niyya=t.dataset.t;persist();
