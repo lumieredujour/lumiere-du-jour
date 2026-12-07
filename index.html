@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FBF8F1">
-<meta name="description" content="Lumière du jour : ton planificateur musulman. Prières, invocations, Coran, agenda.">
+<meta name="description" content="Lumière du jour : votre planificateur musulman. Prières, invocations, Coran, agenda.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -295,13 +295,13 @@ function rawatibHtml(d){
     tr('Fajr','2','2','—')+tr('Dhuhr','4','4','2')+tr('Asr','4 conseillées','4','—')+tr('Maghrib','—','3','2')+tr('Isha','—','4','2, puis Witr')+
     '</tbody></table>'+
     '<div class="sub">Mes sunna · '+n+'/12 rak’at</div>'+
-    '<p class="muted" style="margin:0 0 8px;font-size:13px">Coche celles que tu as faites aujourd’hui. Le Prophète ﷺ en a fait une habitude : ce sont les « sunan rawatib ».</p>'+
+    '<p class="muted" style="margin:0 0 8px;font-size:13px">Cochez celles que vous avez faites aujourd’hui. Le Prophète ﷺ en a fait une habitude : ce sont les « sunan rawatib ».</p>'+
     '<div class="chips" style="margin-top:0">'+RAWATIB.map(function(r){var on=!!d.sunna[r[0]];return '<button class="chip'+(on?' on':'')+'" data-a="sunna" data-id="'+r[0]+'" aria-pressed="'+on+'">'+r[1]+'</button>'}).join('')+'</div>'+
     '<details style="margin:8px 0 14px"><summary style="cursor:pointer;font-size:14px">Pourquoi 12 ? Et le Witr ?</summary>'+
     '<div class="muted" style="font-size:13px;line-height:1.6;margin-top:6px">'+
     '<p style="margin:0 0 6px"><b>Les 12 rak’at.</b> Umm Habiba a rapporté que le Prophète ﷺ a dit : celui qui prie chaque jour 12 rak’at volontaires, en plus des prières obligatoires, Allah lui bâtit une maison au Paradis (Sahih Muslim, n° 728). Ce sont : 2 avant le Fajr, 4 avant le Dhuhr, 2 après le Dhuhr, 2 après le Maghrib, 2 après l’Isha.</p>'+
     '<p style="margin:0 0 6px"><b>Le Asr.</b> Il n’a pas de sunna régulière. Faire 4 rak’at avant est recommandé, mais sans le même rang.</p>'+
-    '<p style="margin:0 0 6px"><b>Le Witr.</b> C’est la prière « de clôture », à part des 12. Son temps va de la fin de l’Isha jusqu’à l’aube. Une seule rak’a suffit. On peut aussi en faire 3, 5, 7 ou 9. Si tu es sûre de te réveiller, il est préférable de le faire en fin de nuit.</p>'+
+    '<p style="margin:0 0 6px"><b>Le Witr.</b> C’est la prière « de clôture », à part des 12. Son temps va de la fin de l’Isha jusqu’à l’aube. Une seule rak’a suffit. On peut aussi en faire 3, 5, 7 ou 9. Si vous êtes certain de vous réveiller, il est préférable de le faire en fin de nuit.</p>'+
     '<p style="margin:0 0 6px"><b>Les mots.</b> Nafl (pluriel nawafil) désigne toute prière volontaire. Les sunan rawatib en sont une sorte, liée aux 5 prières.</p>'+
     '<p style="margin:0">Une autre version, celle d’Ibn Omar, en compte 10, avec 2 avant le Dhuhr. Le détail peut un peu varier selon les écoles. En cas de doute, demande à une personne de science de confiance.</p>'+
     '</div></details>';
@@ -327,7 +327,7 @@ var DUAS=[
  note:'Le Prophète ﷺ l’a présentée comme la meilleure façon de demander pardon à Allah.',
  src:'Sahih al-Bukhari 6306'},
 {id:'quls',when:'both',n:9,ctxt:'3 fois chacune des 3 sourates',title:'Ikhlas, Falaq et Nas',count:'3 fois chacune',
- ar:'',arNote:'Texte arabe : ouvre ton Coran, sourates 112, 113 et 114.',
+ ar:'',arNote:'Texte arabe : ouvrez votre Coran, sourates 112, 113 et 114.',
  tr:'Sourate 112\nQul huwa-llāhu aḥad. Allāhu ṣ-ṣamad. Lam yalid wa lam yūlad. Wa lam yakun lahu kufuwan aḥad.\n\nSourate 113\nQul aʿūdhu bi-rabbi l-falaq. Min sharri mā khalaq. Wa min sharri ghāsiqin idhā waqab. Wa min sharri n-naffāthāti fi l-ʿuqad. Wa min sharri ḥāsidin idhā ḥasad.\n\nSourate 114\nQul aʿūdhu bi-rabbi n-nās. Maliki n-nās. Ilāhi n-nās. Min sharri l-waswāsi l-khannās. Alladhī yuwaswisu fī ṣudūri n-nās. Mina l-jinnati wa n-nās.',
  fr:'',
  note:'Le Prophète ﷺ a dit à un compagnon de réciter ces sourates trois fois, matin et soir : elles lui suffiront comme protection en toute chose.',
@@ -369,7 +369,7 @@ var DUAS=[
  note:'À dire le soir seulement. Le mot de la fin change : « le retour » à la place de « la résurrection ».',
  src:'Jami‘ at-Tirmidhi 3391 ; IslamQA (question 217496)'},
 {id:'kahf',when:'friday',title:'Sourate Al-Kahf',count:'',
- ar:'',arNote:'Texte arabe : ouvre ton Coran, sourate 18.',
+ ar:'',arNote:'Texte arabe : ouvrez votre Coran, sourate 18.',
  tr:'',fr:'',
  note:'Le Prophète ﷺ a annoncé une lumière, jusqu’au vendredi suivant, pour celui qui lit la sourate Al-Kahf le vendredi.',
  src:'Al-Hakim 2/399 et al-Bayhaqi 3/249 ; jugé authentique par al-Albani (Sahih al-Jami 6470)'},
@@ -380,7 +380,7 @@ var DUAS=[
  src:'Abou Dawoud 1047 (jugé authentique par al-Albani)'},
 {id:'heure',when:'friday',title:'Heure d’exaucement du vendredi',count:'',
  ar:'',arNote:'',tr:'',
- fr:'Le vendredi comporte une courte heure où l’invocation est exaucée. Prends un moment pour faire tes demandes.',
+ fr:'Le vendredi comporte une courte heure où l’invocation est exaucée. Prenez un moment pour faire vos demandes.',
  note:'',
  src:'Bukhari 893, Muslim 852'},
 {id:'iftar',when:'ramadan',title:'Dou’a pour rompre le jeûne',count:'',
@@ -399,7 +399,7 @@ var DUAS=[
  ar:'اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ',
  arNote:'Ceci est le début de l’invocation. Pour le texte arabe complet, lis-le sur sunnah.com/bukhari:1166 (Sahih al-Bukhari).',
  tr:'Allāhumma innī astakhīruka bi-ʿilmika, wa-astaqdiruka bi-qudratika, wa-asʾaluka min faḍlika l-ʿaẓīm…',
- fr:'Comment faire : fais deux rak’at facultatives (en dehors des prières obligatoires), puis dis l’invocation en nommant ton besoin à l’endroit prévu.\n\nDébut : « Ô Allah, je Te demande de me guider vers le meilleur par Ta science, je Te demande la capacité par Ta puissance, et je Te demande de Ta grande faveur. »\n\nLa suite, en résumé (ce n’est pas une traduction mot à mot) : « Si Tu sais que cette affaire est un bien pour ma religion, ma vie et ma fin, décrète-la pour moi, facilite-la, puis bénis-la. Si Tu sais qu’elle est un mal pour moi, détourne-la de moi et détourne-moi d’elle, décrète-moi le bien où qu’il soit, puis rends-moi satisfait(e). »',
+ fr:'Comment faire : faites deux rak’at facultatives (en dehors des prières obligatoires), puis dites l’invocation en nommant votre besoin à l’endroit prévu.\n\nDébut : « Ô Allah, je Te demande de me guider vers le meilleur par Ta science, je Te demande la capacité par Ta puissance, et je Te demande de Ta grande faveur. »\n\nLa suite, en résumé (ce n’est pas une traduction mot à mot) : « Si Tu sais que cette affaire est un bien pour ma religion, ma vie et ma fin, décrète-la pour moi, facilite-la, puis bénis-la. Si Tu sais qu’elle est un mal pour moi, détourne-la de moi et détourne-moi d’elle, décrète-moi le bien où qu’il soit, puis rends-moi satisfait(e). »',
  note:'Le Prophète ﷺ enseignait l’istikhara pour toute affaire, comme il enseignait les sourates du Coran. Elle se fait pour un choix à faire, pas pour ce qui est déjà obligatoire.',
  src:'Sahih al-Bukhari 1162 / 6382 (numérotation selon les éditions)'},
 {id:'hamm',when:'sit',cat:'Tristesse et angoisse',title:'Contre la tristesse, le souci et le poids des dettes',count:'',
@@ -426,10 +426,10 @@ var DUAS=[
  fr:'Ô Allah, Seigneur de cet appel parfait et de la prière qui va être accomplie, accorde à Muhammad ﷺ le rang d’al-Wasila et la plus haute distinction, et ressuscite-le à la place louable que Tu lui as promise.',
  note:'Le Prophète ﷺ a dit que celui qui la dit après avoir entendu l’appel à la prière aura son intercession le Jour de la Résurrection.',
  src:'Sahih al-Bukhari 614'},
-{id:'entre',when:'prayer',title:'Entre l’adhan et l’iqama : demande ce que tu veux',count:'',
+{id:'entre',when:'prayer',title:'Entre l’adhan et l’iqama : demandez ce que vous voulez',count:'',
  ar:'لَا يُرَدُّ الدُّعَاءُ بَيْنَ الْأَذَانِ وَالْإِقَامَةِ',
  tr:'',
- fr:'« L’invocation faite entre l’adhan et l’iqama n’est pas rejetée. » C’est le bon moment pour demander à Allah ce que tu as sur le cœur.',
+ fr:'« L’invocation faite entre l’adhan et l’iqama n’est pas rejetée. » C’est le bon moment pour demander à Allah ce que vous avez sur le cœur.',
  note:'Rapporté par Anas ibn Malik. Jugé authentique par al-Albani.',
  src:'Abou Dawoud 521, at-Tirmidhi 212'},
 {id:'salam',when:'prayer',title:'Juste après la prière : pardon et paix',count:'Astaghfirullah ×3, puis une fois',
@@ -713,7 +713,7 @@ function streaks(){
 }
 function scoreText(pct){
   if(pct===0)return 'Une petite étape suffit pour commencer.';
-  if(pct<0.5)return 'Tu avances. Continue à ton rythme.';
+  if(pct<0.5)return 'Vous avancez. Continuez à votre rythme.';
   if(pct<1)return 'Belle journée. Tu es sur la bonne voie.';
   return 'Journée complète. Alhamdulillah.';
 }
@@ -867,7 +867,7 @@ function header(title){
     '<div class="nav-d"><button class="cal-btn" data-a="open-cal" aria-label="Ouvrir l’agenda">Agenda</button><button class="icon-btn" data-a="prev" aria-label="Jour précédent">‹</button><button class="icon-btn" data-a="next" aria-label="Jour suivant"'+(isToday?' disabled':'')+'>›</button></div></div></header>';
 }
 function banner(){
-  return storageOk?'':'<div class="banner">Ton navigateur ne garde pas les données ici. Va dans Plus, puis Réglages, et copie tes données pour ne rien perdre.</div>';
+  return storageOk?'':'<div class="banner">Votre navigateur ne garde pas les données ici. Allez dans Plus, puis Réglages, et copiez vos données pour ne rien perdre.</div>';
 }
 function fastLine(){
   var f=fastInfo(V.date),d=view(V.date),t=todayKey(),next=fastInfo(addDays(V.date,1)),txt='';
@@ -925,7 +925,7 @@ function ptCard(){
   if(isToday&&n)h+='<p id="pt-next" style="margin:0 0 10px"><b>'+esc(ptNextText())+'</b></p>';
   h+='<div class="ptgrid">'+PT_NAMES.map(function(x){var on=n&&n.id===x[0]&&!n.tomorrow;return '<div class="ptc'+(on?' on':'')+'"><span>'+x[1]+'</span><b>'+ptFmt(r[x[0]])+'</b></div>'}).join('')+'</div>';
   var anyAdj=['fajr','dhuhr','asr','maghrib','isha'].some(function(id){return S.pt.adj&&S.pt.adj[id]});
-  h+='<p class="muted" style="margin:10px 0 0;font-size:13px">'+(anyAdj?'Ajustées selon tes réglages. ':'')+'Heures calculées pour la date affichée. Elles peuvent différer de quelques minutes de celles de ta mosquée : en cas de doute, suis ta mosquée.</p>';
+  h+='<p class="muted" style="margin:10px 0 0;font-size:13px">'+(anyAdj?'Ajustées selon vos réglages. ':'')+'Heures calculées pour la date affichée. Elles peuvent différer de quelques minutes de celles de votre mosquée : en cas de doute, suivez votre mosquée.</p>';
   h+='<div style="margin-top:10px"><button class="btn ghost" data-a="pt-open" aria-expanded="'+open+'">'+(S.pt.set?(V.ptopen?'Fermer les réglages':'Changer de ville ou de méthode'):'Choisir ma ville')+'</button></div>';
   if(open){
     h+='<div class="stack" style="margin-top:12px"><label class="sub" for="pt-city" style="margin:0">Ville</label><select id="pt-city" class="field" data-f="ptcity">'+
@@ -972,7 +972,7 @@ function viewToday(){
   h+=feelCard(d);
   h+='<section class="card"><h2>Mes habitudes</h2>';
   if(S.habits.length){h+=S.habits.map(function(x){var on=!!d.habits[x.id];return '<button class="row'+(on?' on':'')+'" data-a="habit" data-id="'+esc(x.id)+'" aria-pressed="'+on+'"><span class="box"></span><span>'+esc(x.name)+'</span></button>'}).join('')}
-  else{h+='<p class="muted" style="margin:0">Ajoute ta première habitude dans Plus, puis Habitudes.</p>'}
+  else{h+='<p class="muted" style="margin:0">Ajoutez votre première habitude dans Plus, puis Habitudes.</p>'}
   h+='</section>';
   h+='<section class="card"><h2>Dhikr</h2><div class="dhikr">'+dhList().map(function(p){var n=d.dhikr[p.id]||0;return '<button class="tasbih'+(n>=p.goal?' full':'')+'" data-a="dhikr" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name)+' : '+n+' sur '+p.goal+'"><span class="t-name" dir="auto">'+esc(p.name)+'</span><span class="t-n" id="dh-'+esc(p.id)+'">'+n+'</span><span class="t-goal">sur '+p.goal+'</span></button>'}).join('')+'</div><button class="link" data-a="dhikr-reset">Remettre à zéro</button>'+mgrHtml('dhikr',true,'Nom du dhikr')+'</section>';
   h+='<section class="card"><h2>Ma gratitude</h2><div class="stack">'+d.gratitude.map(function(g,i){return '<input class="field" dir="auto" type="text" data-f="grat" data-i="'+i+'" aria-label="Gratitude '+(i+1)+'" placeholder="Alhamdulillah pour…" value="'+esc(g)+'">'}).join('')+'</div>'+(d.gratitude.length<20?'<button class="link" data-a="grat-add">Ajouter une ligne</button>':'')+'</section>';
@@ -992,7 +992,7 @@ function sitGroups(){
 function cntBtn(x,key,lab,d){var c=(d.dcount&&d.dcount[key])||0,full=c>=x.n;return '<div class="dcnt">'+(lab?'<b>'+lab+'</b>':'')+'<button class="dcbtn'+(full?' full':'')+'" data-a="dcount" data-k="'+key+'" data-n="'+x.n+'" aria-label="Compter une fois">'+(full?'Terminé · ':'')+c+' / '+x.n+'</button><button class="link" data-a="dcount-reset" data-k="'+key+'">Remettre à zéro</button>'+(x.ctxt?'<small>'+esc(x.ctxt)+'</small>':'')+'</div>'}
 function duaCard(x){
   var open=V.open===x.id,d=view(V.date);
-  var w={sala:'Salutations sur le Prophète ﷺ',prayer:'Autour des prières',sit:'Selon ta situation',any:'À tout moment',both:'Matin et soir',morning:'Le matin seulement',evening:'Le soir seulement',friday:'Le vendredi',ramadan:'Pendant Ramadan',last10:'Dix dernières nuits de Ramadan'}[x.when];
+  var w={sala:'Salutations sur le Prophète ﷺ',prayer:'Autour des prières',sit:'Selon votre situation',any:'À tout moment',both:'Matin et soir',morning:'Le matin seulement',evening:'Le soir seulement',friday:'Le vendredi',ramadan:'Pendant Ramadan',last10:'Dix dernières nuits de Ramadan'}[x.when];
   var h='<div class="acc"><button class="acc-h" data-a="toggle-dua" data-id="'+x.id+'" aria-expanded="'+open+'">'+duaStat(x)+'<span style="flex:1"><b>'+esc(x.title)+'</b><br><span class="muted">'+w+(x.count?' · '+esc(x.count):'')+(S.duaOff[x.id]?' · masquée':'')+'</span></span><span aria-hidden="true">'+(open?'−':'+')+'</span></button>';
   if(open){
     h+='<div class="acc-b">';
@@ -1148,45 +1148,45 @@ function filterNoms(){
   var q=nmNorm((document.getElementById('nm-q')||{value:''}).value.trim()),ws=q.split(/\s+/).filter(Boolean),n=0,cs=document.querySelectorAll('.nmc');
   cs.forEach(function(c){var num=parseInt(c.dataset.n,10);var ok=!ws.length||ws.every(function(w){return c.dataset.s.indexOf(w)>=0||nmThemeHit(w,num)});c.hidden=!ok;if(ok)n++});
   var m=document.getElementById('nm-msg');if(!m)return;
-  m.textContent=!ws.length?'':(n?('Pour « '+document.getElementById('nm-q').value.trim()+' » : '+n+' nom'+(n>1?'s':'')+' qui peu'+(n>1?'vent':'t')+' t’accompagner. Ce sont des pistes, pas des règles.'):'Aucun nom ne correspond. Essaie un autre mot, par exemple : peur, argent, famille, colère.');
+  m.textContent=!ws.length?'':(n?('Pour « '+document.getElementById('nm-q').value.trim()+' » : '+n+' nom'+(n>1?'s':'')+' qui peu'+(n>1?'vent':'t')+' vous accompagner. Ce sont des pistes, pas des règles.'):'Aucun nom ne correspond. Essayez un autre mot, par exemple : peur, argent, famille, colère.');
 }
 function viewNoms(){
   var themes=NOMTH.map(function(t){return t[0]});
-  var h='<p class="muted" style="margin:0 0 6px">Allah a de très beaux noms. Dans le Coran, Il dit d’invoquer par eux. Touche une carte pour retrouver une courte invocation avec ce nom, puis touche encore pour revenir.</p>'+
+  var h='<p class="muted" style="margin:0 0 6px">Allah a de très beaux noms. Dans le Coran, Il dit d’invoquer par eux. Touchez une carte pour retrouver une courte invocation avec ce nom, puis touchez encore pour revenir.</p>'+
     '<p class="muted" style="margin:0 0 12px;font-size:13px">Ces invocations sont de simples formules pour t’aider à utiliser le nom. Ce ne sont pas des hadiths. Pour quelques noms (Al-Mudhill, Aḍ-Ḍārr), on les cite avec leur nom associé. Al-Qarīb et Ash-Shāfī sont à part (« Autre liste ») : ils ne sont pas dans la liste des 99 que nous suivons. Ash-Shāfī vient de l’invocation du Prophète ﷺ pour le malade, rapportée par Bukhari et Muslim.</p>'+
     '<input id="nm-q" class="field" type="search" autocomplete="off" placeholder="Un mot : tristesse, peur, argent, colère…" aria-label="Chercher un nom d’Allah par mot" style="margin-bottom:8px">'+
     '<div class="chips" style="margin:0 0 8px">'+themes.map(function(t){return '<button class="chip" data-a="nm-tag" data-v="'+t+'">'+t+'</button>'}).join('')+'</div>'+
     '<p id="nm-msg" class="muted" style="margin:0 0 10px;font-size:13px" aria-live="polite"></p><div class="nmg">';
   h+=NOMS.map(function(n,i){var c=NOMCOL[i%NOMCOL.length],big=n[1].length>13?' style="font-size:24px"':'';
-    return '<button class="nmc" data-a="flip" aria-pressed="false" data-n="'+n[0]+'" data-s="'+nmNorm(n[2]+' '+n[3]+' '+n[5]+' '+n[4])+'" aria-label="'+n[2]+', '+n[3]+'. Touche pour lire l’invocation"><span class="nmi">'+
-      '<span class="nmf" style="background:'+c[0]+';color:'+c[1]+'"><span class="nmh" style="margin:0 0 4px">'+(n[0]>99?'Autre liste':'Nom '+n[0]+' sur 99')+'</span><span class="nma"'+big+' dir="rtl" lang="ar">'+n[1]+'</span><span class="nmt">'+n[2]+'</span><span class="nmm" style="color:'+c[2]+'">'+n[3]+'</span><span class="nmh" style="color:'+c[2]+'">Touche pour l’invocation</span></span>'+
-      '<span class="nmb" style="background:'+c[1]+';color:'+c[0]+'"><span class="nmt">'+n[2]+'</span><span class="nmp">'+n[4]+'</span><span class="nmh">Touche pour revenir</span></span></span></button>'}).join('');
+    return '<button class="nmc" data-a="flip" aria-pressed="false" data-n="'+n[0]+'" data-s="'+nmNorm(n[2]+' '+n[3]+' '+n[5]+' '+n[4])+'" aria-label="'+n[2]+', '+n[3]+'. Touchez pour lire l’invocation"><span class="nmi">'+
+      '<span class="nmf" style="background:'+c[0]+';color:'+c[1]+'"><span class="nmh" style="margin:0 0 4px">'+(n[0]>99?'Autre liste':'Nom '+n[0]+' sur 99')+'</span><span class="nma"'+big+' dir="rtl" lang="ar">'+n[1]+'</span><span class="nmt">'+n[2]+'</span><span class="nmm" style="color:'+c[2]+'">'+n[3]+'</span><span class="nmh" style="color:'+c[2]+'">Touchez pour l’invocation</span></span>'+
+      '<span class="nmb" style="background:'+c[1]+';color:'+c[0]+'"><span class="nmt">'+n[2]+'</span><span class="nmp">'+n[4]+'</span><span class="nmh">Touchez pour revenir</span></span></span></button>'}).join('');
   return h+'</div>';
 }
 function viewDuas(){
   var h=banner()+header('Invocations')+remindCard();
   h+='<div class="seg w2"><button class="'+(V.dsub==='lib'?'on':'')+'" data-a="dsub" data-v="lib">Bibliothèque</button><button class="'+(V.dsub==='noms'?'on':'')+'" data-a="dsub" data-v="noms">Noms d’Allah</button><button class="'+(V.dsub==='mine'?'on':'')+'" data-a="dsub" data-v="mine">Mon carnet</button><button class="'+(V.dsub==='notes'?'on':'')+'" data-a="dsub" data-v="notes">Mes notes</button></div>';
   if(V.dsub==='lib'){
-    h+='<p class="muted" style="margin:0 0 12px">Textes vérifiés dans des sources reconnues. Ouvre une invocation pour la lire, la marquer, ou choisir si elle apparaît dans ta liste du jour.</p>';
+    h+='<p class="muted" style="margin:0 0 12px">Textes vérifiés dans des sources reconnues. Ouvrez une invocation pour la lire, la marquer, ou choisir si elle apparaît dans votre liste du jour.</p>';
     h+=DUAS.filter(function(x){return x.when!=='sit'&&x.when!=='prayer'&&x.when!=='sala'&&x.when!=='morning'&&x.when!=='evening'}).map(duaCard).join('');
     h+='<h2 style="margin:18px 0 6px">Le matin seulement</h2><p class="muted" style="margin:0 0 12px">À dire au réveil et le matin. Le soir a ses propres invocations, juste en dessous.</p>'+DUAS.filter(function(x){return x.when==='morning'}).map(duaCard).join('');
     h+='<h2 style="margin:18px 0 6px">Le soir seulement</h2><p class="muted" style="margin:0 0 12px">À dire à la tombée de la nuit, le soir.</p>'+DUAS.filter(function(x){return x.when==='evening'}).map(duaCard).join('');
     h+='<h2 style="margin:18px 0 6px">Salutations sur le Prophète ﷺ</h2><p class="muted" style="margin:0 0 12px">La prière sur le Prophète ﷺ et la famille d’Ibrahim, et le tachahhoud.</p>'+DUAS.filter(function(x){return x.when==='sala'}).map(duaCard).join('');
     h+='<h2 style="margin:18px 0 6px">Autour des prières</h2><p class="muted" style="margin:0 0 12px">À dire avant, pendant l’attente et après chaque prière. Tu les coches prière par prière dans l’accueil.</p>'+DUAS.filter(function(x){return x.when==='prayer'}).map(duaCard).join('');
-    h+='<h2 style="margin:18px 0 6px">Selon ta situation</h2><p class="muted" style="margin:0 0 12px">Pour les moments où tu en as besoin : un choix à faire, un cœur lourd, une épreuve, une dette, un examen. Elles n’apparaissent pas dans ta liste du jour, sauf la dou’a de Yunus qui y est aussi.</p>'+sitGroups();
+    h+='<h2 style="margin:18px 0 6px">Selon votre situation</h2><p class="muted" style="margin:0 0 12px">Pour les moments où vous en avez besoin : un choix à faire, un cœur lourd, une épreuve, une dette, un examen. Elles n’apparaissent pas dans votre liste du jour, sauf la dou’a de Yunus qui y est aussi.</p>'+sitGroups();
   }else if(V.dsub==='noms'){
     h+=viewNoms();
   }else if(V.dsub==='notes'){
     h+=viewNotes();
   }else{
-    h+='<section class="card"><h2>Mes invocations</h2><p class="muted" style="margin:0 0 12px">Ajoute les invocations que tu veux dire, avec le texte que tu veux, dans la langue que tu veux, y compris en arabe. Elles apparaîtront dans « À ne pas oublier ». L’appli ne vérifie pas les textes que tu ajoutes : vérifie-les dans une source fiable.</p>'+
+    h+='<section class="card"><h2>Mes invocations</h2><p class="muted" style="margin:0 0 12px">Ajoutez les invocations que vous voulez dire, avec le texte que vous voulez, dans la langue que vous voulez, y compris en arabe. Elles apparaîtront dans « À ne pas oublier ». L’appli ne vérifie pas les textes que vous ajoutez : vérifiez-les dans une source fiable.</p>'+
       '<div class="stack"><input id="cd-title" class="field" dir="auto" type="text" placeholder="Nom (par exemple : avant de dormir)" aria-label="Nom de l’invocation"><textarea dir="auto" id="cd-text" class="field" style="min-height:120px" placeholder="Le texte (facultatif)" aria-label="Texte de l’invocation"></textarea></div><div class="sub">À dire</div><div class="chips" style="margin:0 0 12px">'+[['any','Chaque jour'],['both','Matin et soir'],['friday','Le vendredi'],['prayer','Autour des prières']].map(function(x){var on=V.cwhen===x[0];return '<button class="chip'+(on?' on':'')+'" data-a="cwhen" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join('')+'</div><button class="btn" data-a="add-cdua" style="width:100%">Ajouter</button>';
     if(S.customDuas.length){
       h+='<div class="sub">Ma liste</div>'+S.customDuas.map(function(c){var sure=V.del===c.id;return '<div class="acc" style="margin-bottom:8px"><div class="acc-b" style="padding-top:12px"><div class="stack"><input class="field" dir="auto" type="text" data-f="cdtitle" data-id="'+esc(c.id)+'" value="'+esc(c.title)+'" aria-label="Nom"><textarea dir="auto" class="field" style="min-height:100px" data-f="cdtext" data-id="'+esc(c.id)+'" aria-label="Texte">'+esc(c.text)+'</textarea></div><div class="chips">'+[['any','Chaque jour'],['both','Matin et soir'],['friday','Le vendredi'],['prayer','Autour des prières']].map(function(x){var on=(c.when||'any')===x[0];return '<button class="chip'+(on?' on':'')+'" data-a="cdwhen" data-id="'+esc(c.id)+'" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join('')+'</div>'+'<div style="margin-top:8px"><button class="del'+(sure?' sure':'')+'" style="min-height:40px" data-a="del-cdua" data-id="'+esc(c.id)+'">'+(sure?'Confirmer':'Supprimer')+'</button></div></div></div>'}).join('');
     }
     h+='</section>';
     var ok=S.carnet.filter(function(c){return c.answered}).length;
-    h+='<section class="card"><h2>Mes demandes à Allah</h2><p class="muted" style="margin:0 0 12px">Écris ce que tu demandes. Quand c’est exaucé, marque-le : tu garderas la trace de chaque réponse.</p>'+
+    h+='<section class="card"><h2>Mes demandes à Allah</h2><p class="muted" style="margin:0 0 12px">Écrivez ce que vous demandez. Quand c’est exaucé, marquez-le : vous garderez la trace de chaque réponse.</p>'+
       '<div class="add"><input id="n-text" class="field" dir="auto" type="text" maxlength="2000" placeholder="Ma demande" aria-label="Ma demande"><button class="btn" data-a="add-carnet">Ajouter</button></div>';
     if(S.carnet.length){
       h+='<p class="muted" style="margin:12px 0 4px">'+ok+' exaucée'+(ok>1?'s':'')+' sur '+S.carnet.length+'</p>';
@@ -1201,7 +1201,7 @@ function viewFast(){
   var k=V.date,d=view(k),f=fastInfo(k),h=hijri(k),t=todayKey();
   var out=banner()+header('Mon jeûne');
   var status;
-  if(!h)status='Le calendrier hégirien n’est pas disponible sur cet appareil. Tu peux quand même noter tes jeûnes.';
+  if(!h)status='Le calendrier hégirien n’est pas disponible sur cet appareil. Vous pouvez quand même noter vos jeûnes.';
   else if(f.ban)status=f.ban;
   else if(f.obl)status='Ramadan : jeûne obligatoire.';
   else if(f.rec)status='Jeûne conseillé : '+f.labels.join(' · ')+'.';
@@ -1209,10 +1209,10 @@ function viewFast(){
   var fasted=d.fast==='sunna'||d.fast==='ramadan';
   out+='<section class="card"><h2>Ce jour</h2><p class="status">'+esc(status)+'</p>'+
     '<button class="row'+(fasted?' on':'')+'" data-a="fast" data-v="main"'+(f.ban?' disabled':'')+' aria-pressed="'+fasted+'"><span class="box"></span><span>J’ai jeûné</span></button>'+
-    '<button class="row'+(d.fast==='missed'?' on':'')+'" data-a="fast" data-v="missed"'+(f.ban?' disabled':'')+' aria-pressed="'+(d.fast==='missed')+'"><span class="box"></span><span>Je n’ai pas jeûné (jour à rattraper)</span></button>'+(d.fast==='missed'?'<p class="muted" style="margin:4px 0 0;font-size:13px">Pourquoi ? (pour te rappeler)</p>'+whyChips(d):'')+
+    '<button class="row'+(d.fast==='missed'?' on':'')+'" data-a="fast" data-v="missed"'+(f.ban?' disabled':'')+' aria-pressed="'+(d.fast==='missed')+'"><span class="box"></span><span>Je n’ai pas jeûné (jour à rattraper)</span></button>'+(d.fast==='missed'?'<p class="muted" style="margin:4px 0 0;font-size:13px">Pourquoi ? (pour vous rappeler)</p>'+whyChips(d):'')+
     '<button class="row'+(d.fast==='qada'?' on':'')+'" data-a="fast" data-v="qada"'+(f.ban?' disabled':'')+' aria-pressed="'+(d.fast==='qada')+'" style="margin-bottom:0"><span class="box"></span><span>Jour de rattrapage de Ramadan</span></button></section>';
   var nx=nextRec();
-  out+='<section class="card"><h2>Les jours blancs</h2><p class="muted" style="margin:0 0 10px">Ce sont les <b>13, 14 et 15</b> de chaque mois du calendrier hégirien. On les appelle « blancs » parce que les nuits sont éclairées par la pleine lune. Jeûner trois jours par mois est une sunna recommandée.</p><details class="hp-q"><summary>Ce que dit le Prophète ﷺ</summary><div><p style="margin:0 0 8px"><b>Trois jours par mois (hadith authentique, Boukhari 1981).</b> Abou Hourayra a rapporté que son ami, le Prophète ﷺ, lui a recommandé trois choses : jeûner trois jours chaque mois, prier deux rak’at du Duha, et prier le Witr avant de dormir.</p><p style="margin:0"><b>Les 13, 14 et 15 (hadith hasan, Tirmidhi 761 et Nasaï 2424).</b> Le Prophète ﷺ a dit à Abou Dharr : « Si tu jeûnes trois jours du mois, jeûne les 13, 14 et 15. » Ce hadith est jugé <i>hasan</i> (bon), pas <i>sahih</i> : je te le précise pour être honnête.</p></div></details><details class="hp-q"><summary>Comment les repérer dans l’appli</summary><div>Dans l’Agenda et dans « Prochains jours conseillés » ci-dessous, ils apparaissent sous le nom « Jours blancs ». La date hégirienne est calculée : elle peut varier d’un jour selon l’observation de la lune dans ton pays.</div></details></section>';
+  out+='<section class="card"><h2>Les jours blancs</h2><p class="muted" style="margin:0 0 10px">Ce sont les <b>13, 14 et 15</b> de chaque mois du calendrier hégirien. On les appelle « blancs » parce que les nuits sont éclairées par la pleine lune. Jeûner trois jours par mois est une sunna recommandée.</p><details class="hp-q"><summary>Ce que dit le Prophète ﷺ</summary><div><p style="margin:0 0 8px"><b>Trois jours par mois (hadith authentique, Boukhari 1981).</b> Abou Hourayra a rapporté que son ami, le Prophète ﷺ, lui a recommandé trois choses : jeûner trois jours chaque mois, prier deux rak’at du Duha, et prier le Witr avant de dormir.</p><p style="margin:0"><b>Les 13, 14 et 15 (hadith hasan, Tirmidhi 761 et Nasaï 2424).</b> Le Prophète ﷺ a dit à Abou Dharr : « Si tu jeûnes trois jours du mois, jeûne les 13, 14 et 15. » Ce hadith est jugé <i>hasan</i> (bon), pas <i>sahih</i> : je vous le précise pour être honnête.</p></div></details><details class="hp-q"><summary>Comment les repérer dans l’appli</summary><div>Dans l’Agenda et dans « Prochains jours conseillés » ci-dessous, ils apparaissent sous le nom « Jours blancs ». La date hégirienne est calculée : elle peut varier d’un jour selon l’observation de la lune dans votre pays.</div></details></section>';
   out+='<section class="card"><h2>Prochains jours conseillés</h2>';
   if(!nx.length)out+='<p class="muted" style="margin:0">Aucun jour conseillé dans les 75 prochains jours.</p>';
   else out+=nx.map(function(n){return '<div class="up"><div>'+esc(frShort(n.k))+'<small>'+esc(n.f.labels.join(' · '))+(hijriStr(n.k)?' · '+esc(hijriStr(n.k)):'')+'</small></div><div class="when">'+when(n.i)+'</div></div>'}).join('');
@@ -1224,7 +1224,7 @@ function viewFast(){
     '<p class="muted" style="margin:10px 0 0">28 derniers jours. Couleur : jeûné. Jour manqué, à rattraper : <b style="color:#d6336c">rose</b> règles, <b style="color:#e67e22">orange</b> maladie, <b style="color:#2980b9">bleu</b> voyage, <b style="color:#7f8c8d">gris</b> autre raison, <b style="color:#c0392b">rouge</b> sans raison choisie. <b style="color:#2e7d5b">Vert</b> : jour rattrapé. Pointillé : jour conseillé non jeûné. Vide : rien de noté.</p></section>';
   var made=Object.keys(S.days).filter(function(x){return S.days[x].fast==='qada'}).length,ml=missedDays(),total=ml.length+S.qadaTotal,left=Math.max(0,total-made);
   out+='<section class="card"><h2>Jours à rattraper</h2><div class="kpis" style="margin-bottom:12px"><div class="kpi"><b style="color:#c0392b">'+left+'</b><span>restant'+(left>1?'s':'')+'</span></div><div class="kpi"><b>'+ml.length+'</b><span>manqués notés</span></div><div class="kpi"><b>'+made+'</b><span>rattrapés</span></div></div>'+
-    '<p class="muted" style="margin:0 0 12px">Chaque jour où tu notes « Je n’ai pas jeûné », il s’ajoute ici en rouge. Chaque fois que tu notes « Jour de rattrapage », le compte baisse.</p>'+
+    '<p class="muted" style="margin:0 0 12px">Chaque jour où vous notez « Je n’ai pas jeûné », il s’ajoute ici en rouge. Chaque fois que vous notez « Jour de rattrapage », le compte baisse.</p>'+
     '<p class="muted" style="margin:0 0 6px;font-size:13px"><b>Jours d’autres années</b> (non notés dans l’appli) : '+S.qadaTotal+'</p><div class="step"><button class="icon-btn" data-a="qada-minus" aria-label="Moins un jour">−</button><div><div class="big">'+S.qadaTotal+'</div></div><button class="icon-btn" data-a="qada-plus" aria-label="Plus un jour">+</button></div>';
   if(ml.length)out+='<h3 style="margin:16px 0 8px;font-size:15px">Mes jours manqués</h3>'+ml.slice(0,40).map(function(x){var w=WHY[S.days[x].fastWhy];return '<div class="up"><div><span style="color:'+whyCol(x)+'">●</span> '+esc(frShort(x))+'<small>'+(hijriStr(x)?esc(hijriStr(x)):'')+'</small></div><div class="when">'+(w?esc(w):'')+'</div></div>'}).join('');
   out+='</section>';
@@ -1248,7 +1248,7 @@ function ramCard(){
   if(k===todayKey()){
     nr=nextRamadan();
     if(nr&&nr.i<=70){
-      return '<section class="card"><h2>Ramadan approche</h2><p class="muted" style="margin:0 0 10px">Début prévu vers le '+esc(frDate(nr.k))+', soit dans '+nr.i+' jour'+(nr.i>1?'s':'')+'. La date réelle dépend de l’annonce de ta mosquée.</p><div class="chips" style="margin-top:0"><button class="chip" data-a="goto" data-v="quran">Planifier ma khatma</button><button class="chip" data-a="goto" data-v="sadaqa">Fixer mon objectif sadaqa</button><button class="chip" data-a="goto" data-v="fast">Mes jours à rattraper</button></div></section>';
+      return '<section class="card"><h2>Ramadan approche</h2><p class="muted" style="margin:0 0 10px">Début prévu vers le '+esc(frDate(nr.k))+', soit dans '+nr.i+' jour'+(nr.i>1?'s':'')+'. La date réelle dépend de l’annonce de votre mosquée.</p><div class="chips" style="margin-top:0"><button class="chip" data-a="goto" data-v="quran">Planifier ma khatma</button><button class="chip" data-a="goto" data-v="sadaqa">Fixer mon objectif sadaqa</button><button class="chip" data-a="goto" data-v="fast">Mes jours à rattraper</button></div></section>';
     }
   }
   return '';
@@ -1264,7 +1264,7 @@ function surRow(x){
 }
 function viewSurahs(){
   var f=V.surf||'all',q=nrm(V.surq||'');
-  var h='<section class="card"><h2>Les 114 sourates</h2><p class="muted" style="margin:0 0 10px">De quoi parle chaque sourate, en une phrase. Touche une sourate pour la lire.</p>'+
+  var h='<section class="card"><h2>Les 114 sourates</h2><p class="muted" style="margin:0 0 10px">De quoi parle chaque sourate, en une phrase. Touchez une sourate pour la lire.</p>'+
     '<input id="sur-q" class="field" type="search" inputmode="search" placeholder="Chercher un nom ou un numéro" value="'+esc(V.surq||'')+'" data-f="surq" aria-label="Chercher une sourate">'+
     '<div class="chips" style="margin:10px 0 0">'+[['all','Toutes'],['M','Mecquoises'],['D','Médinoises']].map(function(c){return '<button class="chip'+(f===c[0]?' on':'')+'" data-a="sur-f" data-v="'+c[0]+'" aria-pressed="'+(f===c[0])+'">'+c[1]+'</button>'}).join('')+'</div></section>';
   h+='<div id="sur-list">'+SURAHS.filter(function(x){return f==='all'||x[5]===f}).map(surRow).join('')+'</div><p id="sur-none" class="muted" style="display:none;text-align:center">Aucune sourate ne correspond.</p>';
@@ -1298,11 +1298,11 @@ function viewTrack(){
     h+='<div class="stack" style="margin-top:12px"><div style="display:flex;gap:10px"><div style="flex:1"><label class="sub" for="qc-v" style="display:block;margin-top:0">Verset</label><input id="qc-v" class="field" type="number" inputmode="numeric" min="1" max="'+sel[4]+'" placeholder="sur '+sel[4]+'" data-f="qcv" value="'+(cur.v||'')+'"></div>'+
       '<div style="flex:1"><label class="sub" for="qc-p" style="display:block;margin-top:0">Page</label><input id="qc-p" class="field" type="number" inputmode="numeric" min="1" max="604" placeholder="sur 604" data-f="qcp" value="'+(cur.p||'')+'"></div></div>'+
       '<button class="btn'+(e.r?'':' ghost')+'" data-a="qs-read" data-id="'+sel[0]+'" aria-pressed="'+e.r+'">'+(e.r?'✓ Sourate terminée (touche pour annuler)':'J’ai terminé cette sourate')+'</button></div>';
-  }else h+='<p class="muted" style="margin:10px 0 0">Choisis la sourate que tu lis : tu pourras noter le verset, la page et tes notes.</p>';
+  }else h+='<p class="muted" style="margin:10px 0 0">Choisissez la sourate que vous lisez : vous pourrez noter le verset, la page et vos notes.</p>';
   h+='</section>';
   if(sel){
     var cnt=qsEntry(sel[0]).n.length;
-    h+='<section class="card"><h2>Mes notes sur '+esc(sel[1])+'</h2><textarea id="qc-n" dir="auto" class="field" style="min-height:110px" data-f="qcdraft" maxlength="20000" placeholder="Écris une note : ce que je retiens, une question, un verset qui m’a touchée…">'+esc(V.qdraft||'')+'</textarea>'+
+    h+='<section class="card"><h2>Mes notes sur '+esc(sel[1])+'</h2><textarea id="qc-n" dir="auto" class="field" style="min-height:110px" data-f="qcdraft" maxlength="20000" placeholder="Écrivez une note : ce que je retiens, une question, un verset qui m’a touchée…">'+esc(V.qdraft||'')+'</textarea>'+
       '<button class="btn" style="margin-top:10px" data-a="qn-add">Ajouter la note</button>'+
       (cnt?'<div class="sub">'+cnt+' note'+(cnt>1?'s':'')+' · la plus récente en haut</div>'+qnList(sel[0]):'<p class="muted" style="margin:10px 0 0">Pas encore de note pour cette sourate.</p>')+'</section>';
   }
@@ -1321,8 +1321,8 @@ function viewAllNotes(){
   SURAHS.forEach(function(x){var e=qsEntry(x[0]);if(!e.n.length)return;
     var ns=e.n.filter(function(y){return !q||nrm(y.t+' '+x[1]+' '+x[3]+' '+x[0]).indexOf(q)>=0});
     if(ns.length){tot+=ns.length;groups.push([x,ns,e])}});
-  var h='<section class="card"><h2>Toutes mes notes</h2><p class="muted" style="margin:0 0 10px">Tes notes, classées par sourate. Touche une sourate pour la reprendre et en ajouter ou en corriger.</p><input id="qn-q" class="field" type="search" placeholder="Chercher dans mes notes" value="'+esc(V.qnq||'')+'" data-f="qnq" aria-label="Chercher dans mes notes"></section>';
-  if(!groups.length)return h+'<p class="muted" style="text-align:center">'+(q?'Aucune note ne correspond.':'Tu n’as pas encore écrit de note. Va dans « Mon suivi », choisis une sourate et touche « Ajouter la note ».')+'</p>';
+  var h='<section class="card"><h2>Toutes mes notes</h2><p class="muted" style="margin:0 0 10px">Vos notes, classées par sourate. Touchez une sourate pour la reprendre et en ajouter ou en corriger.</p><input id="qn-q" class="field" type="search" placeholder="Chercher dans mes notes" value="'+esc(V.qnq||'')+'" data-f="qnq" aria-label="Chercher dans mes notes"></section>';
+  if(!groups.length)return h+'<p class="muted" style="text-align:center">'+(q?'Aucune note ne correspond.':'Vous n’avez pas encore écrit de note. Allez dans « Mon suivi », choisissez une sourate et touchez « Ajouter la note ».')+'</p>';
   h+=groups.map(function(g){var x=g[0],e=g[2];
     return '<div class="sur open" style="padding:8px 12px 12px"><button class="surh" style="width:100%;padding:4px 0" data-a="qs-open-track" data-id="'+x[0]+'"><span class="surn">'+x[0]+'</span><span class="surt"><b>'+esc(x[1])+'</b><small>'+g[1].length+' note'+(g[1].length>1?'s':'')+(e.v?' · verset '+e.v:'')+(e.p?' · page '+e.p:'')+'</small></span><span class="sura" lang="ar" dir="rtl">'+esc(x[2])+'</span></button>'+
       g[1].map(function(y){return '<div style="border-top:1px solid var(--line);padding:8px 0 0;margin-top:8px">'+(y.d?'<div class="muted" style="font-size:13px">'+esc(qnDate(y.d))+'</div>':'')+'<p style="margin:2px 0 0;white-space:pre-wrap">'+esc(y.t)+'</p></div>'}).join('')+'</div>'}).join('');
@@ -1341,7 +1341,7 @@ function viewQuranPlan(){
   var h=banner()+plain('Mon Coran','Pages du mushaf de Médine : 604 pages, environ 20 par juz.'),q=S.quran,p=qPlan(todayKey()),i,nr;
   if(!q.start){
     nr=nextRamadan();
-    h+='<section class="card"><h2>Planifier ma lecture</h2><p class="muted" style="margin:0 0 12px">Choisis en combien de jours tu veux finir le Coran. L’appli calcule ton objectif de pages par jour et te prévient quand tu prends du retard.</p><div class="chips" style="margin:0 0 4px">'+
+    h+='<section class="card"><h2>Planifier ma lecture</h2><p class="muted" style="margin:0 0 12px">Choisissez en combien de jours vous voulez finir le Coran. L’appli calcule votre objectif de pages par jour et vous prévient quand vous prenez du retard.</p><div class="chips" style="margin:0 0 4px">'+
       [15,30,60,90].map(function(n){var on=!V.qram&&V.qdays===n;return '<button class="chip'+(on?' on':'')+'" data-a="q-days" data-n="'+n+'" aria-pressed="'+on+'">'+n+' jours</button>'}).join('')+'</div>'+
       '<label class="sub" for="q-custom" style="display:block">Ou un autre nombre de jours (1 à 365)</label><input id="q-custom" class="field num" type="text" inputmode="numeric" maxlength="3" placeholder="Ex. 45">';
     if(nr)h+='<div class="chips"><button class="chip'+(V.qram?' on':'')+'" data-a="q-ram" aria-pressed="'+V.qram+'">Commencer au 1er Ramadan (30 jours, vers le '+esc(frShort(nr.k))+')</button></div>';
@@ -1354,17 +1354,17 @@ function viewQuranPlan(){
   }else{
     h+='<section class="card"><h2>Jour '+p.day+' sur '+p.days+'</h2><div class="pbar" role="img" aria-label="'+p.total+' pages lues sur '+QP+'"><i style="width:'+Math.round(p.pct*100)+'%"></i></div><p class="muted" style="margin:0">'+p.total+' pages lues sur '+QP+(p.total<QP?' · prochaine page : '+(p.total+1)+' (juz ≈ '+juzOf(p.total+1)+')':'')+'</p></section>';
     if(p.finished){
-      h+='<div class="warn">Khatma terminée. Alhamdulillah, qu’Allah l’accepte de toi.</div>';
+      h+='<div class="warn">Khatma terminée. Alhamdulillah, qu’Allah l’accepte de vous.</div>';
     }else{
       h+='<section class="card"><h2>Aujourd’hui</h2><p class="status">Objectif : '+p.goal+' page'+(p.goal>1?'s':'')+' · lues : '+p.today+'</p>';
-      if(p.late>0)h+='<div class="warn" style="margin-top:0">Tu as '+p.late+' page'+(p.late>1?'s':'')+' de retard sur ton plan. Pour finir à temps, l’objectif du jour monte à '+p.goal+' pages.</div>';
+      if(p.late>0)h+='<div class="warn" style="margin-top:0">Vous avez '+p.late+' page'+(p.late>1?'s':'')+' de retard sur votre plan. Pour finir à temps, l’objectif du jour monte à '+p.goal+' pages.</div>';
       else if(p.done)h+='<div class="warn" style="margin-top:0">Objectif du jour atteint. Alhamdulillah.</div>';
       h+='<div class="btnrow"><button class="btn ghost" data-a="q-add" data-n="1">+1 page</button><button class="btn ghost" data-a="q-add" data-n="5">+5</button><button class="btn ghost" data-a="q-add" data-n="10">+10</button></div>'+
         '<div class="btnrow" style="margin-top:8px"><button class="btn" data-a="q-goal">Objectif du jour fait</button><button class="btn ghost" data-a="q-sub">−1 page</button></div></section>';
     }
-    h+='<section class="card"><h2>Ma page actuelle</h2><p class="muted" style="margin:0 0 10px">Tu lis dans ton propre Coran ? Indique la dernière page lue.</p><div class="add"><input id="q-page" class="field" dir="auto" type="text" inputmode="numeric" maxlength="3" placeholder="De 0 à 604" aria-label="Dernière page lue"><button class="btn" data-a="q-set">Mettre à jour</button></div><p class="msg" role="status" aria-live="polite">'+esc(V.qmsg)+'</p></section>';
+    h+='<section class="card"><h2>Ma page actuelle</h2><p class="muted" style="margin:0 0 10px">Vous lisez dans votre propre Coran ? Indiquez la dernière page lue.</p><div class="add"><input id="q-page" class="field" dir="auto" type="text" inputmode="numeric" maxlength="3" placeholder="De 0 à 604" aria-label="Dernière page lue"><button class="btn" data-a="q-set">Mettre à jour</button></div><p class="msg" role="status" aria-live="polite">'+esc(V.qmsg)+'</p></section>';
   }
-  h+='<section class="card"><h2>Rappel quotidien</h2><p class="muted" style="margin:0">Une page web ne peut pas t’envoyer de notification quand elle est fermée. Ici, ton objectif du jour et ton retard s’affichent dès que tu ouvres l’appli, sur l’accueil et dans cet onglet. Pour un vrai rappel, mets une alarme sur ton téléphone à l’heure où tu veux lire.</p></section>';
+  h+='<section class="card"><h2>Rappel quotidien</h2><p class="muted" style="margin:0">Une page web ne peut pas vous envoyer de notification quand elle est fermée. Ici, votre objectif du jour et votre retard s’affichent dès que vous ouvrez l’appli, sur l’accueil et dans cet onglet. Pour un vrai rappel, mettez une alarme sur votre téléphone à l’heure où vous voulez lire.</p></section>';
   var sure=V.del==='qreset';
   h+='<section class="card"><h2>Mon plan</h2><button class="del'+(sure?' sure':'')+'" style="width:100%;min-height:46px" data-a="q-reset">'+(sure?'Confirmer : tout effacer':'Arrêter ce plan et recommencer')+'</button></section>';
   return h;
@@ -1378,7 +1378,7 @@ function viewSadaqaMine(){
   var goal=S.sadaqaGoal,pct=goal>0?Math.min(1,mTot/goal):0;
   var mname=new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric'}).format(new Date());
   var jn=V.jnote||'';V.jnote='';
-  var h=banner()+plain('Ma sadaqa','Note ce que tu donnes, tu garderas la trace.')+sadSeg();
+  var h=banner()+plain('Ma sadaqa','Notez ce que vous donnez, vous garderez la trace.')+sadSeg();
   h+='<section class="card"><h2 style="text-transform:capitalize">'+esc(mname)+'</h2><div class="kpis" style="margin-bottom:0"><div class="kpi"><b style="font-size:22px">'+esc(eur(mTot))+'</b><span>donnés</span></div><div class="kpi"><b>'+mon.length+'</b><span>gestes</span></div><div class="kpi"><b>'+Object.keys(days).length+'</b><span>jours</span></div></div>';
   if(goal>0)h+='<div class="sub">Objectif du mois : '+esc(eur(goal))+(mTot>=goal?' · atteint, Alhamdulillah':' · il reste '+esc(eur(Math.round((goal-mTot)*100)/100)))+'</div><div class="pbar" role="img" aria-label="'+Math.round(pct*100)+' % de l’objectif"><i style="width:'+Math.round(pct*100)+'%"></i></div>';
   h+='<p class="muted" style="margin:10px 0 0">'+(tod.length?'Aujourd’hui : '+tod.length+' geste'+(tod.length>1?'s':'')+' noté'+(tod.length>1?'s':'')+'.':'Rien de noté aujourd’hui. Un petit geste suffit pour commencer.')+' Cette année : '+esc(eur(sSum(yr)))+'.</p></section>';
@@ -1406,7 +1406,7 @@ var JAR=[
  h:['Le Prophète ﷺ a dit : tout musulman qui plante un arbre ou sème une graine, et dont mange un oiseau, une personne ou un animal, cela compte pour lui comme une aumône.'],
  src:'Sahih al-Bukhari 2320 (rapporté par Anas ibn Mālik).',
  grade:'Hadith authentique (Bukhari).',
- ideas:['Planter un arbre fruitier dans un jardin, ou des graines dans un pot ou sur un balcon.','Participer à une plantation avec une association locale.','Prendre soin d’une plante que tu as déjà plantée.']},
+ ideas:['Planter un arbre fruitier dans un jardin, ou des graines dans un pot ou sur un balcon.','Participer à une plantation avec une association locale.','Prendre soin d’une plante que vous avez déjà plantée.']},
 {id:'coran',t:'Le Coran',sub:'Apprendre et enseigner',
  intro:'Le Coran est le savoir le plus précieux. Aider les autres à l’apprendre, ou leur permettre de le lire, fait partie du savoir dont on tire profit.',
  h:['ʿUthmān a rapporté que le Prophète ﷺ a dit : « Les meilleurs d’entre vous sont ceux qui apprennent le Coran et l’enseignent. »','Le Prophète ﷺ a aussi dit : quand l’homme meurt, ses actes s’arrêtent sauf trois : une aumône continue, un savoir dont on tire profit, ou un enfant pieux qui invoque pour lui.'],
@@ -1418,7 +1418,7 @@ var JAR=[
  h:['ʿUthmān ibn ʿAffān a dit : « J’ai entendu le Prophète ﷺ dire : Quiconque construit une mosquée, Allah lui construira une maison semblable au Paradis. »'],
  src:'Sahih al-Bukhari 450.',
  grade:'Hadith authentique (Bukhari).',
- ideas:['Participer à la construction ou à la rénovation de ta mosquée, selon ton budget.','Offrir ce dont elle a besoin : tapis, eau, chauffage, livres.','Donner de ton temps pour l’entretenir.']},
+ ideas:['Participer à la construction ou à la rénovation de votre mosquée, selon votre budget.','Offrir ce dont elle a besoin : tapis, eau, chauffage, livres.','Donner de votre temps pour l’entretenir.']},
 {id:'savoir',t:'Le savoir',sub:'Enseigner, transmettre',
  intro:'Enseigner ou transmettre un savoir utile, pour que d’autres l’apprennent et le mettent en pratique.',
  h:['Le Prophète ﷺ a dit : quand l’homme meurt, ses actes s’arrêtent sauf trois : une aumône continue, un savoir dont on tire profit, ou un enfant pieux qui invoque pour lui.'],
@@ -1426,11 +1426,11 @@ var JAR=[
  grade:'Hadith authentique (Muslim).',
  ideas:['Apprendre à quelqu’un la prière, ou à lire le Coran.','Partager un cours ou un contenu fiable, en vérifiant sa source.','Offrir un livre utile, ou aider quelqu’un à payer sa formation.','Écrire ou créer un contenu utile qui restera.']},
 {id:'enfant',t:'Un enfant pieux',sub:'Éduquer, transmettre',
- intro:'Éduquer ses enfants dans le bien : leurs invocations pour toi continuent après toi.',
+ intro:'Éduquer ses enfants dans le bien : leurs invocations pour vous continuent après vous.',
  h:['Le Prophète ﷺ a dit : quand l’homme meurt, ses actes s’arrêtent sauf trois : une aumône continue, un savoir dont on tire profit, ou un enfant pieux qui invoque pour lui.'],
  src:'Sahih Muslim 1631.',
  grade:'Hadith authentique (Muslim).',
- ideas:['Transmettre la prière, le Coran, les bonnes manières.','Invoquer pour tes enfants, et leur apprendre à invoquer.','Les accompagner avec douceur et patience.']}
+ ideas:['Transmettre la prière, le Coran, les bonnes manières.','Invoquer pour vos enfants, et leur apprendre à invoquer.','Les accompagner avec douceur et patience.']}
 ];
 function sadSeg(){var ss=V.ssub||'mine';return '<div class="seg w3">'+[['mine','Ma sadaqa'],['jar','Sadaqa jariya'],['proj','Mes projets']].map(function(x){return '<button class="'+(ss===x[0]?'on':'')+'" data-a="ssub" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
 function viewSadaqaJar(){
@@ -1439,7 +1439,7 @@ function viewSadaqaJar(){
   if(!it){
     h+=gdCard('Une aumône qui continue','<p class="muted" style="margin:0 0 10px">Le Prophète ﷺ a dit : quand l’homme meurt, ses actes s’arrêtent sauf trois : <b>une aumône continue, un savoir dont on tire profit, un enfant pieux qui invoque pour lui</b>.</p>'+gdSrc('Source : Sahih Muslim 1631 (authentique).'));
     h+='<div class="jar-grid">'+JAR.map(function(x){return '<button class="jar-t" data-a="jopen" data-v="'+x.id+'"><b>'+esc(x.t)+'</b><span>'+esc(x.sub)+'</span></button>'}).join('')+'</div>';
-    h+='<p class="gd-src" style="text-align:center;margin:12px 0 16px">Choisis un thème pour voir ce que dit le hadith, et comment le vivre. Tu peux commencer petit, selon ton budget.</p>';
+    h+='<p class="gd-src" style="text-align:center;margin:12px 0 16px">Choisissez un thème pour voir ce que dit le hadith, et comment le vivre. Vous pouvez commencer petit, selon votre budget.</p>';
     return h;
   }
   h+='<div class="gd-top"><button class="btn ghost gd-back" data-a="jback">← Tous les thèmes</button></div><h1 class="gd-title">'+esc(it.t)+'</h1>';
@@ -1458,11 +1458,11 @@ function lab2(arr,id){var r='';arr.forEach(function(x){if(x[0]===id)r=x[1]});ret
 function delBtn(act,id){var sure=V.del===id;return '<button class="del'+(sure?' sure':'')+'" style="min-height:40px;min-width:84px" data-a="'+act+'" data-id="'+esc(id)+'">'+(sure?'Confirmer':'Supprimer')+'</button>'}
 function viewProjets(){
   var sub=V.psub||'proj',t=todayKey();
-  var h=banner()+plain('Mes projets de foi','Ce que tu prépares, apprends et donnes pour Allah.')+sadSeg();
+  var h=banner()+plain('Mes projets de foi','Ce que vous préparez, apprenez et donnez pour Allah.')+sadSeg();
   h+='<div class="seg w3">'+[['proj','En cours'],['dep','Dépenses'],['liv','Livres lus']].map(function(x){return '<button class="'+(sub===x[0]?'on':'')+'" data-a="psub" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
   if(sub==='proj'){
     h+='<section class="card"><h2>Nouveau projet</h2><div class="chips" style="margin:0 0 10px">'+PTYPES.map(function(x){var on=(V.ptype||'omra')===x[0];return '<button class="chip'+(on?' on':'')+'" data-a="pj-type" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join('')+'</div><div class="stack"><input id="pj-name" class="field" dir="auto" type="text" maxlength="60" placeholder="Nom du projet (par exemple : Omra avec ma famille)" aria-label="Nom du projet"><input id="pj-target" class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" placeholder="Budget à réunir, en euros" aria-label="Budget à réunir"><button class="btn" data-a="pj-add">Ajouter le projet</button></div>'+(V.pmsg?'<p class="msg" role="status" aria-live="polite">'+esc(V.pmsg)+'</p>':'')+'</section>';
-    if(!S.projets.length)h+='<p class="muted" style="margin:12px 0">Aucun projet pour l’instant. Pour l’Omra ou le Hajj, des étapes toutes prêtes seront ajoutées : tu peux les modifier.</p>';
+    if(!S.projets.length)h+='<p class="muted" style="margin:12px 0">Aucun projet pour l’instant. Pour l’Omra ou le Hajj, des étapes toutes prêtes seront ajoutées : vous pouvez les modifier.</p>';
     S.projets.forEach(function(e){
       var pct=e.target>0?Math.min(100,Math.round(e.saved/e.target*100)):0,left=Math.max(0,Math.round((e.target-e.saved)*100)/100),dn=e.steps.filter(function(x){return x.done}).length;
       h+='<section class="card"><h2>'+esc(e.name)+'</h2><div class="sub">'+esc(lab2(PTYPES,e.type))+'</div>';
@@ -1484,7 +1484,7 @@ function viewProjets(){
     else h+=S.depf.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0}).slice(0,60).map(function(e){return '<div class="ent"><div>'+esc(lab2(DCATS,e.cat))+(e.note?' · '+esc(e.note):'')+'<small>'+esc(frShort(e.date))+'</small></div><div style="display:flex;align-items:center;gap:8px"><span class="amt">'+esc(eur(e.amt))+'</span>'+delBtn('dp-del',e.id)+'</div></div>'}).join('');
     h+='</section>';
   }else{
-    h+='<section class="card"><h2>Ajouter un livre lu</h2><div class="stack"><input id="lv-title" class="field" dir="auto" type="text" maxlength="100" placeholder="Titre du livre" aria-label="Titre du livre"><input id="lv-note" class="field" dir="auto" type="text" maxlength="200" placeholder="Un petit mot, ce que tu en retiens (facultatif)" aria-label="Note"><button class="btn" data-a="lv-add">Ajouter</button></div>'+(V.pmsg?'<p class="msg" role="status" aria-live="polite">'+esc(V.pmsg)+'</p>':'')+'</section>';
+    h+='<section class="card"><h2>Ajouter un livre lu</h2><div class="stack"><input id="lv-title" class="field" dir="auto" type="text" maxlength="100" placeholder="Titre du livre" aria-label="Titre du livre"><input id="lv-note" class="field" dir="auto" type="text" maxlength="200" placeholder="Un petit mot, ce que vous en retenez (facultatif)" aria-label="Note"><button class="btn" data-a="lv-add">Ajouter</button></div>'+(V.pmsg?'<p class="msg" role="status" aria-live="polite">'+esc(V.pmsg)+'</p>':'')+'</section>';
     h+='<section class="card"><h2>Mes livres lus · '+S.livres.length+'</h2>';
     if(!S.livres.length)h+='<p class="muted" style="margin:0">Aucun livre noté pour l’instant.</p>';
     else h+=S.livres.slice().reverse().map(function(e){return '<div class="ent"><div><b>'+esc(e.title)+'</b>'+(e.note?'<br><span class="muted">'+esc(e.note)+'</span>':'')+'<small>'+(e.date?esc(frShort(e.date)):'')+'</small></div>'+delBtn('lv-del',e.id)+'</div>'}).join('');
@@ -1496,7 +1496,7 @@ function viewProjets(){
 function viewSadaqa(){return V.ssub==='jar'?viewSadaqaJar():V.ssub==='proj'?viewProjets():viewSadaqaMine()}
 
 function viewNotes(){
-  var h='<section class="card"><h2>Mes notes à retenir</h2><p class="muted" style="margin:0 0 12px">Écris ce que tu veux garder : une leçon, un rappel, une invocation entendue, un conseil. Pas de limite ni de format imposé, en français, en arabe ou dans une autre langue.</p><div class="stack"><input id="nt-title" class="field" dir="auto" type="text" placeholder="Titre" aria-label="Titre de la note"><textarea dir="auto" id="nt-text" class="field" style="min-height:140px" placeholder="Ma note" aria-label="Ma note"></textarea><button class="btn" data-a="add-note">Ajouter</button></div></section>';
+  var h='<section class="card"><h2>Mes notes à retenir</h2><p class="muted" style="margin:0 0 12px">Écrivez ce que vous voulez garder : une leçon, un rappel, une invocation entendue, un conseil. Pas de limite ni de format imposé, en français, en arabe ou dans une autre langue.</p><div class="stack"><input id="nt-title" class="field" dir="auto" type="text" placeholder="Titre" aria-label="Titre de la note"><textarea dir="auto" id="nt-text" class="field" style="min-height:140px" placeholder="Ma note" aria-label="Ma note"></textarea><button class="btn" data-a="add-note">Ajouter</button></div></section>';
   if(!S.notes.length)return h;
   h+=S.notes.slice().reverse().map(function(n){
     var open=V.nopen===n.id,sure=V.del===n.id;
@@ -1529,12 +1529,12 @@ function prayerDuas(d,sel,nm){
     return '<div class="drow"><button class="row'+(on?' on':'')+'" data-a="dua" data-k="'+esc(key)+'" aria-pressed="'+on+'"><span class="box"></span><span dir="auto">'+esc(title)+'</span></button>'+lire+'</div>';
   }
   var cs=S.customDuas.filter(function(c){return c.when==='prayer'}).map(function(c){return row(c.id,c.title,true)}).join('');
-  return '<div class="sub">Avant et pendant l’attente de '+esc(nm)+'</div>'+row('pendant','Pendant l’appel à la prière : répète le muezzin')+row('adhan','Après l’appel à la prière')+row('entre','Entre l’adhan et l’iqama : demande ce que tu veux')+
+  return '<div class="sub">Avant et pendant l’attente de '+esc(nm)+'</div>'+row('pendant','Pendant l’appel à la prière : répète le muezzin')+row('adhan','Après l’appel à la prière')+row('entre','Entre l’adhan et l’iqama : demandez ce que vous voulez')+
     '<div class="sub">Après '+esc(nm)+'</div>'+row('salam','Pardon et paix (Astaghfirullah ×3…)')+row('tasbih','Subhan Allah 33, Al-hamdulillah 33, Allahu akbar 34')+cs;
 }
 function feelCard(d){
   var sel=pnSel(d),nm='';PRAYERS.forEach(function(p){if(p[0]===sel)nm=p[1]});
-  var h='<section class="card"><h2>Autour de ma prière</h2><p class="muted" style="margin:0 0 10px">Choisis ta prière, coche les invocations, puis écris ce que tu ressens et ce que tu confies à Allah. Ça reste sur ton téléphone.</p><div class="chips" style="margin:0 0 4px">'+
+  var h='<section class="card"><h2>Autour de ma prière</h2><p class="muted" style="margin:0 0 10px">Choisissez votre prière, cochez les invocations, puis écrivez ce que vous ressentez et ce que vous confiez à Allah. Cela reste sur votre téléphone.</p><div class="chips" style="margin:0 0 4px">'+
     PRAYERS.map(function(p){var on=sel===p[0],has=!!(d.pfeel[p[0]]||(d.pnote[p[0]]||'').trim());return '<button class="chip'+(on?' on':'')+'" data-a="pn" data-id="'+p[0]+'" aria-pressed="'+on+'">'+p[1]+(has?' ·':'')+'</button>'}).join('')+'</div>'+
     prayerDuas(d,sel,nm)+
     '<div class="sub">Ce que je ressens après '+esc(nm)+'</div><div class="chips" style="margin-top:0">'+
@@ -1556,15 +1556,15 @@ function remindCard(){
   if(V.date!==todayKey()||V.remHide)return '';
   var due=dueList(),d=view(todayKey()),hr=new Date().getHours(),extra=[];
   var pl=S.quran.start?qPlan(todayKey()):null;
-  if(pl&&pl.state==='on'&&!pl.done&&hr>=18)extra.push('Coran : il te reste '+Math.max(0,pl.goal-pl.today)+' page'+(pl.goal-pl.today>1?'s':'')+' pour ton objectif du jour.');
-  if(S.pt.set){var nx=ptNext();if(nx&&!nx.tomorrow&&nx.mins<=45)extra.push(ptNextText()+'. Pense à tes invocations autour de la prière.')}
+  if(pl&&pl.state==='on'&&!pl.done&&hr>=18)extra.push('Coran : il vous reste '+Math.max(0,pl.goal-pl.today)+' page'+(pl.goal-pl.today>1?'s':'')+' pour votre objectif du jour.');
+  if(S.pt.set){var nx=ptNext();if(nx&&!nx.tomorrow&&nx.mins<=45)extra.push(ptNextText()+'. Pensez à vos invocations autour de la prière.')}
   if(hr>=22){var missed=PRAYERS.filter(function(p){return !d.prayers[p[0]]}).map(function(p){return p[1]});if(missed.length)extra.push('Prières non cochées : '+missed.join(', ')+'.')}
   if(!due.length&&!extra.length)return '<div class="banner">Tout est fait pour le moment. Alhamdulillah.</div>';
-  var rt=hr<12?['Une petite lumière pour bien commencer','Quand tu peux, sans te presser.']:hr<18?['Un instant pour toi','Une petite pause avec Allah.']:['Avant de clore ta journée','Un dernier moment de douceur.'];
+  var rt=hr<12?['Une petite lumière pour bien commencer','Quand vous pouvez, sans vous presser.']:hr<18?['Un instant pour vous','Une petite pause avec Allah.']:['Avant de clore votre journée','Un dernier moment de douceur.'];
   var h='<section class="card remind"><div class="remh"><span class="remi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span><div><h2 style="margin:0">'+rt[0]+'</h2><p class="muted" style="margin:2px 0 0;font-size:13px">'+rt[1]+'</p></div></div><div style="height:10px"></div>';
   if(due.length){
     var shown=due.slice(0,4).map(esc).join(' · ')+(due.length>4?' et '+(due.length-4)+' autre'+(due.length-4>1?'s':''):'');
-    h+='<p style="margin:0 0 6px"><b>Tu as '+due.length+' invocation'+(due.length>1?'s':'')+' à dire, à ton rythme.</b><br><span class="muted">'+shown+'</span></p>';
+    h+='<p style="margin:0 0 6px"><b>Vous avez '+due.length+' invocation'+(due.length>1?'s':'')+' à dire, à votre rythme.</b><br><span class="muted">'+shown+'</span></p>';
   }
   extra.forEach(function(x){h+='<p style="margin:0 0 6px">'+esc(x)+'</p>'});
   h+='<div class="remb">'+(V.tab!=='today'?'<button class="link" data-a="goto" data-v="today" style="margin-top:0">Ouvrir ma liste du jour</button>':'<span></span>')+'<button class="link" data-a="rem-later" style="margin-top:0">Plus tard</button></div>';
@@ -1579,14 +1579,14 @@ function taskCard(){
   var k=V.date,t=todayKey();
   var list=S.tasks.filter(function(x){return x.date===k||(k===t&&x.date<k&&!x.done)});
   var h='<section class="card"><h2>Mon planning</h2>';
-  if(!list.length)h+='<p class="muted" style="margin:0 0 10px">Rien de prévu. Ajoute ce que tu ne veux pas oublier.</p>';
+  if(!list.length)h+='<p class="muted" style="margin:0 0 10px">Rien de prévu. Ajoutez ce que vous ne voulez pas oublier.</p>';
   h+=list.map(function(x){return tick(esc(x.text)+(x.date<k?'<br><span class="muted">prévu le '+esc(frShort(x.date))+'</span>':''),x.done,'data-a="task" data-id="'+esc(x.id)+'"')}).join('');
   return h+'<div class="add" style="margin-top:6px"><input id="t-text" class="field" dir="auto" type="text" placeholder="Nouvelle tâche" aria-label="Nouvelle tâche"><button class="btn" data-a="add-task">Ajouter</button></div></section>';
 }
 function viewPlan(){
   var t=todayKey(),from=addDays(t,-14);
   var list=S.tasks.filter(function(x){return x.date>=t||(!x.done&&x.date>=from)}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
-  var h='<section class="card"><h2>Mon planificateur</h2><p class="muted" style="margin:0 0 12px">Planifie ce que tu veux faire, aujourd’hui ou un autre jour. Ce qui est prévu pour aujourd’hui apparaît sur l’accueil, et ce que tu n’as pas fait reste visible jusqu’à ce que tu le coches.</p><div class="stack"><input id="t-date" class="field" type="date" value="'+t+'" aria-label="Date"><input id="t-text" class="field" dir="auto" type="text" placeholder="Que veux-tu prévoir ?" aria-label="Tâche"><button class="btn" data-a="add-task">Ajouter</button></div><div class="chips">'+['Appeler un proche','Réviser une sourate','Donner une sadaqa','Préparer mes affaires pour demain'].map(function(x){return '<button class="chip" data-a="task-idea" data-t="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div></section>';
+  var h='<section class="card"><h2>Mon planificateur</h2><p class="muted" style="margin:0 0 12px">Planifiez ce que vous voulez faire, aujourd’hui ou un autre jour. Ce qui est prévu pour aujourd’hui apparaît sur l’accueil, et ce que vous n’avez pas fait reste visible jusqu’à ce que vous le cochiez.</p><div class="stack"><input id="t-date" class="field" type="date" value="'+t+'" aria-label="Date"><input id="t-text" class="field" dir="auto" type="text" placeholder="Que voulez-vous prévoir ?" aria-label="Tâche"><button class="btn" data-a="add-task">Ajouter</button></div><div class="chips">'+['Appeler un proche','Réviser une sourate','Donner une sadaqa','Préparer mes affaires pour demain'].map(function(x){return '<button class="chip" data-a="task-idea" data-t="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div></section>';
   h+='<section class="card"><h2>À venir</h2>';
   if(!list.length)h+='<p class="muted" style="margin:0">Rien de prévu pour le moment.</p>';
   var last='';
@@ -1605,7 +1605,7 @@ function upcomingMarks(){
 }
 function viewMarks(){
   var list=upcomingMarks();
-  var h='<section class="card"><h2>Repères de l’année</h2><p class="muted" style="margin:0 0 10px">Les prochaines dates importantes du calendrier hégirien. Elles peuvent varier d’un jour selon ta mosquée.</p>';
+  var h='<section class="card"><h2>Repères de l’année</h2><p class="muted" style="margin:0 0 10px">Les prochaines dates importantes du calendrier hégirien. Elles peuvent varier d’un jour selon votre mosquée.</p>';
   if(!list.length)h+='<p class="muted" style="margin:0">Le calendrier hégirien n’est pas disponible sur cet appareil.</p>';
   h+=list.map(function(x){return '<div class="up"><div>'+esc(x.label)+'<small>'+esc(frDate(x.k))+' · '+esc(hijriStr(x.k))+'</small></div><div class="when">'+when(x.i)+'</div></div>'}).join('');
   return h+'</section>';
@@ -1613,7 +1613,7 @@ function viewMarks(){
 var PALS=[['creme','Crème, vert forêt et or','lumineux',['#1E3A2F','#FBF8F1']],['noir','Noir et or','classe',['#C9A24B','#0C0C0C']],['rose','Rose poudré','doux',['#B84A73','#FDF3F5']],['lilas','Lilas et rose','girly',['#8A4FA3','#F8F3FB']],['marine','Bleu marine','pour tous',['#1F3A68','#F7F4EE']]];
 
 function viewHabits(){
-  var h='<header class="top"><div><div class="hello">Mes habitudes</div><div class="date" style="text-transform:none">Choisis peu d’habitudes, tiens-les chaque jour.</div></div></header>';
+  var h='<header class="top"><div><div class="hello">Mes habitudes</div><div class="date" style="text-transform:none">Choisissez peu d’habitudes, tenez-les chaque jour.</div></div></header>';
   h+='<section class="card"><h2>Ajouter</h2><div class="add"><input id="newhabit" class="field" dir="auto" type="text" maxlength="100" placeholder="Nouvelle habitude" aria-label="Nouvelle habitude"><button class="btn" data-a="add-habit">Ajouter</button></div>';
   var avail=HABIT_IDEAS.filter(function(t){return !S.habits.some(function(x){return x.name===t})});
   if(avail.length){h+='<div class="sub">Idées</div><div class="chips" style="margin-top:0">'+avail.map(function(t){return '<button class="chip" data-a="idea-habit" data-t="'+esc(t)+'">+ '+esc(t)+'</button>'}).join('')+'</div>'}
@@ -1629,7 +1629,7 @@ function viewEvening(){
   var h=header('Mon bilan');
   h+='<section class="card"><h2>Mon bilan du soir</h2><p class="muted" style="margin:0 0 12px">Ce jour : '+pr+' prière'+(pr>1?'s':'')+' sur 5, '+hb+' habitude'+(hb>1?'s':'')+' sur '+S.habits.length+', '+dc.n+' invocation'+(dc.n>1?'s':'')+' sur '+dc.t+'.</p>'+
     '<label class="sub" for="bdone" style="display:block;margin-top:0">Ce que j’ai accompli aujourd’hui</label><textarea dir="auto" id="bdone" class="field" data-f="done" maxlength="5000">'+esc(b.done)+'</textarea></section>';
-  h+='<section class="card"><h2>Mes paroles et mes actes</h2><p class="muted" style="margin:0 0 12px">Écris sans te juger. Noter, c’est déjà avancer.</p>'+
+  h+='<section class="card"><h2>Mes paroles et mes actes</h2><p class="muted" style="margin:0 0 12px">Écrivez sans vous juger. Noter, c’est déjà avancer.</p>'+
     '<label class="sub" for="bgood" style="display:block;margin-top:0">Ce que j’ai dit ou fait de bien</label><textarea dir="auto" id="bgood" class="field" data-f="good" maxlength="5000" placeholder="Une parole douce, un service rendu, une patience…">'+esc(b.good)+'</textarea>'+
     '<label class="sub" for="bwrong" style="display:block">Ce que j’ai dit ou fait de pas bien</label><textarea dir="auto" id="bwrong" class="field" data-f="wrong" maxlength="5000" placeholder="Une parole qui a blessé, un moment d’énervement…">'+esc(b.wrong)+'</textarea>'+
     '<label class="sub" for="bbetter" style="display:block">L’effort que je veux faire demain</label><textarea dir="auto" id="bbetter" class="field" data-f="better" maxlength="5000" placeholder="Une seule chose, simple et précise">'+esc(b.better)+'</textarea>'+
@@ -1673,16 +1673,16 @@ function trialPreview(){
   var k=V.proPrev||'start',tabs=[['start','Début'],['mid','Pendant'],['end','Fin'],['lock','Fonction Pro']];
   var h='<div class="sub" style="margin:16px 0 6px">Aperçus de l’essai gratuit de 7 jours</div><div class="chips" style="margin:0 0 10px">'+tabs.map(function(t){return '<button class="chip'+(k===t[0]?' on':'')+'" data-a="pro-prev" data-v="'+t[0]+'" aria-pressed="'+(k===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>';
   var body='';
-  if(k==='start')body='<div class="mock"><h3>Bienvenue dans Lumière du jour Pro</h3><p>Profite de <b>7 jours gratuits</b> pour tout essayer. À la fin, tu choisis : continuer en Pro, ou garder la version gratuite.</p><button class="btn" disabled style="width:100%">Commencer mes 7 jours</button><p class="muted" style="margin:8px 0 0;font-size:13px">Tu gardes toujours l’essentiel gratuitement.</p></div>';
-  else if(k==='mid')body='<div class="mock slim"><div class="slimr"><b>Essai Pro</b><span>Il te reste 5 jours</span></div><div class="bar"><i style="width:29%"></i></div><button class="link" disabled style="margin:6px 0 0">Voir les offres</button></div><p class="muted" style="font-size:13px;margin:8px 0 0">Ce petit bandeau reste discret en haut de l’accueil pendant l’essai.</p>';
+  if(k==='start')body='<div class="mock"><h3>Bienvenue dans Lumière du jour Pro</h3><p>Profite de <b>7 jours gratuits</b> pour tout essayer. À la fin, vous choisissez : continuer en Pro, ou garder la version gratuite.</p><button class="btn" disabled style="width:100%">Commencer mes 7 jours</button><p class="muted" style="margin:8px 0 0;font-size:13px">Vous gardez toujours l’essentiel gratuitement.</p></div>';
+  else if(k==='mid')body='<div class="mock slim"><div class="slimr"><b>Essai Pro</b><span>Il vous reste 5 jours</span></div><div class="bar"><i style="width:29%"></i></div><button class="link" disabled style="margin:6px 0 0">Voir les offres</button></div><p class="muted" style="font-size:13px;margin:8px 0 0">Ce petit bandeau reste discret en haut de l’accueil pendant l’essai.</p>';
   else if(k==='end')body='<div class="mock"><h3>Ton essai est terminé</h3><p>Merci d’avoir essayé Lumière du jour Pro. Tu gardes toute la version gratuite. Pour retrouver le Pro :</p><div class="offers"><div class="offer"><span>Mensuel</span><b>Prix à définir</b></div><div class="offer best"><span>Annuel</span><b>Prix à définir</b><small>Le plus avantageux</small></div></div><button class="btn" disabled style="width:100%;margin-top:10px">Choisir mon offre</button><button class="link" disabled style="margin-top:6px">Continuer avec la version gratuite</button></div>';
-  else body='<div class="mock"><div class="blur"><b>Mon bilan de la semaine</b><div class="bar"><i style="width:70%"></i></div><div class="bar"><i style="width:45%"></i></div><div class="bar"><i style="width:85%"></i></div></div><div class="lockc"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Fonction Pro</b><span>Débloque ton bilan détaillé.</span><button class="btn" disabled>Essayer 7 jours gratuits</button></div></div>';
+  else body='<div class="mock"><div class="blur"><b>Mon bilan de la semaine</b><div class="bar"><i style="width:70%"></i></div><div class="bar"><i style="width:45%"></i></div><div class="bar"><i style="width:85%"></i></div></div><div class="lockc"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Fonction Pro</b><span>Débloquez votre bilan détaillé.</span><button class="btn" disabled>Essayer 7 jours gratuits</button></div></div>';
   return h+body+'<p class="muted" style="margin:10px 0 0;font-size:13px">Ce sont des maquettes de démonstration : les boutons ne font rien, et aucun paiement n’existe encore.</p>';
 }
 function proCard(){
   var lock='<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-  var free=['Heures de prière de ta ville','Suivi des 5 prières','Compteur de dhikr (33 fois…)','Invocations du matin et du soir'];
-  var pro=['Agenda et historique de tes journées','Bilan et progrès détaillés','Planning de lecture du Coran','Index des 114 sourates','Invocations selon ta situation (istikhara, tristesse, examen…)','Notes, pense-bête et carnet d’invocations','Planificateur de tâches','Thèmes de couleurs','Connexion et sauvegarde sur tous tes appareils (à venir)'];
+  var free=['Heures de prière de votre ville','Suivi des 5 prières','Compteur de dhikr (33 fois…)','Invocations du matin et du soir'];
+  var pro=['Agenda et historique de vos journées','Bilan et progrès détaillés','Planning de lecture du Coran','Index des 114 sourates','Invocations selon votre situation (istikhara, tristesse, examen…)','Notes, pense-bête et carnet d’invocations','Planificateur de tâches','Thèmes de couleurs','Connexion et sauvegarde sur tous vos appareils (à venir)'];
   return '<section class="card pro"><div class="prot"><h2 style="margin:0">Lumière du jour Pro</h2><span class="badge">Bientôt</span></div><p class="muted" style="margin:6px 0 12px">Aperçu de ce que pourrait être l’offre. Pour l’instant, rien n’est verrouillé : tout est ouvert pendant la version d’essai.</p>'+
     '<div class="sub" style="margin:0 0 6px">Gratuit pour toujours</div><ul class="pl">'+free.map(function(x){return '<li><span class="ok">✓</span>'+esc(x)+'</li>'}).join('')+'</ul>'+
     '<div class="sub" style="margin:12px 0 6px">Avec Pro</div><ul class="pl">'+pro.map(function(x){return '<li>'+lock+esc(x)+'</li>'}).join('')+'</ul>'+
@@ -1690,11 +1690,11 @@ function proCard(){
 }
 function viewSettings(){
   var h=accountCard()+proCard();
-  h+='<section class="card"><h2>Mon thème</h2><div class="sub" style="margin-top:0">Jour ou nuit</div><div class="seg" style="grid-template-columns:repeat(3,1fr)">'+[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(function(x){var on=(S.mode||'auto')===x[0];return '<button class="'+(on?'on':'')+'" data-a="mode" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join('')+'</div><p class="muted" style="margin:0 0 14px;font-size:13px">« Automatique » suit ton téléphone ou ta tablette. « Clair » et « Sombre » restent toujours comme tu les as choisis.</p><div class="sub" style="margin-top:0">Les couleurs</div><p class="muted" style="margin:0 0 12px">Choisis les couleurs qui te plaisent. Tu peux changer quand tu veux.</p>'+PALS.map(function(p){var on=S.palette===p[0];return '<button class="pal'+(on?' on':'')+'" data-a="palette" data-v="'+p[0]+'" aria-pressed="'+on+'"><span class="sw"><i style="background:'+p[3][0]+'"></i><i style="background:'+p[3][1]+'"></i></span><span>'+p[1]+' · '+p[2]+'</span></button>'}).join('')+'</section>';
+  h+='<section class="card"><h2>Mon thème</h2><div class="sub" style="margin-top:0">Jour ou nuit</div><div class="seg" style="grid-template-columns:repeat(3,1fr)">'+[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(function(x){var on=(S.mode||'auto')===x[0];return '<button class="'+(on?'on':'')+'" data-a="mode" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join('')+'</div><p class="muted" style="margin:0 0 14px;font-size:13px">« Automatique » suit votre téléphone ou votre tablette. « Clair » et « Sombre » restent toujours comme vous les avez choisis.</p><div class="sub" style="margin-top:0">Les couleurs</div><p class="muted" style="margin:0 0 12px">Choisissez les couleurs qui vous plaisent. Vous pouvez changer quand vous voulez.</p>'+PALS.map(function(p){var on=S.palette===p[0];return '<button class="pal'+(on?' on':'')+'" data-a="palette" data-v="'+p[0]+'" aria-pressed="'+on+'"><span class="sw"><i style="background:'+p[3][0]+'"></i><i style="background:'+p[3][1]+'"></i></span><span>'+p[1]+' · '+p[2]+'</span></button>'}).join('')+'</section>';
   h+='<section class="card"><h2>Mon prénom</h2><input id="myname" class="field" dir="auto" type="text" maxlength="30" data-f="name" placeholder="Ton prénom" value="'+esc(S.name)+'"></section>';
-  h+='<section class="card"><h2>Mes données</h2><p class="muted" style="margin:0 0 12px">Version d’essai : tes données restent sur cet appareil. Copie-les pour les garder en sécurité.</p><button class="btn ghost" data-a="export">Copier mes données</button>';
+  h+='<section class="card"><h2>Mes données</h2><p class="muted" style="margin:0 0 12px">Version d’essai : vos données restent sur cet appareil. Copiez-les pour les garder en sécurité.</p><button class="btn ghost" data-a="export">Copier mes données</button>';
   if(V.exp){h+='<textarea class="field" readonly aria-label="Mes données" style="margin-top:10px" id="expbox">'+esc(V.exp)+'</textarea>'}
-  h+='<div class="sub">Restaurer mes données (remplace les actuelles)</div><textarea class="field" id="impbox" data-f="imp" aria-label="Données à restaurer" placeholder="Colle ici tes données copiées">'+esc(V.imp)+'</textarea><div style="margin-top:10px"><button class="btn ghost" data-a="import">Restaurer</button></div><p class="msg" role="status" aria-live="polite">'+esc(V.msg)+'</p></section>';
+  h+='<div class="sub">Restaurer mes données (remplace les actuelles)</div><textarea class="field" id="impbox" data-f="imp" aria-label="Données à restaurer" placeholder="Collez ici vos données copiées">'+esc(V.imp)+'</textarea><div style="margin-top:10px"><button class="btn ghost" data-a="import">Restaurer</button></div><p class="msg" role="status" aria-live="polite">'+esc(V.msg)+'</p></section>';
   return h;
 }
 /* ---------- Agenda (calendrier du mois) ---------- */
@@ -1828,19 +1828,19 @@ function gdSteps(a){return '<ol class="gd-steps">'+a.map(function(x){return '<li
 function gdFive(){
   var r=ptDay(todayKey());
   var L=[['fajr','Fajr','2','De l’aube jusqu’au lever du soleil.','2 sunna avant, puis 2 obligatoires'],['dhuhr','Dhuhr','4','Dès que le soleil commence à descendre, jusqu’à l’entrée du Asr.','4 sunna avant, 4 obligatoires, 2 sunna après'],['asr','Asr','4','Jusqu’à ce que le soleil jaunisse.','4 obligatoires (4 avant conseillées)'],['maghrib','Maghrib','3','Jusqu’à la disparition du crépuscule.','3 obligatoires, puis 2 sunna après'],['isha','Isha','4','Jusqu’au milieu de la nuit (entre le Maghrib et le Fajr).','4 obligatoires, 2 sunna après, puis le Witr (1 rak’a au minimum)']];
-  var h='<section class="card"><h2>Les 5 prières obligatoires</h2><p class="muted" style="margin:0 0 12px">Chaque jour, 5 prières sont obligatoires. Voici le nombre de rak’at de chacune, l’heure d’aujourd’hui pour ta ville, et jusqu’à quand on peut la faire.</p>';
+  var h='<section class="card"><h2>Les 5 prières obligatoires</h2><p class="muted" style="margin:0 0 12px">Chaque jour, 5 prières sont obligatoires. Voici le nombre de rak’at de chacune, l’heure d’aujourd’hui pour votre ville, et jusqu’à quand on peut la faire.</p>';
   h+=L.map(function(x){return '<div class="gd-row"><div class="gd-rl"><b>'+x[1]+'</b><span class="gd-time">'+ptFmt(r[x[0]])+'</span></div><div class="gd-rm">'+x[3]+'<br><b class="gd-seq">'+x[4]+'</b></div><div class="gd-rn"><b>'+x[2]+'</b><span>rak’at</span></div></div>'}).join('');
   h+='</section>';
-  h+=gdCard('Comprendre les chiffres : 4 · 2 · 1','<p class="muted" style="margin:0 0 10px">Pour l’Isha par exemple, on dit « 4, 2, 1 » :</p>'+gdList(['<b>4</b> rak’at <b>fard</b> (obligatoires)','<b>2</b> rak’at <b>sunna</b> (recommandées), après','<b>1</b> rak’a de <b>Witr</b> (au minimum), pour terminer'])+'<div class="gd-legend"><div><b>Fard</b> : la prière obligatoire.</div><div><b>Sunna</b> : une prière recommandée que le Prophète ﷺ faisait régulièrement, avant ou après. Elle n’est pas obligatoire.</div><div><b>Witr</b> : la prière « impaire » qui termine la nuit. Elle fait au moins 1 rak’a.</div></div>'+gdSrc('Source : newmuslims.com.'))+gdCard('À retenir',gdList(['Le Prophète ﷺ a lui-même précisé ces horaires dans un hadith rapporté par Muslim (n° 612).','Quand le soleil se lève, on s’abstient de prier jusqu’à ce qu’il soit bien monté dans le ciel.','Les heures de l’appli sont calculées pour ta ville. Elles peuvent différer de quelques minutes de celles de ta mosquée : en cas de doute, suis ta mosquée.'])+gdSrc('Sources : Muslim 612, d’après IslamQA (question 9940) ; tableau des rak’at : newmuslims.com.'));
+  h+=gdCard('Comprendre les chiffres : 4 · 2 · 1','<p class="muted" style="margin:0 0 10px">Pour l’Isha par exemple, on dit « 4, 2, 1 » :</p>'+gdList(['<b>4</b> rak’at <b>fard</b> (obligatoires)','<b>2</b> rak’at <b>sunna</b> (recommandées), après','<b>1</b> rak’a de <b>Witr</b> (au minimum), pour terminer'])+'<div class="gd-legend"><div><b>Fard</b> : la prière obligatoire.</div><div><b>Sunna</b> : une prière recommandée que le Prophète ﷺ faisait régulièrement, avant ou après. Elle n’est pas obligatoire.</div><div><b>Witr</b> : la prière « impaire » qui termine la nuit. Elle fait au moins 1 rak’a.</div></div>'+gdSrc('Source : newmuslims.com.'))+gdCard('À retenir',gdList(['Le Prophète ﷺ a lui-même précisé ces horaires dans un hadith rapporté par Muslim (n° 612).','Quand le soleil se lève, on s’abstient de prier jusqu’à ce qu’il soit bien monté dans le ciel.','Les heures de l’appli sont calculées pour votre ville. Elles peuvent différer de quelques minutes de celles de votre mosquée : en cas de doute, suivez votre mosquée.'])+gdSrc('Sources : Muslim 612, d’après IslamQA (question 9940) ; tableau des rak’at : newmuslims.com.'));
   h+=gdCard('Et les prières en plus ?','<p class="muted" style="margin:0 0 10px">Les 5 prières sont la base. Ensuite viennent les prières volontaires : les 12 rak’at, le Witr, le Duha et la prière de nuit.</p><button class="btn ghost" data-a="gsub" data-v="extra" style="width:100%">Voir les prières en plus</button>');
   return h;
 }
 function gdExtra(){
   var h='';
   h+=gdCard('Les 12 rak’at après et avant les prières','<p class="muted" style="margin:0 0 10px">Umm Habiba a rapporté que le Prophète ﷺ a dit : celui qui prie chaque jour 12 rak’at volontaires, en plus des obligatoires, Allah lui bâtit une maison au Paradis (Muslim 728).</p>'+gdList(['<b>2</b> avant le Fajr','<b>4</b> avant le Dhuhr, <b>2</b> après','<b>2</b> après le Maghrib','<b>2</b> après l’Isha'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Le Asr n’a pas de sunna régulière : 4 rak’at avant sont recommandées, sans le même rang. Tu peux cocher les tiennes chaque jour sur l’accueil.</p>');
-  h+=gdCard('Le Witr','<p class="muted" style="margin:0 0 10px">C’est la prière « de clôture », à part des 12 rak’at. Le Prophète ﷺ l’accomplissait et incitait à le faire.</p>'+gdList(['<b>Quand :</b> après l’Isha, jusqu’à l’entrée du Fajr.','<b>Combien :</b> 1 rak’a suffit. On peut aussi en faire 3, 5, 7 ou 9.','<b>Son rang :</b> fortement recommandé. Certains savants le considèrent même comme obligatoire.','<b>Conseil :</b> si tu es sûre de te réveiller, il est préférable de le faire en fin de nuit.'])+gdSrc('Source : newmuslims.com ; détails du nombre de rak’at : voir « Pourquoi 12 ? Et le Witr ? » sur l’accueil.'));
+  h+=gdCard('Le Witr','<p class="muted" style="margin:0 0 10px">C’est la prière « de clôture », à part des 12 rak’at. Le Prophète ﷺ l’accomplissait et incitait à le faire.</p>'+gdList(['<b>Quand :</b> après l’Isha, jusqu’à l’entrée du Fajr.','<b>Combien :</b> 1 rak’a suffit. On peut aussi en faire 3, 5, 7 ou 9.','<b>Son rang :</b> fortement recommandé. Certains savants le considèrent même comme obligatoire.','<b>Conseil :</b> si vous êtes certain de vous réveiller, il est préférable de le faire en fin de nuit.'])+gdSrc('Source : newmuslims.com ; détails du nombre de rak’at : voir « Pourquoi 12 ? Et le Witr ? » sur l’accueil.'));
   h+=gdCard('Le Duha','<p class="muted" style="margin:0 0 10px">C’est la prière de la matinée, après le lever du soleil.</p>'+gdList(['<b>Quand :</b> environ 15 minutes après le lever du soleil, jusqu’à quelques minutes avant le Dhuhr.','<b>Meilleur moment :</b> quand le soleil chauffe bien, donc plutôt en fin de matinée.','<b>Combien :</b> 2 rak’at au minimum. Le Prophète ﷺ a dit que 2 rak’at de Duha suffisent comme sadaqa (rapporté par Muslim, Ahmad et Abu Dawud).'])+gdSrc('Source : IslamQA (question 22389), avis de Cheikh Ibn Othaymine.'));
-  h+=gdCard('La prière du lever du soleil','<p class="muted" style="margin:0">Si tu pries le Fajr en groupe, que tu restes à rappeler Allah jusqu’au lever du soleil, puis que tu pries 2 rak’at, le Prophète ﷺ a annoncé une grande récompense. Selon Cheikh Ibn Baz, c’est la même prière que le Duha, faite au tout début de son temps.</p>'+gdSrc('Source : IslamQA (questions 129956 et 22389).'));
+  h+=gdCard('La prière du lever du soleil','<p class="muted" style="margin:0">Si vous priez le Fajr en groupe, que vous restez à rappeler Allah jusqu’au lever du soleil, puis que vous priez 2 rak’at, le Prophète ﷺ a annoncé une grande récompense. Selon Cheikh Ibn Baz, c’est la même prière que le Duha, faite au tout début de son temps.</p>'+gdSrc('Source : IslamQA (questions 129956 et 22389).'));
   h+=gdCard('Quand éviter une prière volontaire',gdList(['Après la prière du Fajr, jusqu’à environ 15 minutes après le lever du soleil.','Quand le soleil est au plus haut, jusqu’à ce qu’il commence à descendre.','Après la prière du Asr, jusqu’au coucher du soleil.'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Il existe des exceptions. En cas de doute, demande à une personne de science de confiance.</p>'+gdSrc('Source : IslamQA (question 81978).'));
   return h;
 }
@@ -1852,62 +1852,62 @@ function gdNight(){
     var n=f-m,t1=m+n/3,t2=m+2*n/3,mid=m+n/2;
     h+='<section class="card gd-hero"><div class="gd-kicker">Ce soir</div><div class="gd-big">'+ptFmt(t2)+'</div><p style="margin:4px 0 12px">Début du <b>dernier tiers de la nuit</b>, jusqu’au Fajr à '+ptFmt(f)+'.</p>'+
       '<div class="gd-tl"><div class="gd-t"><span>1er tiers</span><b>'+ptFmt(m)+' – '+ptFmt(t1)+'</b></div><div class="gd-t"><span>2e tiers</span><b>'+ptFmt(t1)+' – '+ptFmt(t2)+'</b></div><div class="gd-t on"><span>Dernier tiers</span><b>'+ptFmt(t2)+' – '+ptFmt(f)+'</b></div></div>'+
-      '<p class="muted" style="margin:10px 0 0;font-size:13px">Milieu de la nuit : '+ptFmt(mid)+'. La nuit se compte du Maghrib d’aujourd’hui au Fajr de demain, pour ta ville.</p></section>';
+      '<p class="muted" style="margin:10px 0 0;font-size:13px">Milieu de la nuit : '+ptFmt(mid)+'. La nuit se compte du Maghrib d’aujourd’hui au Fajr de demain, pour votre ville.</p></section>';
   }else{
-    h+=gdCard('Les tiers de la nuit','<p class="muted" style="margin:0">Les heures de ta ville ne sont pas disponibles. Choisis ta ville dans « Heures de prière » sur l’accueil. La nuit se compte du Maghrib au Fajr : on la divise en 3, et le dernier tiers est le moment mis en avant.</p>');
+    h+=gdCard('Les tiers de la nuit','<p class="muted" style="margin:0">Les heures de votre ville ne sont pas disponibles. Choisissez votre ville dans « Heures de prière » sur l’accueil. La nuit se compte du Maghrib au Fajr : on la divise en 3, et le dernier tiers est le moment mis en avant.</p>');
   }
   h+=gdCard('Pourquoi le dernier tiers ?','<p class="muted" style="margin:0 0 10px">Abu Hurayra a rapporté que le Prophète ﷺ a dit : chaque nuit, quand il reste le dernier tiers, Notre Seigneur descend au ciel le plus bas et dit : qui M’invoque, que Je lui réponde ? Qui Me demande, que Je lui donne ? Qui Me demande pardon, que Je lui pardonne ?</p>'+gdSrc('Sources : Bukhari 1145 et Muslim 758.'));
-  h+=gdCard('Que faire à ce moment ?',gdList(['<b>Le plus simple :</b> te réveiller, invoquer Allah, Lui demander pardon, puis te rendormir. Le hadith vaut que l’on prie ou non.','<b>Mieux encore :</b> faire tes ablutions et prier quelques rak’at. Le Prophète ﷺ a dit que celui qui se réveille la nuit, invoque Allah, puis fait ses ablutions et prie, sa prière est agréée (Bukhari 1154).','<b>Le Witr :</b> si tu ne l’as pas fait après l’Isha, c’est le bon moment pour le faire.'])+gdSrc('Sources : IslamQA (question 291824) ; hadeethenc.com.'));
+  h+=gdCard('Que faire à ce moment ?',gdList(['<b>Le plus simple :</b> vous réveiller, invoquer Allah, Lui demander pardon, puis vous rendormir. Le hadith vaut que l’on prie ou non.','<b>Mieux encore :</b> faire vos ablutions et prier quelques rak’at. Le Prophète ﷺ a dit que celui qui se réveille la nuit, invoque Allah, puis fait ses ablutions et prie, sa prière est agréée (Bukhari 1154).','<b>Le Witr :</b> si vous ne l’avez pas fait après l’Isha, c’est le bon moment pour le faire.'])+gdSrc('Sources : IslamQA (question 291824) ; hadeethenc.com.'));
   h+=gdCard('Le modèle du Prophète ﷺ','<p class="muted" style="margin:0 0 10px">Aïcha a rapporté que le Prophète ﷺ dormait au début de la nuit, puis se levait vers la fin pour prier (Bukhari et Muslim).</p><p class="muted" style="margin:0 0 10px">Dans le Coran, Allah décrit les pieux : ils dormaient peu la nuit, et à l’aube ils demandaient pardon (Coran 51, versets 17 et 18).</p><p class="muted" style="margin:0">Tu peux cocher « Tahajjud » et « Witr » chaque jour sur l’accueil.</p>');
   return h;
 }
 function gdDry(){
   var h='';
-  h+=gdCard('Les ablutions sèches (tayammum)','<p class="muted" style="margin:0">Quand l’eau manque, ou que tu ne peux pas l’utiliser, Allah a facilité les choses : tu te purifies avec de la terre propre. Le Coran le mentionne (sourate 4, verset 43, et sourate 5, verset 6). Le tayammum remplace l’ablution, et aussi le bain rituel dans les mêmes cas.</p>');
-  h+=gdCard('Quand le faire ?',gdList(['Tu ne trouves pas d’eau, ou pas assez.','Tu as de l’eau mais tu ne peux pas l’utiliser : maladie, blessure, ou froid qui te nuirait.'])+gdSrc('Sources : newmuslims.com ; Diyanet.'));
+  h+=gdCard('Les ablutions sèches (tayammum)','<p class="muted" style="margin:0">Quand l’eau manque, ou que vous ne pouvez pas l’utiliser, Allah a facilité les choses : vous vous purifiez avec de la terre propre. Le Coran le mentionne (sourate 4, verset 43, et sourate 5, verset 6). Le tayammum remplace l’ablution, et aussi le bain rituel dans les mêmes cas.</p>');
+  h+=gdCard('Quand le faire ?',gdList(['Vous ne trouvez pas d’eau, ou pas assez.','Vous avez de l’eau mais vous ne pouvez pas l’utiliser : maladie, blessure, ou froid qui vous nuirait.'])+gdSrc('Sources : newmuslims.com ; Diyanet.'));
   h+=gdCard('Avec quoi ?','<p class="muted" style="margin:0 0 10px">Avec de la <b>terre propre</b>, du <b>sable propre</b> ou de la <b>poussière propre</b>. C’est valable pour tout le monde.</p><p class="muted" style="margin:0 0 10px">Selon l’avis des écoles hanafite et malikite, que préfère aussi IslamQA, tout ce qui fait partie de la surface de la terre convient, comme une pierre. D’autres savants demandent de la terre avec de la poussière.</p>'+gdSrc('Sources : IslamQA (question 139879) ; Wikipédia (Tayammum).'));
-  h+=gdCard('Comment faire, pas à pas',gdSteps(['Fais l’intention dans ton cœur, sans la dire à voix haute.','Dis « Bismillah ».','Frappe doucement le sol avec les deux paumes, une seule fois.','Secoue un peu la poussière de tes mains.','Passe tes deux mains sur tout ton visage.','Frotte le dos de chaque main avec l’autre main.'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">C’est la manière rapportée dans le hadith d’Ammar ibn Yasir (Bukhari et Muslim). Certaines versions citent les mains avant le visage : suis l’ordre de ton école. Les écoles diffèrent aussi sur quelques détails, comme le nombre de frappes.</p>'+gdSrc('Sources : IslamQA (question 21074).'));
-  h+=gdCard('Quand est-il annulé ?',gdList(['Par tout ce qui annule l’ablution.','Dès que l’eau redevient disponible, ou que tu peux de nouveau l’utiliser (guérison par exemple). Tu refais alors l’ablution avec de l’eau.'])+gdSrc('Sources : Wikipédia (Tayammum) ; Diyanet.'));
+  h+=gdCard('Comment faire, pas à pas',gdSteps(['Faites l’intention dans votre cœur, sans la dire à voix haute.','Dites « Bismillah ».','Frappez doucement le sol avec les deux paumes, une seule fois.','Secouez un peu la poussière de vos mains.','Passez vos deux mains sur tout votre visage.','Frottez le dos de chaque main avec l’autre main.'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">C’est la manière rapportée dans le hadith d’Ammar ibn Yasir (Bukhari et Muslim). Certaines versions citent les mains avant le visage : suivez l’ordre de votre école. Les écoles diffèrent aussi sur quelques détails, comme le nombre de frappes.</p>'+gdSrc('Sources : IslamQA (question 21074).'));
+  h+=gdCard('Quand est-il annulé ?',gdList(['Par tout ce qui annule l’ablution.','Dès que l’eau redevient disponible, ou que vous pouvez de nouveau l’utiliser (guérison par exemple). Vous refaites alors l’ablution avec de l’eau.'])+gdSrc('Sources : Wikipédia (Tayammum) ; Diyanet.'));
   return h;
 }
 function gdArabic(t){return '<p dir="rtl" lang="ar" class="gd-ar">'+t+'</p>'}
 function gdWudu(){
   var h='';
   h+=gdCard('L’ablution (wudu)','<p class="muted" style="margin:0">C’est la purification qui précède la prière. Elle se fait avec de l’eau. Il y a des gestes <b>obligatoires</b>, et des gestes <b>recommandés</b> (sunna) que le Prophète ﷺ faisait. Le Coran en cite l’essentiel (sourate 5, verset 6).</p>');
-  h+=gdCard('Avant de commencer',gdList(['<b>L’intention :</b> dans le cœur, sans la dire à voix haute. Tu décides de te purifier pour prier.','<b>« Bismillah » :</b> on dit « Au nom d’Allah » au début.'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Les savants ne sont pas tous d’accord sur leur rang : pour la majorité, l’intention est une condition, et « Bismillah » est une sunna. Les hanbalites le considèrent comme obligatoire. Suis ce que t’enseigne ton école.</p>'+gdSrc('Sources : IslamQA (questions 11497 et 226422) ; IslamWeb (fatwa 265681).'));
-  h+=gdCard('Pas à pas',gdSteps(['Fais l’intention dans ton cœur, puis dis « Bismillah ».','Lave tes deux mains, 3 fois.','Rince la bouche et aspire un peu d’eau par le nez, puis rejette-la (3 fois).','Lave tout le visage, 3 fois.','Lave tes bras jusqu’aux coudes, 3 fois, en commençant par le droit puis le gauche.','Passe tes mains mouillées sur la tête, et sur les oreilles.','Lave tes pieds jusqu’aux chevilles, 3 fois, en commençant par le droit.'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Les 3 fois sont la sunna. Une seule fois suffit pour que l’ablution soit valable. Il faut faire les gestes dans cet ordre, sans trop de pause entre eux.</p>'+gdSrc('Sources : Ministère des affaires islamiques d’Arabie saoudite (Description of Wudū’) ; IslamQA (questions 11497 et 226422).'));
+  h+=gdCard('Avant de commencer',gdList(['<b>L’intention :</b> dans le cœur, sans la dire à voix haute. Vous décidez de vous purifier pour prier.','<b>« Bismillah » :</b> on dit « Au nom d’Allah » au début.'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Les savants ne sont pas tous d’accord sur leur rang : pour la majorité, l’intention est une condition, et « Bismillah » est une sunna. Les hanbalites le considèrent comme obligatoire. Suivez ce que vous enseigne votre école.</p>'+gdSrc('Sources : IslamQA (questions 11497 et 226422) ; IslamWeb (fatwa 265681).'));
+  h+=gdCard('Pas à pas',gdSteps(['Faites l’intention dans votre cœur, puis dites « Bismillah ».','Lavez vos deux mains, 3 fois.','Rincez la bouche et aspirez un peu d’eau par le nez, puis rejetez-la (3 fois).','Lavez tout le visage, 3 fois.','Lavez vos bras jusqu’aux coudes, 3 fois, en commençant par le droit puis le gauche.','Passez vos mains mouillées sur la tête, et sur les oreilles.','Lavez vos pieds jusqu’aux chevilles, 3 fois, en commençant par le droit.'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Les 3 fois sont la sunna. Une seule fois suffit pour que l’ablution soit valable. Il faut faire les gestes dans cet ordre, sans trop de pause entre eux.</p>'+gdSrc('Sources : Ministère des affaires islamiques d’Arabie saoudite (Description of Wudū’) ; IslamQA (questions 11497 et 226422).'));
   h+=gdCard('Ce qui est obligatoire',gdList(['Laver le visage (avec la bouche et le nez).','Laver les mains jusqu’aux coudes.','Passer les mains mouillées sur la tête.','Laver les pieds jusqu’aux chevilles.','Respecter l’ordre.','Enchaîner les gestes sans longue pause.'])+gdSrc('Source : IslamQA (question 226422). Les trois premiers sont reconnus par tous les savants (IslamWeb).'));
-  h+=gdCard('Ce qu’on dit à la fin','<p class="muted" style="margin:0 0 10px">Le Prophète ﷺ a dit : celui qui fait bien ses ablutions, puis dit ceci, les huit portes du Paradis lui sont ouvertes, et il entre par celle qu’il veut (rapporté par Muslim).</p>'+gdArabic('أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ')+'<p class="muted" style="margin:0 0 6px"><i>Ashhadu an lā ilāha illā Llāhu waḥdahu lā sharīka lah, wa ashhadu anna Muḥammadan ﷺ ʿabduhu wa rasūluh.</i></p><p class="muted" style="margin:0 0 10px">« J’atteste qu’il n’y a de divinité digne d’adoration qu’Allah, Seul, sans associé, et j’atteste que Muhammad ﷺ est Son serviteur et Son messager. »</p><p class="muted" style="margin:0;font-size:13px">Fais relire les voyelles arabes par une personne qui les maîtrise.</p>'+gdSrc('Sources : IslamQA (question 125773) ; Muslim (hadith des huit portes) ; Hisn al-Muslim.'));
+  h+=gdCard('Ce qu’on dit à la fin','<p class="muted" style="margin:0 0 10px">Le Prophète ﷺ a dit : celui qui fait bien ses ablutions, puis dit ceci, les huit portes du Paradis lui sont ouvertes, et il entre par celle qu’il veut (rapporté par Muslim).</p>'+gdArabic('أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ')+'<p class="muted" style="margin:0 0 6px"><i>Ashhadu an lā ilāha illā Llāhu waḥdahu lā sharīka lah, wa ashhadu anna Muḥammadan ﷺ ʿabduhu wa rasūluh.</i></p><p class="muted" style="margin:0 0 10px">« J’atteste qu’il n’y a de divinité digne d’adoration qu’Allah, Seul, sans associé, et j’atteste que Muhammad ﷺ est Son serviteur et Son messager. »</p><p class="muted" style="margin:0;font-size:13px">Faites relire les voyelles arabes par une personne qui les maîtrise.</p>'+gdSrc('Sources : IslamQA (question 125773) ; Muslim (hadith des huit portes) ; Hisn al-Muslim.'));
   h+=gdCard('Et si je n’ai pas d’eau ?','<p class="muted" style="margin:0 0 10px">Ou si je ne peux pas l’utiliser (maladie, froid) : il existe l’ablution sèche.</p><button class="btn ghost" data-a="gsub" data-v="dry" style="width:100%">Voir l’ablution sèche</button>');
   return h;
 }
 function gdIstikhara(){
   var h='';
-  h+=gdCard('La prière de consultation (istikhara)','<p class="muted" style="margin:0">Quand tu hésites devant un choix important, tu demandes à Allah de t’orienter vers ce qui est le mieux pour toi, dans ta religion, ta vie et ta fin. Le Prophète ﷺ l’enseignait à ses compagnons pour toutes les affaires, comme il leur enseignait une sourate du Coran (rapporté par Bukhari).</p>'+gdSrc('Sources : Bukhari (hadith de Jabir) ; IslamQA (questions 2217 et 11981).'));
-  h+=gdCard('Pour quoi la faire ?',gdList(['Pour un choix <b>permis</b> : un travail, un mariage, un voyage, un achat, un déménagement…','Quand tu hésites et que tu n’as pas encore décidé. Garde l’esprit ouvert.','Jamais pour un acte interdit.'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Avant l’istikhara, il est recommandé de demander conseil à une personne sincère, expérimentée et fiable dans sa religion (Al-Nawawi).</p>'+gdSrc('Sources : IslamQA (question 11981) ; IslamicFinder.'));
-  h+=gdCard('Pas à pas',gdSteps(['Fais ton ablution.','Fais l’intention dans ton cœur : tu pries pour demander à Allah de t’orienter dans ton choix.','Prie <b>2 rak’at</b> de prière volontaire, comme une prière normale. Ce ne doit pas être une prière obligatoire.','Après la prière, lève les mains et récite l’invocation ci-dessous.','Au moment de dire « ce choix », <b>nomme ta demande</b> (voir l’exemple plus bas).','Ensuite, fais ce qui te semble le plus facile. Avance, et remets-toi à Allah.'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Si tu as l’intention de faire l’istikhara en même temps que ta prière volontaire habituelle (par exemple la sunna du Dhuhr), c’est valable. Pour le moment de l’invocation : la majorité des savants dit de la faire <b>après le salut</b> final. Certains la font avant le salut, après le tachahhud.</p>'+gdSrc('Sources : IslamQA (questions 2217 et 164728) ; Al-Nawawi, Al-Adhkar.'));
-  h+=gdCard('L’invocation',gdArabic('اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ')+gdArabic('اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ <span class="gd-name">(…)</span> خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ')+gdArabic('وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ <span class="gd-name">(…)</span> شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ، ثُمَّ أَرْضِنِي بِهِ')+gdSrc('Sources : Bukhari, hadith de Jabir ; Hisn al-Muslim (n° 74). Fais relire les voyelles par une personne qui connaît bien l’arabe.'));
+  h+=gdCard('La prière de consultation (istikhara)','<p class="muted" style="margin:0">Quand vous hésitez devant un choix important, vous demandez à Allah de vous orienter vers ce qui est le mieux pour vous, dans votre religion, votre vie et votre fin. Le Prophète ﷺ l’enseignait à ses compagnons pour toutes les affaires, comme il leur enseignait une sourate du Coran (rapporté par Bukhari).</p>'+gdSrc('Sources : Bukhari (hadith de Jabir) ; IslamQA (questions 2217 et 11981).'));
+  h+=gdCard('Pour quoi la faire ?',gdList(['Pour un choix <b>permis</b> : un travail, un mariage, un voyage, un achat, un déménagement…','Quand vous hésitez et que vous n’avez pas encore décidé. Gardez l’esprit ouvert.','Jamais pour un acte interdit.'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Avant l’istikhara, il est recommandé de demander conseil à une personne sincère, expérimentée et fiable dans sa religion (Al-Nawawi).</p>'+gdSrc('Sources : IslamQA (question 11981) ; IslamicFinder.'));
+  h+=gdCard('Pas à pas',gdSteps(['Faites votre ablution.','Faites l’intention dans votre cœur : vous priez pour demander à Allah de vous orienter dans votre choix.','Prie <b>2 rak’at</b> de prière volontaire, comme une prière normale. Ce ne doit pas être une prière obligatoire.','Après la prière, levez les mains et récitez l’invocation ci-dessous.','Au moment de dire « ce choix », <b>nommez votre demande</b> (voir l’exemple plus bas).','Ensuite, faites ce qui vous semble le plus facile. Avancez, et remettez-vous à Allah.'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Si vous avez l’intention de faire l’istikhara en même temps que votre prière volontaire habituelle (par exemple la sunna du Dhuhr), c’est valable. Pour le moment de l’invocation : la majorité des savants dit de la faire <b>après le salut</b> final. Certains la font avant le salut, après le tachahhud.</p>'+gdSrc('Sources : IslamQA (questions 2217 et 164728) ; Al-Nawawi, Al-Adhkar.'));
+  h+=gdCard('L’invocation',gdArabic('اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ')+gdArabic('اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ <span class="gd-name">(…)</span> خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ')+gdArabic('وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ <span class="gd-name">(…)</span> شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ، ثُمَّ أَرْضِنِي بِهِ')+gdSrc('Sources : Bukhari, hadith de Jabir ; Hisn al-Muslim (n° 74). Faites relire les voyelles par une personne qui connaît bien l’arabe.'));
   h+=gdCard('Comment la dire','<p class="muted" style="margin:0 0 8px"><b>Phonétique</b></p><p class="muted" style="margin:0 0 10px"><i>Allāhumma innī astakhīruka bi-ʿilmik, wa astaqdiruka bi-qudratik, wa asʾaluka min faḍlika l-ʿaẓīm. Fa-innaka taqdiru wa lā aqdir, wa taʿlamu wa lā aʿlam, wa anta ʿallāmu l-ghuyūb.</i></p><p class="muted" style="margin:0 0 10px"><i>Allāhumma in kunta taʿlamu anna hādhā l-amra <b>(…)</b> khayrun lī fī dīnī wa maʿāshī wa ʿāqibati amrī, faqdurhu lī wa yassirhu lī thumma bārik lī fīh.</i></p><p class="muted" style="margin:0 0 10px"><i>Wa in kunta taʿlamu anna hādhā l-amra <b>(…)</b> sharrun lī fī dīnī wa maʿāshī wa ʿāqibati amrī, faṣrifhu ʿannī waṣrifnī ʿanhu, waqdur liya l-khayra ḥaythu kān, thumma arḍinī bih.</i></p>');
   h+=gdCard('En français','<p class="muted" style="margin:0 0 10px">« Ô Allah, je Te demande de me guider vers le meilleur, par Ta science. Je Te demande de me donner la force, par Ta puissance. Et je Te demande de Ta grâce immense. Car Tu peux, et je ne peux pas. Tu sais, et je ne sais pas. Et Tu es Celui qui connaît parfaitement l’invisible.</p><p class="muted" style="margin:0 0 10px">Ô Allah, si Tu sais que ceci <b>(…)</b> est un bien pour moi, dans ma religion, ma vie et la fin de mon affaire, alors décrète-le pour moi, facilite-le-moi, puis bénis-le pour moi.</p><p class="muted" style="margin:0">Et si Tu sais que ceci <b>(…)</b> est un mal pour moi, dans ma religion, ma vie et la fin de mon affaire, alors détourne-le de moi, détourne-moi de lui, décrète-moi le bien où qu’il soit, puis rends-moi satisfaite de ce bien. »</p>');
-  h+=gdCard('Où dire ta demande ? (le « (…) »)','<p class="muted" style="margin:0 0 10px">À l’endroit marqué <b>(…)</b>, tu <b>nommes précisément ce que tu demandes</b>. Les deux fois. Tu peux le dire dans ta langue. Quelques exemples :</p>'+gdList(['« ce travail » ou « accepter cette offre chez … »','« ce mariage avec … » (en disant son prénom)','« ce voyage à … »','« cet achat » ou « ce déménagement à … »'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Exemple : « Ô Allah, si Tu sais que <b>ce travail</b> est un bien pour moi… ».</p>'+gdSrc('Sources : hadith de Jabir (« il nomme son besoin ») ; IslamQA (question 2217) ; Ibn Baz.'));
-  h+=gdCard('Après la prière','<p class="muted" style="margin:0">Il n’est pas nécessaire d’avoir un rêve ou un signe. Ensuite, avance vers ce choix. Si les choses se facilitent et que les portes s’ouvrent, c’est bon signe. Si elles se compliquent, on s’en détourne. Si ton cœur n’est pas encore au clair, tu peux la refaire.</p>'+gdSrc('Sources : IslamQA (question 2217) ; Dar al-Ifta (Égypte).'));
+  h+=gdCard('Où dire votre demande ? (le « (…) »)','<p class="muted" style="margin:0 0 10px">À l’endroit marqué <b>(…)</b>, vous <b>nommez précisément ce que vous demandez</b>. Les deux fois. Vous pouvez le dire dans votre langue. Quelques exemples :</p>'+gdList(['« ce travail » ou « accepter cette offre chez … »','« ce mariage avec … » (en disant son prénom)','« ce voyage à … »','« cet achat » ou « ce déménagement à … »'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Exemple : « Ô Allah, si Tu sais que <b>ce travail</b> est un bien pour moi… ».</p>'+gdSrc('Sources : hadith de Jabir (« il nomme son besoin ») ; IslamQA (question 2217) ; Ibn Baz.'));
+  h+=gdCard('Après la prière','<p class="muted" style="margin:0">Il n’est pas nécessaire d’avoir un rêve ou un signe. Ensuite, avancez vers ce choix. Si les choses se facilitent et que les portes s’ouvrent, c’est bon signe. Si elles se compliquent, on s’en détourne. Si votre cœur n’est pas encore au clair, vous pouvez la refaire.</p>'+gdSrc('Sources : IslamQA (question 2217) ; Dar al-Ifta (Égypte).'));
   return h;
 }
 function gdGhusl(){
   var h='';
   h+=gdCard('Le bain rituel (ghusl)','<p class="muted" style="margin:0">C’est la grande purification. Elle remplace l’ablution quand on est dans l’état de souillure majeure.</p>'+gdList(['Après un rapport intime.','À la fin des règles.','À la fin des saignements de l’accouchement.'])+gdSrc('Source : IslamQA (question 82344).'));
-  h+=gdCard('La manière suffisante','<p class="muted" style="margin:0 0 10px">Elle rend le bain valable :</p>'+gdList(['Fais l’intention de te purifier, dans ton cœur.','Rince-toi la bouche et le nez avec de l’eau.','Fais couler l’eau sur <b>tout le corps</b>.'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Une douche ou un bain suffit, tant que l’eau touche tout le corps et que la bouche et le nez sont rincés.</p>'+gdSrc('Sources : IslamQA (questions 83172 et 10790).'));
-  h+=gdCard('La manière parfaite (celle du Prophète ﷺ)',gdSteps(['Fais l’intention dans ton cœur.','Lave tes mains, puis les parties intimes.','Fais l’ablution comme pour la prière.','Passe tes doigts mouillés dans tes cheveux, pour que l’eau arrive jusqu’aux racines.','Verse de l’eau sur la tête, puis sur tout le corps.','Lave les pieds à la fin.'])+gdSrc('Sources : IslamQA (questions 82344 et 415). Rapporté par Aïcha, dans Bukhari et Muslim.'));
-  h+=gdCard('À savoir','<p class="muted" style="margin:0">Les écoles diffèrent sur quelques détails de ce bain. En cas de doute sur ta situation, demande à une personne de science. Pour la fin des règles, voir l’onglet « Indisposée ».</p><button class="btn ghost" data-a="gsub" data-v="women" style="width:100%;margin-top:12px">Voir « Indisposée »</button>');
+  h+=gdCard('La manière suffisante','<p class="muted" style="margin:0 0 10px">Elle rend le bain valable :</p>'+gdList(['Faites l’intention de vous purifier, dans votre cœur.','Rincez-vous la bouche et le nez avec de l’eau.','Faites couler l’eau sur <b>tout le corps</b>.'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Une douche ou un bain suffit, tant que l’eau touche tout le corps et que la bouche et le nez sont rincés.</p>'+gdSrc('Sources : IslamQA (questions 83172 et 10790).'));
+  h+=gdCard('La manière parfaite (celle du Prophète ﷺ)',gdSteps(['Faites l’intention dans votre cœur.','Lavez vos mains, puis les parties intimes.','Faites l’ablution comme pour la prière.','Passez vos doigts mouillés dans vos cheveux, pour que l’eau arrive jusqu’aux racines.','Versez de l’eau sur la tête, puis sur tout le corps.','Lavez les pieds à la fin.'])+gdSrc('Sources : IslamQA (questions 82344 et 415). Rapporté par Aïcha, dans Bukhari et Muslim.'));
+  h+=gdCard('À savoir','<p class="muted" style="margin:0">Les écoles diffèrent sur quelques détails de ce bain. En cas de doute sur votre situation, demandez à une personne de science. Pour la fin des règles, voir l’onglet « Indisposée ».</p><button class="btn ghost" data-a="gsub" data-v="women" style="width:100%;margin-top:12px">Voir « Indisposée »</button>');
   return h;
 }
 function gdWomen(){
   var h='';
   h+=gdCard('Quand la femme est indisposée','<p class="muted" style="margin:0">Allah t’a dispensée de certains actes pendant les règles et les saignements qui suivent un accouchement. Voici ce qu’il faut savoir, simplement.</p>'+gdSrc('Sources : IslamQA (question 70438) ; newmuslims.com.'));
   h+=gdCard('Pendant les règles',gdList(['<b>La prière :</b> elle est interdite, qu’elle soit obligatoire ou volontaire. Tu ne la rattrapes pas ensuite.','<b>Le jeûne :</b> il est interdit aussi, mais les jours manqués se <b>rattrapent</b> plus tard.','<b>Le Coran :</b> selon IslamQA, la lecture est permise, mais on ne touche pas directement le Coran. Les avis varient selon les écoles.'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Aïcha a dit : on nous demandait de rattraper le jeûne, mais pas la prière (rapporté dans les deux Sahih).</p>'+gdSrc('Sources : IslamQA (questions 70438 et 93772).'));
-  h+=gdCard('Si tes règles arrivent ou finissent pendant le temps d’une prière','<p class="muted" style="margin:0 0 10px">Le principe : si tu as pu faire au moins <b>une rak’a</b> dans le temps de la prière, cette prière te revient.</p>'+gdList(['<b>Elles arrivent peu après le coucher du soleil</b>, avec assez de temps pour une rak’a : tu rattrapes le Maghrib quand tu es purifiée.','<b>Elles finissent avant le lever du soleil</b>, avec assez de temps pour une rak’a : tu rattrapes le Fajr.','S’il restait moins que le temps d’une rak’a, cette prière ne te revient pas.'])+gdSrc('Source : IslamQA (question 70438).'));
-  h+=gdCard('À la fin des règles',gdSteps(['Repère la fin : un liquide blanc apparaît, ou le saignement s’arrête et tout est sec.','Prends le bain rituel (voir l’onglet « Bain rituel »).','Reprends la prière et le jeûne.'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Les règles qui se dérèglent n’empêchent pas de reprendre la prière et le jeûne une fois la fin constatée. Si tu as un doute sur la fin, ne te presse pas.</p>'+gdSrc('Sources : IslamQA (questions 65784 et 110860).'));
-  h+=gdCard('Si les saignements durent plus que d’habitude','<p class="muted" style="margin:0">Dans ce cas, les règles dépendent de ta durée habituelle et de ta situation. Demande à une personne de science de confiance, de préférence une femme ou ton imam, qui pourra te répondre précisément.</p>'+gdSrc('Source : IslamQA (question 366116).'));
+  h+=gdCard('Si vos règles arrivent ou finissent pendant le temps d’une prière','<p class="muted" style="margin:0 0 10px">Le principe : si vous avez pu faire au moins <b>une rak’a</b> dans le temps de la prière, cette prière vous revient.</p>'+gdList(['<b>Elles arrivent peu après le coucher du soleil</b>, avec assez de temps pour une rak’a : vous rattrapez le Maghrib quand vous êtes purifiée.','<b>Elles finissent avant le lever du soleil</b>, avec assez de temps pour une rak’a : vous rattrapez le Fajr.','S’il restait moins que le temps d’une rak’a, cette prière ne vous revient pas.'])+gdSrc('Source : IslamQA (question 70438).'));
+  h+=gdCard('À la fin des règles',gdSteps(['Repérez la fin : un liquide blanc apparaît, ou le saignement s’arrête et tout est sec.','Prenez le bain rituel (voir l’onglet « Bain rituel »).','Reprenez la prière et le jeûne.'])+'<p class="muted" style="margin:10px 0 0;font-size:13px">Les règles qui se dérèglent n’empêchent pas de reprendre la prière et le jeûne une fois la fin constatée. Si vous avez un doute sur la fin, ne vous pressez pas.</p>'+gdSrc('Sources : IslamQA (questions 65784 et 110860).'));
+  h+=gdCard('Si les saignements durent plus que d’habitude','<p class="muted" style="margin:0">Dans ce cas, les règles dépendent de votre durée habituelle et de votre situation. Demandez à une personne de science de confiance, de préférence une femme ou votre imam, qui pourra vous répondre précisément.</p>'+gdSrc('Source : IslamQA (question 366116).'));
   h+=gdCard('Après un accouchement','<p class="muted" style="margin:0">Les saignements qui suivent l’accouchement entraînent les mêmes dispenses que les règles : pas de prière, pas de jeûne. Les jours de jeûne manqués se rattrapent aussi.</p>'+gdSrc('Source : newmuslims.com.'));
   return h;
 }
@@ -2077,12 +2077,12 @@ app.addEventListener('click',function(e){
   }
   else if(a==='pt-geo'){
     try{
-      if(!navigator.geolocation){V.ptmsg='La localisation n’est pas disponible ici. Choisis ta ville dans la liste.';render();return}
-      V.ptmsg='Recherche de ta position…';render();
+      if(!navigator.geolocation){V.ptmsg='La localisation n’est pas disponible ici. Choisissez votre ville dans la liste.';render();return}
+      V.ptmsg='Recherche de votre position…';render();
       navigator.geolocation.getCurrentPosition(function(pos){
         S.pt.lat=Math.round(pos.coords.latitude*10000)/10000;S.pt.lon=Math.round(pos.coords.longitude*10000)/10000;S.pt.city='custom';S.pt.name=S.pt.name||'Ma position';S.pt.set=true;V.ptmsg='Position enregistrée.';persist();render();
-      },function(){V.ptmsg='Impossible d’obtenir ta position (autorisation refusée ou indisponible ici). Choisis ta ville dans la liste ou entre tes coordonnées.';render()},{timeout:10000});
-    }catch(err){V.ptmsg='La localisation n’est pas disponible ici. Choisis ta ville dans la liste.';render()}
+      },function(){V.ptmsg='Impossible d’obtenir votre position (autorisation refusée ou indisponible ici). Choisissez votre ville dans la liste ou entrez vos coordonnées.';render()},{timeout:10000});
+    }catch(err){V.ptmsg='La localisation n’est pas disponible ici. Choisissez votre ville dans la liste.';render()}
   }
   else if(a==='open-cal'){calInit();V.csel=V.date;var cd=fromKey(V.date);V.cy=cd.getFullYear();V.cm=cd.getMonth();V.tab='more';V.msub='cal';V.del=null;render();window.scrollTo(0,0)}
   else if(a==='cal-m'){calInit();var nm=V.cm+Number(t.dataset.n),ny=V.cy;if(nm<0){nm=11;ny--}else if(nm>11){nm=0;ny++}V.cm=nm;V.cy=ny;render()}
@@ -2129,7 +2129,7 @@ app.addEventListener('click',function(e){
       var bf=qBefore(tq4);
       if(pv<bf){V.qmsg='Cette page est avant ce qui est déjà noté les jours précédents.'}
       else{S.quran.log[tq4]=pv-bf;V.qmsg='Page mise à jour.';persist()}
-    }else{V.qmsg='Indique un nombre de 0 à 604.'}
+    }else{V.qmsg='Indiquez un nombre de 0 à 604.'}
     render();
   }
   else if(a==='q-reset'){
@@ -2144,10 +2144,10 @@ app.addEventListener('click',function(e){
   else if(a==='pj-type'){V.ptype=t.dataset.v;render()}
   else if(a==='pj-add'){
     var pn=document.getElementById('pj-name').value.trim(),pt=parseFloat(String(document.getElementById('pj-target').value).replace(',','.'));
-    if(!pn){V.pmsg='Donne un nom à ton projet.';render();return}
+    if(!pn){V.pmsg='Donnez un nom à votre projet.';render();return}
     if(!(pt>=0))pt=0;var ty=V.ptype||'omra';
     S.projets.push({id:uid('p'),name:pn.slice(0,60),type:ty,target:Math.min(10000000,Math.round(pt*100)/100),saved:0,steps:(ty==='autre'?[]:PSTEPS).map(function(x,i){return {id:uid('t')+i,t:x,done:false}})});
-    V.pmsg='Projet ajouté. Qu’Allah te facilite.';persist();render()
+    V.pmsg='Projet ajouté. Qu’Allah vous facilite.';persist();render()
   }
   else if(a==='pj-money'||a==='pj-less'){
     var pe=null;S.projets.forEach(function(x){if(x.id===id)pe=x});var inp=document.getElementById('pj-amt-'+id);
@@ -2160,16 +2160,16 @@ app.addEventListener('click',function(e){
   else if(a==='dp-cat'){V.dcat=t.dataset.v;render()}
   else if(a==='dp-add'){
     var da=parseFloat(String(document.getElementById('dp-amt').value).replace(',','.')),dn2=document.getElementById('dp-note').value.trim();
-    if(!(da>0)){V.pmsg='Indique un montant en euros.';render();return}
+    if(!(da>0)){V.pmsg='Indiquez un montant en euros.';render();return}
     S.depf.push({id:uid('d'),date:todayKey(),amt:Math.min(10000000,Math.round(da*100)/100),cat:V.dcat||'livre',note:dn2.slice(0,80)});
-    V.pmsg='C’est noté. Qu’Allah l’accepte de toi.';persist();render()
+    V.pmsg='C’est noté. Qu’Allah l’accepte de vous.';persist();render()
   }
   else if(a==='dp-del'){if(V.del===id){S.depf=S.depf.filter(function(x){return x.id!==id});V.del=null;persist()}else{V.del=id}render()}
   else if(a==='lv-add'){
     var lt=document.getElementById('lv-title').value.trim(),ln=document.getElementById('lv-note').value.trim();
-    if(!lt){V.pmsg='Écris le titre du livre.';render();return}
+    if(!lt){V.pmsg='Écrivez le titre du livre.';render();return}
     S.livres.push({id:uid('l'),title:lt.slice(0,100),date:todayKey(),note:ln.slice(0,200)});
-    V.pmsg='Livre ajouté. Qu’Allah mette de la baraka dans ce que tu lis.';persist();render()
+    V.pmsg='Livre ajouté. Qu’Allah mette de la baraka dans ce que vous lisez.';persist();render()
   }
   else if(a==='lv-del'){if(V.del===id){S.livres=S.livres.filter(function(x){return x.id!==id});V.del=null;persist()}else{V.del=id}render()}
   else if(a==='ssub'){V.ssub=t.dataset.v;V.jar='';render();window.scrollTo(0,0)}
@@ -2180,9 +2180,9 @@ app.addEventListener('click',function(e){
   else if(a==='add-sad'){
     var amt=parseFloat(String(document.getElementById('s-amt').value).replace(',','.')),nt=document.getElementById('s-note').value.trim();
     if(!(amt>0))amt=0;
-    if(V.skind==='argent'&&!(amt>0)){V.smsg='Indique un montant en euros.';render();return}
+    if(V.skind==='argent'&&!(amt>0)){V.smsg='Indiquez un montant en euros.';render();return}
     S.sadaqa.push({id:uid('s'),date:todayKey(),amt:Math.min(1000000,Math.round(amt*100)/100),kind:V.skind,note:nt.slice(0,80)});
-    V.smsg='C’est noté. Qu’Allah l’accepte de toi.';persist();render();
+    V.smsg='C’est noté. Qu’Allah l’accepte de vous.';persist();render();
   }
   else if(a==='save-goal'){
     var g=parseFloat(String(document.getElementById('s-goal').value).replace(',','.'));
@@ -2196,7 +2196,7 @@ app.addEventListener('click',function(e){
   else if(a==='mood'){d=W(V.date);d.bilan.mood=Number(t.dataset.n);persist();render()}
   else if(a==='export'){
     V.exp=JSON.stringify(S);V.msg='';
-    var done=function(ok){V.msg=ok?'Copié. Garde ce texte dans un endroit sûr.':'Copie automatique impossible : sélectionne le texte ci-dessous et copie-le.';render()};
+    var done=function(ok){V.msg=ok?'Copié. Gardez ce texte dans un endroit sûr.':'Copie automatique impossible : sélectionnez le texte ci-dessous et copiez-le.';render()};
     try{navigator.clipboard.writeText(V.exp).then(function(){done(true)},function(){done(false)})}catch(err){done(false)}
   }
   else if(a==='import'){
@@ -2204,7 +2204,7 @@ app.addEventListener('click',function(e){
       var o=JSON.parse(V.imp);
       if(!o||typeof o!=='object'||!Array.isArray(o.habits)||typeof o.days!=='object')throw new Error('bad');
       S=normState(o);persist();V.imp='';V.msg='Données restaurées.';
-    }catch(err){V.msg='Ce texte n’est pas valide. Colle les données exactement comme copiées.'}
+    }catch(err){V.msg='Ce texte n’est pas valide. Collez les données exactement comme copiées.'}
     render();
   }
 });
@@ -2252,7 +2252,7 @@ document.addEventListener('visibilitychange',function(){
 
 
 /* ---------- Compte et synchronisation (Supabase) ---------- */
-/* À renseigner une seule fois avec les deux valeurs de ton projet Supabase (voir le guide). Tant qu’elles sont vides, les comptes sont désactivés. */
+/* À renseigner une seule fois avec les deux valeurs de votre projet Supabase (voir le guide). Tant qu’elles sont vides, les comptes sont désactivés. */
 var CLOUD={url:'https://oalrvwyejlvzhhkhjbph.supabase.co',key:'sb_publishable_scI01somg6nD4sN1wKSzEA_q73TJThe'};
 var AUTHK='ldj_auth',SKIPK='ldj_skip',TSK='ldj_ts',SYNCK='ldj_sync';
 function cloudOn(){return !!(CLOUD.url&&CLOUD.key)}
@@ -2272,8 +2272,8 @@ function authMsg(r){
   var j=r.j||{},c=String(j.error_code||j.code||''),m=String(j.msg||j.message||j.error_description||j.error||'').toLowerCase();
   if(r.status===429||c.indexOf('rate_limit')>=0||m.indexOf('rate limit')>=0)return 'Trop d’essais. Attends quelques minutes puis réessaie.';
   if(c==='invalid_credentials'||m.indexOf('invalid login')>=0)return 'E-mail ou mot de passe incorrect.';
-  if(c==='email_not_confirmed'||m.indexOf('not confirmed')>=0)return 'Ton e-mail n’est pas encore confirmé. Ouvre le message que nous t’avons envoyé.';
-  if(c==='user_already_exists'||m.indexOf('already')>=0)return 'Un compte existe déjà avec cet e-mail. Connecte-toi.';
+  if(c==='email_not_confirmed'||m.indexOf('not confirmed')>=0)return 'Votre e-mail n’est pas encore confirmé. Ouvrez le message que nous vous avons envoyé.';
+  if(c==='user_already_exists'||m.indexOf('already')>=0)return 'Un compte existe déjà avec cet e-mail. Connectez-vous.';
   if(c==='weak_password'||(m.indexOf('password')>=0&&m.indexOf('should')>=0))return 'Ce mot de passe est trop faible. Choisis-en un de 8 caractères ou plus.';
   return 'Une erreur est survenue. Réessaie dans un instant.';
 }
@@ -2283,7 +2283,7 @@ function freshToken(){
   if(AU.expires_at-60000>Date.now())return Promise.resolve(AU.access_token);
   return cloudFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:AU.refresh_token})}).then(function(r){
     if(r.ok&&r.j&&r.j.access_token&&r.j.user){setSession(r.j);return AU.access_token}
-    if(r.status===400||r.status===401||r.status===403){AU=null;saveAU();V.acmsg='Ta session a expiré. Reconnecte-toi pour synchroniser.';if(V.tab==='more'&&V.msub==='settings')render()}
+    if(r.status===400||r.status===401||r.status===403){AU=null;saveAU();V.acmsg='Votre session a expiré. Reconnectez-vous pour synchroniser.';if(V.tab==='more'&&V.msub==='settings')render()}
     return null});
 }
 /* Synchronisation : la version la plus récente gagne ; si les deux ont changé, on demande. */
@@ -2339,12 +2339,12 @@ function authMsgSet(t,kind){var m=document.getElementById('au-msg');if(m){m.text
 function authDraw(){
   var el=authEl(),m=AUV.mode,h='<div class="au-in">'+STAR;
   if(m==='choice'){
-    h+='<h1 id="au-t">Deux versions trouvées</h1><p class="au-sub">Ton compte et ce téléphone ont chacun des données différentes. Laquelle veux-tu garder ?</p><div class="au-card"><button class="btn au-go" style="margin-top:0" data-au="use-cloud">Utiliser celles de mon compte</button><button class="btn ghost au-go" data-au="use-local">Garder celles de ce téléphone</button><p class="au-fine" style="margin:12px 0 0">L’autre version sera remplacée. Si tu hésites, garde celles de ton compte.</p></div></div>';
+    h+='<h1 id="au-t">Deux versions trouvées</h1><p class="au-sub">Votre compte et ce téléphone ont chacun des données différentes. Laquelle voulez-vous garder ?</p><div class="au-card"><button class="btn au-go" style="margin-top:0" data-au="use-cloud">Utiliser celles de mon compte</button><button class="btn ghost au-go" data-au="use-local">Garder celles de ce téléphone</button><p class="au-fine" style="margin:12px 0 0">L’autre version sera remplacée. Si vous hésitez, gardez celles de votre compte.</p></div></div>';
     el.innerHTML=h;return;
   }
-  h+='<h1 id="au-t">Lumière du jour</h1><p class="au-sub">'+(m==='newpw'?'Choisis un nouveau mot de passe.':m==='reset'?'Retrouve l’accès à ton compte.':m==='check'?'Presque terminé.':'Ton rituel quotidien, avec douceur.')+'</p><div class="au-card">';
+  h+='<h1 id="au-t">Lumière du jour</h1><p class="au-sub">'+(m==='newpw'?'Choisissez un nouveau mot de passe.':m==='reset'?'Retrouvez l’accès à votre compte.':m==='check'?'Presque terminé.':'Votre rituel quotidien, avec douceur.')+'</p><div class="au-card">';
   if(m==='check'){
-    h+='<p class="au-big">Vérifie ta boîte mail</p><p>Nous avons envoyé un message à <b>'+esc(AUV.email)+'</b>. Touche le lien dedans pour confirmer ton adresse, puis reviens ici.</p><p class="muted" style="font-size:14px">Tu ne le vois pas ? Regarde dans les courriers indésirables.</p><button class="btn au-go" data-au="mode" data-v="in">J’ai confirmé, me connecter</button>';
+    h+='<p class="au-big">Vérifiez votre boîte mail</p><p>Nous avons envoyé un message à <b>'+esc(AUV.email)+'</b>. Touchez le lien dedans pour confirmer votre adresse, puis revenez ici.</p><p class="muted" style="font-size:14px">Vous ne le voyez pas ? Regardez dans les courriers indésirables.</p><button class="btn au-go" data-au="mode" data-v="in">J’ai confirmé, me connecter</button>';
   }else if(m==='newpw'){
     h+='<form id="au-f" novalidate><label for="au-p">Nouveau mot de passe</label><div class="au-pw"><input id="au-p" class="field" type="'+(AUV.pw?'text':'password')+'" autocomplete="new-password" placeholder="8 caractères minimum"><button type="button" class="au-eye" data-au="eye" aria-label="'+(AUV.pw?'Masquer':'Afficher')+' le mot de passe">'+(AUV.pw?'Masquer':'Afficher')+'</button></div><p id="au-msg" class="au-msg" aria-live="polite"></p><button class="btn au-go" type="submit">Enregistrer mon mot de passe</button></form>';
   }else if(m==='reset'){
@@ -2360,14 +2360,14 @@ function authDraw(){
   }
   h+='</div>';
   if(m!=='check'&&m!=='newpw')h+='<button class="au-skip" data-au="skip">'+(AUV.from==='settings'?'Retour':'Continuer sans compte')+'</button>';
-  if(m==='up')h+='<p class="au-fine">En créant un compte, ton adresse e-mail et les données de l’appli sont enregistrées pour que tu les retrouves sur tes appareils. Tu pourras te déconnecter quand tu veux.</p>';
-  else if(AUV.from!=='settings'&&m==='in')h+='<p class="au-fine">Sans compte, tes données restent seulement sur ce téléphone.</p>';
+  if(m==='up')h+='<p class="au-fine">En créant un compte, votre adresse e-mail et les données de l’appli sont enregistrées pour que vous les retrouviez sur vos appareils. Vous pourrez vous déconnecter quand vous voulez.</p>';
+  else if(AUV.from!=='settings'&&m==='in')h+='<p class="au-fine">Sans compte, vos données restent seulement sur ce téléphone.</p>';
   el.innerHTML=h+'</div>';
 }
 function authSubmit(){
   var m=AUV.mode,el=authEl(),pw=(el.querySelector('#au-p')||{value:''}).value,em=(AUV.email||'').trim().toLowerCase();
   if(m==='newpw'){
-    if(pw.length<8){authMsgSet('Choisis un mot de passe de 8 caractères ou plus.','err');return}
+    if(pw.length<8){authMsgSet('Choisissez un mot de passe de 8 caractères ou plus.','err');return}
     var b0=el.querySelector('.au-go');if(b0)b0.disabled=true;authMsgSet('Enregistrement…');
     cloudFetch('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:pw})},RECV.access_token).then(function(r){
       if(b0)b0.disabled=false;
@@ -2377,18 +2377,18 @@ function authSubmit(){
     });
     return;
   }
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){authMsgSet('Écris une adresse e-mail valide, par exemple prenom@exemple.com.','err');return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){authMsgSet('Écrivez une adresse e-mail valide, par exemple prenom@exemple.com.','err');return}
   var btn=el.querySelector('.au-go');
   function busy(b){if(btn){btn.disabled=b}}
   if(m==='reset'){
     busy(true);authMsgSet('Envoi en cours…');
     cloudFetch('/auth/v1/recover',{method:'POST',body:JSON.stringify({email:em})}).then(function(r){busy(false);
-      if(r.ok||r.status===200)authMsgSet('Si un compte existe avec cette adresse, un lien vient d’être envoyé. Regarde aussi dans les courriers indésirables.','ok');
+      if(r.ok||r.status===200)authMsgSet('Si un compte existe avec cette adresse, un lien vient d’être envoyé. Regardez aussi dans les courriers indésirables.','ok');
       else authMsgSet(authMsg(r),'err')});
     return;
   }
-  if(!pw){authMsgSet('Écris ton mot de passe.','err');return}
-  if(m==='up'&&pw.length<8){authMsgSet('Choisis un mot de passe de 8 caractères ou plus.','err');return}
+  if(!pw){authMsgSet('Écrivez votre mot de passe.','err');return}
+  if(m==='up'&&pw.length<8){authMsgSet('Choisissez un mot de passe de 8 caractères ou plus.','err');return}
   busy(true);authMsgSet(m==='up'?'Création du compte…':'Connexion…');
   var path=m==='up'?'/auth/v1/signup':'/auth/v1/token?grant_type=password';
   cloudFetch(path,{method:'POST',body:JSON.stringify({email:em,password:pw})}).then(function(r){
@@ -2419,13 +2419,13 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='au-f'
 /* ----- Carte « Mon compte » dans les réglages ----- */
 function accountCard(){
   var h='<section class="card"><h2>Mon compte</h2>';
-  if(!cloudOn())return h+'<p class="muted" style="margin:0">Les comptes seront disponibles très bientôt. Pour l’instant, tes données restent sur cet appareil.</p></section>';
+  if(!cloudOn())return h+'<p class="muted" style="margin:0">Les comptes seront disponibles très bientôt. Pour l’instant, vos données restent sur cet appareil.</p></section>';
   if(AU){
     var ls=parseInt(lsGet(SYNCK)||'0',10);
-    h+='<p style="margin:0 0 4px"><b>'+esc(AU.user.email)+'</b></p><p class="muted" style="margin:0 0 12px">'+(V.syncErr==='hors ligne'?'Hors ligne : la synchronisation reprendra dès que tu auras du réseau.':ls?'Dernière synchronisation : '+esc(new Date(ls).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})):'Pas encore synchronisé.')+'</p>'+
+    h+='<p style="margin:0 0 4px"><b>'+esc(AU.user.email)+'</b></p><p class="muted" style="margin:0 0 12px">'+(V.syncErr==='hors ligne'?'Hors ligne : la synchronisation reprendra dès que vous aurez du réseau.':ls?'Dernière synchronisation : '+esc(new Date(ls).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})):'Pas encore synchronisé.')+'</p>'+
       '<div class="stack"><button class="btn ghost" data-a="ac-sync">Synchroniser maintenant</button><button class="btn ghost" data-a="ac-out">Me déconnecter</button></div>';
   }else{
-    h+='<p class="muted" style="margin:0 0 12px">Crée un compte gratuit pour retrouver tes données sur tous tes appareils.</p><button class="btn" data-a="ac-open">Se connecter ou créer un compte</button>';
+    h+='<p class="muted" style="margin:0 0 12px">Créez un compte gratuit pour retrouver vos données sur tous vos appareils.</p><button class="btn" data-a="ac-open">Se connecter ou créer un compte</button>';
   }
   if(V.acmsg)h+='<p class="muted" style="margin:10px 0 0" aria-live="polite">'+esc(V.acmsg)+'</p>';
   return h+'</section>';
