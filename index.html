@@ -684,7 +684,7 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.
 var S=load()||defaults();
 function applyPalette(){try{document.documentElement.setAttribute('data-palette',S.palette||'creme');document.documentElement.setAttribute('data-mode',S.mode||'auto')}catch(e){}}
 applyPalette();
-var V={tab:'today',date:todayKey(),today:todayKey(),del:null,exp:'',msg:'',imp:'',open:null,dsub:'lib',msub:'cal',cwhen:'any',nopen:null,mg:null,pn:null,qdays:30,qpp:0,qram:false,qmsg:'',skind:'argent',smsg:'',sx:0};
+var V={tab:'today',date:todayKey(),today:todayKey(),del:null,exp:'',msg:'',imp:'',open:null,dsub:'lib',msub:'cal',cwhen:'any',nopen:null,mg:null,pn:null,qdays:0,qpp:0,qram:false,qmsg:'',skind:'argent',smsg:'',sx:0};
 
 function peek(k){return S.days[k]||null}
 function W(k){if(!S.days[k])S.days[k]=normDay({});return S.days[k]}
@@ -1361,7 +1361,8 @@ function viewQuranPlan(){
       '<label class="sub" for="q-custom" style="display:block">Ou un autre nombre de jours (1 à 604)</label><input id="q-custom" class="field num" type="text" inputmode="numeric" maxlength="3" placeholder="Ex. 45">';
     if(nr)h+='<div class="chips"><button class="chip'+(V.qram?' on':'')+'" data-a="q-ram" aria-pressed="'+V.qram+'">Commencer au 1er Ramadan (30 jours, vers le '+esc(frShort(nr.k))+')</button></div>';
     var dn=V.qram?30:V.qdays;
-    h+='<p class="muted" style="margin:12px 0">Environ '+Math.ceil(QP/dn)+' page'+(Math.ceil(QP/dn)>1?'s':'')+' par jour sur '+dn+' jours'+(dn>=90?' (environ '+Math.round(dn/30)+' mois)':'')+'.</p><button class="btn" data-a="q-start" style="width:100%">Commencer ce plan</button></section>';
+    if(!(dn>0))h+='<p class="muted" style="margin:12px 0">Choisissez votre rythme ci-dessus. Rien n’est imposé.</p><p class="msg" role="status" aria-live="polite">'+esc(V.qmsg||'')+'</p><button class="btn" data-a="q-start" style="width:100%">Commencer ce plan</button></section>';
+    else h+='<p class="muted" style="margin:12px 0">Environ '+Math.ceil(QP/dn)+' page'+(Math.ceil(QP/dn)>1?'s':'')+' par jour sur '+dn+' jours'+(dn>=90?' (environ '+Math.round(dn/30)+' mois)':'')+'.</p><button class="btn" data-a="q-start" style="width:100%">Commencer ce plan</button></section>';
     return h;
   }
   if(p.state==='wait'){
@@ -2124,13 +2125,14 @@ app.addEventListener('click',function(e){
     render();
   }
   else if(a==='ram'){d=W(V.date);d.ram[t.dataset.k]=!d.ram[t.dataset.k];persist();render()}
-  else if(a==='q-days'){V.qdays=Number(t.dataset.n);V.qpp=0;V.qram=false;render()}
-  else if(a==='q-pages'){var qpn=Number(t.dataset.n);V.qpp=qpn;V.qdays=Math.ceil(QP/qpn);V.qram=false;render()}
+  else if(a==='q-days'){V.qdays=Number(t.dataset.n);V.qpp=0;V.qram=false;V.qmsg='';render()}
+  else if(a==='q-pages'){var qpn=Number(t.dataset.n);V.qpp=qpn;V.qdays=Math.ceil(QP/qpn);V.qram=false;V.qmsg='';render()}
   else if(a==='q-ram'){V.qram=!V.qram;render()}
   else if(a==='q-start'){
     var cu=document.getElementById('q-custom'),cn=cu&&cu.value?parseInt(cu.value,10):0;
     var cpe=document.getElementById('q-custompages'),cpn=cpe&&cpe.value?parseInt(cpe.value,10):0;
     var dys=(cpn>=1&&cpn<=100)?Math.ceil(QP/cpn):(cn>=1&&cn<=604)?cn:V.qdays,st=todayKey(),nr2;
+    if(!V.qram&&!(dys>0)){V.qmsg='Choisissez d’abord combien de pages par jour, ou en combien de jours.';render();return}
     if(V.qram){nr2=nextRamadan();if(nr2){st=nr2.k;dys=30}}
     S.quran={start:st,days:dys,log:{}};V.qpp=0;V.qmsg='';persist();render();
   }
