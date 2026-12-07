@@ -147,6 +147,7 @@ textarea.field{min-height:88px;resize:vertical}
 .dhikr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tasbih{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:14px;border:1px solid var(--line);background:var(--bg);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .tasbih:active{transform:scale(.97)}
+.bead{position:relative;width:24px;height:24px;border-radius:50%;background:var(--accent);margin-bottom:4px}.bead::after{content:"";position:absolute;top:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--accent-ink);opacity:.55}.bead.spin{animation:beadspin .5s ease-out}@keyframes beadspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.bead.spin{animation:none}}
 .tasbih.full{background:var(--soft);border-color:var(--accent)}
 .t-name{font-size:13px;font-weight:600;text-align:center;line-height:1.2}
 .t-n{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
@@ -651,6 +652,7 @@ function normState(o){
   var tasks=(Array.isArray(o.tasks)?o.tasks:[]).filter(function(t){return t&&t.id&&t.text&&KEYRE.test(t.date)}).map(function(t){return {id:String(t.id),date:t.date,text:String(t.text).slice(0,1000),done:!!t.done}});
   var mode=['auto','light','dark'].indexOf(o.mode)>=0?o.mode:'auto';
   var palette=(o.paletteSet&&['creme','noir','rose','lilas','marine'].indexOf(o.palette)>=0)?o.palette:'creme';
+  var dhHide=(Array.isArray(o.dhHide)?o.dhHide:[]).filter(function(x){return x==='sub'||x==='hamd'||x==='akbar'});
   var dhikrs=(Array.isArray(o.dhikrs)?o.dhikrs:[]).filter(function(c){return c&&c.id&&c.name}).map(function(c){var g=parseInt(c.goal,10);if(!(g>=1))g=33;if(g>100000)g=100000;return {id:String(c.id),name:String(c.name).slice(0,60),goal:g}});
   var simple=function(a,n){return (Array.isArray(a)?a:[]).filter(function(c){return c&&c.id&&c.name}).map(function(c){return {id:String(c.id),name:String(c.name).slice(0,n)}})};
   var extraPrayers=simple(o.extraPrayers,60),ramItems=simple(o.ramItems,100);
@@ -675,7 +677,7 @@ function normState(o){
   var df=(Array.isArray(o.depf)?o.depf:[]).filter(function(e){return e&&e.id&&KEYRE.test(e.date)}).slice(0,3000).map(function(e){return {id:String(e.id).slice(0,40),date:e.date,amt:nAmt(e.amt),cat:['livre','cours','pelerinage','autre'].indexOf(e.cat)>=0?e.cat:'autre',note:typeof e.note==='string'?e.note.slice(0,80):''}});
   var lv=(Array.isArray(o.livres)?o.livres:[]).filter(function(e){return e&&e.id&&typeof e.title==='string'&&e.title.trim()}).slice(0,2000).map(function(e){return {id:String(e.id).slice(0,40),title:e.title.slice(0,100),date:KEYRE.test(e.date)?e.date:'',note:typeof e.note==='string'?e.note.slice(0,200):''}});
   var sg=parseFloat(o.sadaqaGoal);if(!(sg>=0))sg=0;if(sg>100000)sg=100000;
-  return {name:typeof o.name==='string'?o.name.slice(0,30):'',habits:habits,days:days,hijriOffset:off,qadaTotal:q,carnet:carnet,customDuas:cdu,quran:{start:KEYRE.test(qs.start)?qs.start:'',days:qd,log:qlog,cur:qcur,sr:qsr},sadaqa:sad,sadaqaGoal:sg,projets:pr,depf:df,livres:lv,duaOff:duaOff,notes:notes,tasks:tasks,palette:palette,mode:mode,paletteSet:!!(o.paletteSet&&['creme','noir','rose','lilas','marine'].indexOf(o.palette)>=0),dhikrs:dhikrs,extraPrayers:extraPrayers,ramItems:ramItems,pt:pt};
+  return {name:typeof o.name==='string'?o.name.slice(0,30):'',habits:habits,days:days,hijriOffset:off,qadaTotal:q,carnet:carnet,customDuas:cdu,quran:{start:KEYRE.test(qs.start)?qs.start:'',days:qd,log:qlog,cur:qcur,sr:qsr},sadaqa:sad,sadaqaGoal:sg,projets:pr,depf:df,livres:lv,duaOff:duaOff,notes:notes,tasks:tasks,palette:palette,mode:mode,paletteSet:!!(o.paletteSet&&['creme','noir','rose','lilas','marine'].indexOf(o.palette)>=0),dhikrs:dhikrs,dhHide:dhHide,extraPrayers:extraPrayers,ramItems:ramItems,pt:pt};
 }
 function defaults(){return {name:'',habits:[{id:'h1',name:'Dhikr du matin'},{id:'h2',name:'Lecture du Coran'},{id:'h3',name:'Boire 8 verres d’eau'}],days:{},hijriOffset:0,qadaTotal:0,carnet:[],customDuas:[],quran:{start:'',days:30,log:{},cur:{s:0,v:'',p:''},sr:{}},sadaqa:[],sadaqaGoal:0,projets:[],depf:[],livres:[],duaOff:{},notes:[],tasks:[],palette:'creme',mode:'auto',paletteSet:false,dhikrs:[],extraPrayers:[],ramItems:[],pt:{set:false,city:'paris',name:'',lat:48.8566,lon:2.3522,method:'',asr:'std',adj:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0}}}}
 function load(){try{var r=localStorage.getItem(KEY);if(r)return normState(JSON.parse(r))}catch(e){storageOk=false}return null}
@@ -990,7 +992,7 @@ function viewToday(){
   if(S.habits.length){h+=S.habits.map(function(x){var on=!!d.habits[x.id];return '<button class="row'+(on?' on':'')+'" data-a="habit" data-id="'+esc(x.id)+'" aria-pressed="'+on+'"><span class="box"></span><span>'+esc(x.name)+'</span></button>'}).join('')}
   else{h+='<p class="muted" style="margin:0">Ajoutez votre première habitude dans Plus, puis Habitudes.</p>'}
   h+='</section>';
-  h+='<section class="card"><h2>Dhikr</h2><div class="dhikr">'+dhList().map(function(p){var n=d.dhikr[p.id]||0;return '<button class="tasbih'+(n>=p.goal?' full':'')+'" data-a="dhikr" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name)+' : '+n+' sur '+p.goal+'"><span class="t-name" dir="auto">'+esc(p.name)+'</span><span class="t-n" id="dh-'+esc(p.id)+'">'+n+'</span><span class="t-goal">sur '+p.goal+'</span></button>'}).join('')+'</div><button class="link" data-a="dhikr-reset">Remettre à zéro</button>'+mgrHtml('dhikr',true,'Nom du dhikr')+'</section>';
+  h+='<section class="card"><h2>Dhikr</h2><div class="dhikr">'+dhList().map(function(p){var n=d.dhikr[p.id]||0;return '<button class="tasbih'+(n>=p.goal?' full':'')+'" data-a="dhikr" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name)+' : '+n+' sur '+p.goal+'"><span class="bead" aria-hidden="true"></span><span class="t-name" dir="auto">'+esc(p.name)+'</span><span class="t-n" id="dh-'+esc(p.id)+'">'+n+'</span><span class="t-goal">sur '+p.goal+'</span></button>'}).join('')+'</div><button class="link" data-a="dhikr-reset">Remettre à zéro</button>'+mgrHtml('dhikr',true,'Nom du dhikr')+'</section>';
   h+='<section class="card"><h2>Ma gratitude</h2><div class="stack">'+d.gratitude.map(function(g,i){return '<input class="field" dir="auto" type="text" data-f="grat" data-i="'+i+'" aria-label="Gratitude '+(i+1)+'" placeholder="Alhamdulillah pour…" value="'+esc(g)+'">'}).join('')+'</div>'+(d.gratitude.length<20?'<button class="link" data-a="grat-add">Ajouter une ligne</button>':'')+'</section>';
   return h;
 }
@@ -1527,13 +1529,14 @@ function viewNotes(){
 
 var MGL={dhikr:'dhikrs',prayer:'extraPrayers',ram:'ramItems'};
 function mgrHtml(kind,withGoal,ph){
-  if(V.mg!==kind)return '<button class="link" data-a="mg-open" data-v="'+kind+'">Ajouter ou modifier</button>';
+  if(V.mg!==kind)return '<button class="link" data-a="mg-open" data-v="'+kind+'">'+(kind==='dhikr'?'Ajouter ou retirer un dhikr':'Ajouter ou modifier')+'</button>';
   var list=S[MGL[kind]];
   var h='<div class="add" style="margin-top:8px"><input id="mg-name" class="field" dir="auto" type="text" placeholder="'+ph+'" aria-label="'+ph+'">'+(withGoal?'<input id="mg-goal" class="field num" type="text" inputmode="numeric" maxlength="6" placeholder="Objectif" aria-label="Objectif">':'')+'<button class="btn" data-a="mg-add" data-v="'+kind+'">Ajouter</button></div>';
   h+=list.map(function(x){var sure=V.del===x.id;return '<div class="ent"><span dir="auto">'+esc(x.name)+(withGoal?' · '+x.goal:'')+'</span><button class="del'+(sure?' sure':'')+'" style="min-height:40px;min-width:84px" data-a="mg-del" data-v="'+kind+'" data-id="'+esc(x.id)+'">'+(sure?'Confirmer':'Supprimer')+'</button></div>'}).join('');
+  if(kind==='dhikr'){var hid=S.dhHide||[];h+=DHIKR.map(function(x){var off=hid.indexOf(x[0])>=0;return '<div class="ent"><span dir="auto">'+esc(x[1])+' · 33'+(off?' (retiré)':'')+'</span><button class="del" style="min-height:40px;min-width:84px" data-a="dh-hide" data-id="'+x[0]+'">'+(off?'Remettre':'Retirer')+'</button></div>'}).join('')}
   return h+'<button class="link" data-a="mg-open" data-v="'+kind+'">Fermer</button>';
 }
-function dhList(){return DHIKR.map(function(x){return {id:x[0],name:x[1],goal:33}}).concat(S.dhikrs)}
+function dhList(){var hid=S.dhHide||[];return DHIKR.filter(function(x){return hid.indexOf(x[0])<0}).map(function(x){return {id:x[0],name:x[1],goal:33}}).concat(S.dhikrs)}
 function dhGoal(id){var g=33;S.dhikrs.forEach(function(x){if(x.id===id)g=x.goal});return g}
 var FEELS=['Paix','Gratitude','Émotion','Espoir','Distraction','Lourdeur'];
 function pnSel(d){
@@ -1989,6 +1992,7 @@ app.addEventListener('click',function(e){
   else if(a==='goto'){V.tab=t.dataset.v;if(t.dataset.s)V.dsub=t.dataset.s;V.del=null;render();window.scrollTo(0,0)}
   else if(a==='dhikr'){
     d=W(V.date);d.dhikr[id]=(d.dhikr[id]||0)+1;persist();
+    var bd=t.querySelector('.bead');if(bd){bd.classList.remove('spin');void bd.offsetWidth;bd.classList.add('spin')}
     var el=document.getElementById('dh-'+id);if(el){el.textContent=d.dhikr[id];t.classList.toggle('full',d.dhikr[id]>=dhGoal(id))}
   }
   else if(a==='dhikr-reset'){d=W(V.date);Object.keys(d.dhikr).forEach(function(k){d.dhikr[k]=0});persist();render()}
@@ -2052,6 +2056,7 @@ app.addEventListener('click',function(e){
       persist();render();
     }
   }
+  else if(a==='dh-hide'){var hh=S.dhHide||[],hi=hh.indexOf(id);if(hi>=0)hh.splice(hi,1);else hh.push(id);S.dhHide=hh;persist();render()}
   else if(a==='mg-del'){
     var ml=MGL[t.dataset.v];
     if(V.del===id){S[ml]=S[ml].filter(function(x){return x.id!==id});V.del=null;persist()}
