@@ -147,6 +147,7 @@ textarea.field{min-height:88px;resize:vertical}
 .dhikr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tasbih{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:14px;border:1px solid var(--line);background:var(--bg);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .tasbih:active{transform:scale(.97)}
+.dhw{position:relative}.dhw .tasbih{width:100%}.dh-top{position:absolute;top:6px;right:6px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--gold-ink);font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center}
 .bead{position:relative;width:24px;height:24px;border-radius:50%;background:var(--accent);margin-bottom:4px}.bead::after{content:"";position:absolute;top:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--accent-ink);opacity:.55}.bead.spin{animation:beadspin .5s ease-out}@keyframes beadspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.bead.spin{animation:none}}
 .tasbih.full{background:var(--soft);border-color:var(--accent)}
 .t-name{font-size:13px;font-weight:600;text-align:center;line-height:1.2}
@@ -670,6 +671,7 @@ function normState(o){
   var tasks=(Array.isArray(o.tasks)?o.tasks:[]).filter(function(t){return t&&t.id&&t.text&&KEYRE.test(t.date)}).map(function(t){return {id:String(t.id),date:t.date,text:String(t.text).slice(0,1000),done:!!t.done}});
   var mode=['auto','light','dark'].indexOf(o.mode)>=0?o.mode:'auto';
   var palette=(o.paletteSet&&['creme','noir','rose','lilas','marine'].indexOf(o.palette)>=0)?o.palette:'creme';
+  var dhOrder=(Array.isArray(o.dhOrder)?o.dhOrder:[]).filter(function(x){return typeof x==='string'&&x.length<=40}).slice(0,100);
   var dhHide=(Array.isArray(o.dhHide)?o.dhHide:[]).filter(function(x){return x==='sub'||x==='hamd'||x==='akbar'});
   var dhikrs=(Array.isArray(o.dhikrs)?o.dhikrs:[]).filter(function(c){return c&&c.id&&c.name}).map(function(c){var g=parseInt(c.goal,10);if(!(g>=1))g=33;if(g>100000)g=100000;return {id:String(c.id),name:String(c.name).slice(0,60),goal:g}});
   var simple=function(a,n){return (Array.isArray(a)?a:[]).filter(function(c){return c&&c.id&&c.name}).map(function(c){return {id:String(c.id),name:String(c.name).slice(0,n)}})};
@@ -695,7 +697,7 @@ function normState(o){
   var df=(Array.isArray(o.depf)?o.depf:[]).filter(function(e){return e&&e.id&&KEYRE.test(e.date)}).slice(0,3000).map(function(e){return {id:String(e.id).slice(0,40),date:e.date,amt:nAmt(e.amt),cat:['livre','cours','pelerinage','autre'].indexOf(e.cat)>=0?e.cat:'autre',note:typeof e.note==='string'?e.note.slice(0,80):''}});
   var lv=(Array.isArray(o.livres)?o.livres:[]).filter(function(e){return e&&e.id&&typeof e.title==='string'&&e.title.trim()}).slice(0,2000).map(function(e){return {id:String(e.id).slice(0,40),title:e.title.slice(0,100),date:KEYRE.test(e.date)?e.date:'',note:typeof e.note==='string'?e.note.slice(0,200):''}});
   var sg=parseFloat(o.sadaqaGoal);if(!(sg>=0))sg=0;if(sg>100000)sg=100000;
-  return {name:typeof o.name==='string'?o.name.slice(0,30):'',habits:habits,days:days,hijriOffset:off,qadaTotal:q,carnet:carnet,customDuas:cdu,quran:{start:KEYRE.test(qs.start)?qs.start:'',days:qd,log:qlog,cur:qcur,sr:qsr},sadaqa:sad,sadaqaGoal:sg,projets:pr,depf:df,livres:lv,duaOff:duaOff,notes:notes,tasks:tasks,palette:palette,mode:mode,paletteSet:!!(o.paletteSet&&['creme','noir','rose','lilas','marine'].indexOf(o.palette)>=0),dhikrs:dhikrs,dhHide:dhHide,extraPrayers:extraPrayers,ramItems:ramItems,pt:pt};
+  return {name:typeof o.name==='string'?o.name.slice(0,30):'',habits:habits,days:days,hijriOffset:off,qadaTotal:q,carnet:carnet,customDuas:cdu,quran:{start:KEYRE.test(qs.start)?qs.start:'',days:qd,log:qlog,cur:qcur,sr:qsr},sadaqa:sad,sadaqaGoal:sg,projets:pr,depf:df,livres:lv,duaOff:duaOff,notes:notes,tasks:tasks,palette:palette,mode:mode,paletteSet:!!(o.paletteSet&&['creme','noir','rose','lilas','marine'].indexOf(o.palette)>=0),dhikrs:dhikrs,dhHide:dhHide,dhOrder:dhOrder,extraPrayers:extraPrayers,ramItems:ramItems,pt:pt};
 }
 function defaults(){return {name:'',habits:[{id:'h1',name:'Dhikr du matin'},{id:'h2',name:'Lecture du Coran'},{id:'h3',name:'Boire 8 verres d’eau'}],days:{},hijriOffset:0,qadaTotal:0,carnet:[],customDuas:[],quran:{start:'',days:30,log:{},cur:{s:0,v:'',p:''},sr:{}},sadaqa:[],sadaqaGoal:0,projets:[],depf:[],livres:[],duaOff:{},notes:[],tasks:[],palette:'creme',mode:'auto',paletteSet:false,dhikrs:[],extraPrayers:[],ramItems:[],pt:{set:false,city:'paris',name:'',lat:48.8566,lon:2.3522,method:'',asr:'std',adj:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0}}}}
 function load(){try{var r=localStorage.getItem(KEY);if(r)return normState(JSON.parse(r))}catch(e){storageOk=false}return null}
@@ -1028,7 +1030,7 @@ function habitsCard(d){
 }
 function dhikrCard(d){
   var h='';
-  h+='<section class="card"><h2>Dhikr</h2><div class="dhikr">'+dhList().map(function(p){var n=d.dhikr[p.id]||0;return '<button class="tasbih'+(n>=p.goal?' full':'')+'" data-a="dhikr" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name)+' : '+n+' sur '+p.goal+'"><span class="bead" aria-hidden="true"></span><span class="t-name" dir="auto">'+esc(p.name)+'</span><span class="t-n" id="dh-'+esc(p.id)+'">'+n+'</span><span class="t-goal">sur '+p.goal+'</span></button>'}).join('')+'</div><button class="link" data-a="dhikr-reset">Remettre à zéro</button>'+mgrHtml('dhikr',true,'Nom du dhikr')+'</section>';
+  h+='<section class="card"><h2>Dhikr</h2><div class="dhikr">'+dhList().map(function(p,pi){var n=d.dhikr[p.id]||0;return '<div class="dhw"><button class="tasbih'+(n>=p.goal?' full':'')+'" data-a="dhikr" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name)+' : '+n+' sur '+p.goal+'"><span class="bead" aria-hidden="true"></span><span class="t-name" dir="auto">'+esc(p.name)+'</span><span class="t-n" id="dh-'+esc(p.id)+'">'+n+'</span><span class="t-goal">sur '+p.goal+'</span></button>'+(pi>0?'<button class="dh-top" data-a="dh-top" data-id="'+esc(p.id)+'" aria-label="Mettre '+esc(p.name)+' en haut">↑</button>':'')+'</div>'}).join('')+'</div><button class="link" data-a="dhikr-reset">Remettre à zéro</button>'+mgrHtml('dhikr',true,'Nom du dhikr')+'</section>';
   return h;
 }
 function gratitudeCard(d){
@@ -1576,7 +1578,7 @@ function mgrHtml(kind,withGoal,ph){
   if(kind==='dhikr'){var hid=S.dhHide||[];h+=DHIKR.map(function(x){var off=hid.indexOf(x[0])>=0;return '<div class="ent"><span dir="auto">'+esc(x[1])+' · 33'+(off?' (retiré)':'')+'</span><button class="del" style="min-height:40px;min-width:84px" data-a="dh-hide" data-id="'+x[0]+'">'+(off?'Remettre':'Retirer')+'</button></div>'}).join('')}
   return h+'<button class="link" data-a="mg-open" data-v="'+kind+'">Fermer</button>';
 }
-function dhList(){var hid=S.dhHide||[];return DHIKR.filter(function(x){return hid.indexOf(x[0])<0}).map(function(x){return {id:x[0],name:x[1],goal:33}}).concat(S.dhikrs)}
+function dhList(){var hid=S.dhHide||[],ord=S.dhOrder||[];var L=DHIKR.filter(function(x){return hid.indexOf(x[0])<0}).map(function(x){return {id:x[0],name:x[1],goal:33}}).concat(S.dhikrs);var top=[],rest=L.slice();ord.forEach(function(id){for(var i=0;i<rest.length;i++){if(rest[i].id===id){top.push(rest[i]);rest.splice(i,1);break}}});return top.concat(rest)}
 function dhGoal(id){var g=33;S.dhikrs.forEach(function(x){if(x.id===id)g=x.goal});return g}
 var FEELS=['Paix','Gratitude','Émotion','Espoir','Distraction','Lourdeur'];
 function pnSel(d){
@@ -2153,6 +2155,7 @@ app.addEventListener('click',function(e){
       persist();render();
     }
   }
+  else if(a==='dh-top'){S.dhOrder=[id].concat((S.dhOrder||[]).filter(function(x){return x!==id}));persist();render()}
   else if(a==='dh-hide'){var hh=S.dhHide||[],hi=hh.indexOf(id);if(hi>=0)hh.splice(hi,1);else hh.push(id);S.dhHide=hh;persist();render()}
   else if(a==='mg-del'){
     var ml=MGL[t.dataset.v];
