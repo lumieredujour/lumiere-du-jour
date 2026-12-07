@@ -2778,6 +2778,16 @@ function freshToken(){
 var pushT=null,applying=false;
 function schedulePush(){if(!AU||applying||!cloudOn())return;clearTimeout(pushT);pushT=setTimeout(pushNow,2500)}
 function localTs(){return parseInt(lsGet(TSK)||'0',10)||0}
+function checkSession(){
+  if(!AU||document.hidden)return;var tok=AU.access_token;
+  cloudFetch('/auth/v1/user',{method:'GET'},tok).then(function(r){
+    if(!AU||AU.access_token!==tok)return;
+    if(r.status===401||r.status===403){AU=null;saveAU();lsDel(SYNCK);V.acmsg='Vous avez été déconnecté(e).';navTo('today');bye('Vous avez été déconnecté(e).')}
+  });
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)checkSession()});
+window.addEventListener('focus',checkSession);
+setInterval(checkSession,30000);
 function bye(m){var d=document.createElement('div');d.textContent=m;d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#1F3A2E;color:#F7F1E3;padding:12px 18px;border-radius:14px;font-size:15px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:86vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},3000)}
 function doLogout(msg){
   var a=AU,tok=a&&a.access_token,uid=a&&a.user&&a.user.id,ts=localTs()||Date.now(),snap;
