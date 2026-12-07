@@ -210,7 +210,7 @@ textarea.field{min-height:88px;resize:vertical}
 .pbar i{display:block;height:100%;background:var(--accent);border-radius:999px}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
 .btnrow .btn{flex:1;min-width:84px}
-.rep{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.repb{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer}.repb .rl{display:block;font-size:13px;color:var(--muted)}.repb .rn{display:block;font-size:30px;font-weight:700;line-height:1.15;color:var(--accent)}.repb .rs{display:block;font-size:13px;line-height:1.35}.repdh{width:100%;margin-top:0}
+.rep2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px}.rc{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}.rc .rl{font-size:12px;color:var(--muted)}.rc .rv{font-size:14px}.rc .rv b{font-size:20px;font-family:var(--serif);color:var(--accent)}.rep{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.repb{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer}.repb .rl{display:block;font-size:13px;color:var(--muted)}.repb .rn{display:block;font-size:30px;font-weight:700;line-height:1.15;color:var(--accent)}.repb .rs{display:block;font-size:13px;line-height:1.35}.repdh{width:100%;margin-top:0}
 .howto{background:var(--soft);border-radius:12px;padding:11px 13px;margin:0 0 12px;font-size:14px;line-height:1.55}.howto b{display:block;margin-bottom:3px;font-size:14px}.howto p{margin:0}.howto p+p{margin-top:5px}
 .warn{background:var(--soft);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px}
 .ent{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
@@ -904,14 +904,14 @@ function repCard(){
     if(h.m===9){var left=null;for(i=1;i<32;i++){hh=hijri(addDays(t,i));if(hh&&hh.m===10){left=i;break}}rl='Ramadan : jour '+h.d;rn=left===null?'':String(left);rs=left===null?'':'jour'+(left>1?'s':'')+' restant'+(left>1?'s':'')}
     else{nm=nextRamadan();if(nm){rl='Avant Ramadan';rn=String(nm.i);rs='jour'+(nm.i>1?'s':'')+' · vers le '+frShort(nm.k)}}
   }
-  var o='<section class="card"><h2 style="margin:0 0 10px">Les dates à retenir</h2><div class="rep">';
-  if(wd!==null)o+='<button class="repb" data-a="nav" data-t="fast" data-s=""><span class="rl">'+wl+'</span><span class="rn">'+wd+'</span><span class="rs">'+ws+'</span></button>';
-  if(rn)o+='<button class="repb" data-a="nav" data-t="fast" data-s=""><span class="rl">'+rl+'</span><span class="rn">'+rn+'</span><span class="rs">'+rs+'</span></button>';
+  var o='<div class="rep2">';
+  if(rn)o+='<button class="rc" data-a="nav" data-t="fast" data-s=""><span class="rl">'+rl+'</span><span class="rv"><b>'+rn+'</b> '+(rs.indexOf('·')>0?rs.split('·')[0]:rs)+'</span></button>';
+  if(wd!==null)o+='<button class="rc" data-a="nav" data-t="fast" data-s=""><span class="rl">'+wl+'</span><span class="rv">'+(wd==='En cours'?'<b>En cours</b>':'<b>'+wd+'</b> '+(ws.indexOf('·')>0?ws.split('·')[0]:ws))+'</span></button>';
   o+='</div>';
-  if(q>0)o+='<p class="muted" style="margin:0 0 10px">Jours de jeûne à rattraper : <b>'+q+'</b></p>';
-  o+='<button class="btn ghost repdh" data-a="nav" data-t="moi" data-s="dhikr">Compter mes dhikr (SubhanAllah, Alhamdulillah…)</button><p class="muted" style="margin:8px 0 0;font-size:12px">Selon le pays ou la mosquée, les dates peuvent varier d’un jour.</p></section>';
+  if(q>0)o+='<p class="muted" style="margin:-4px 0 10px;font-size:13px">Jours de jeûne à rattraper : <b>'+q+'</b></p>';
   return o;
 }
+function dhBtn(){return V.date!==todayKey()?'':'<button class="btn ghost repdh" style="min-height:44px;margin:0 0 12px" data-a="nav" data-t="moi" data-s="dhikr">Compter mes dhikr</button>'}
 function whiteDaysCard(){
   if(V.date!==todayKey())return '';
   var h=hijri(V.date);if(!h||h.m===9||h.m===12||h.d<11||h.d>12)return '';
@@ -1022,7 +1022,7 @@ function welcomeCard(){
 }
 function viewToday(){
   var d=view(V.date),s=score(V.date),dc=duaCount(V.date),h='';
-  h+=banner()+header()+repCard()+welcomeCard()+remindCard();
+  h+=banner()+repCard()+header()+dhBtn()+welcomeCard()+remindCard();
   h+='<section class="card score"><div class="ring-wrap">'+ring(s.pct)+'<div class="ring-num" id="scoreNum">'+s.done+'/'+s.total+'</div></div><div><div class="score-title">Ma journée</div><div class="muted" id="scoreMsg">'+scoreText(s.pct)+'</div></div></section>';
   h+=whiteDaysCard();
   h+=ptCard();
