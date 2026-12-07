@@ -893,8 +893,9 @@ function refreshScore(){
 function header(title){
   var isToday=V.date===todayKey();
   var hi=title||('ʾas-salāmu ʿalaykum'+(S.name?', '+esc(S.name):''));
+  var addn=(!title&&!S.name)?'<div style="margin-top:6px"><button class="linkbtn" data-a="nav" data-t="more" data-s="settings" style="background:none;border:0;padding:0;font:inherit;font-size:15px;color:var(--gold-ink);text-decoration:underline;cursor:pointer">Ajouter mon prénom pour qu’on vous salue</button></div>':'';
   var hj=hijriStr(V.date);
-  return '<header class="top"><div class="hello">'+hi+'</div><div class="toprow"><div class="date">'+esc(frDate(V.date))+(hj?' · '+esc(hj):'')+(isToday?'':' · jour passé')+'</div>'+
+  return '<header class="top"><div class="hello">'+hi+'</div>'+addn+'<div class="toprow"><div class="date">'+esc(frDate(V.date))+(hj?' · '+esc(hj):'')+(isToday?'':' · jour passé')+'</div>'+
     '<div class="nav-d"><button class="cal-btn" data-a="open-cal" aria-label="Ouvrir l’agenda">Agenda</button><button class="icon-btn" data-a="prev" aria-label="Jour précédent">‹</button><button class="icon-btn" data-a="next" aria-label="Jour suivant"'+(isToday?' disabled':'')+'>›</button></div></div></header>';
 }
 function banner(){
@@ -1858,7 +1859,7 @@ function proCard(){
 function viewSettings(){
   var h=accountCard()+proCard();
   h+='<section class="card"><h2>Mon thème</h2><div class="sub" style="margin-top:0">Jour ou nuit</div><div class="seg" style="grid-template-columns:repeat(3,1fr)">'+[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(function(x){var on=(S.mode||'auto')===x[0];return '<button class="'+(on?'on':'')+'" data-a="mode" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join('')+'</div><p class="muted" style="margin:0 0 14px;font-size:13px">« Automatique » suit votre téléphone ou votre tablette. « Clair » et « Sombre » restent toujours comme vous les avez choisis.</p><div class="sub" style="margin-top:0">Les couleurs</div><p class="muted" style="margin:0 0 12px">Choisissez les couleurs qui vous plaisent. Vous pouvez changer quand vous voulez.</p>'+PALS.map(function(p){var on=S.palette===p[0];return '<button class="pal'+(on?' on':'')+'" data-a="palette" data-v="'+p[0]+'" aria-pressed="'+on+'"><span class="sw"><i style="background:'+p[3][0]+'"></i><i style="background:'+p[3][1]+'"></i></span><span>'+p[1]+' · '+p[2]+'</span></button>'}).join('')+'</section>';
-  h+='<section class="card"><h2>Mon prénom</h2><input id="myname" class="field" dir="auto" type="text" maxlength="30" data-f="name" placeholder="Ton prénom" value="'+esc(S.name)+'"></section>';
+  h+='<section class="card"><h2>Mon prénom</h2><input id="myname" class="field" dir="auto" type="text" maxlength="30" data-f="name" placeholder="Votre prénom" value="'+esc(S.name)+'"></section>';
   h+='<section class="card"><h2>Mes données</h2><p class="muted" style="margin:0 0 12px">Version d’essai : vos données restent sur cet appareil. Copiez-les pour les garder en sécurité.</p><button class="btn ghost" data-a="export">Copier mes données</button>';
   if(V.exp){h+='<textarea class="field" readonly aria-label="Mes données" style="margin-top:10px" id="expbox">'+esc(V.exp)+'</textarea>'}
   h+='<div class="sub">Restaurer mes données (remplace les actuelles)</div><textarea class="field" id="impbox" data-f="imp" aria-label="Données à restaurer" placeholder="Collez ici vos données copiées">'+esc(V.imp)+'</textarea><div style="margin-top:10px"><button class="btn ghost" data-a="import">Restaurer</button></div><p class="msg" role="status" aria-live="polite">'+esc(V.msg)+'</p></section>';
@@ -2338,6 +2339,16 @@ function navTo(t,s,anc){
 }
 function drawerHtml(){
   var h='<div class="mdh"><b>Menu</b><button class="mbtn" id="mclose" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+  var acc='';
+  if(cloudOn()){
+    if(AU){
+      acc='<div class="mgrp">Mon compte</div><p class="muted" style="margin:0 16px 6px;font-size:14px;word-break:break-all">'+esc(AU.user.email)+'</p>'+
+        '<button class="mitem" data-a="drawer-out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg>Me déconnecter</button>';
+    }else{
+      acc='<div class="mgrp">Mon compte</div><button class="mitem" data-a="drawer-in"><svg viewBox="0 0 24 24" aria-hidden="true">'+MENU_IC.user+'</svg>Se connecter ou créer un compte</button>';
+    }
+  }
+  h+=acc;
   MENU.forEach(function(m){
     if(m.length===1){h+='<div class="mgrp">'+m[0]+'</div>';return}
     var cur=(V.tab===m[2]&&(m[2]!=='moi'||(V.moi||'hub')===m[3]));
@@ -2351,7 +2362,12 @@ document.getElementById('mbtn').addEventListener('click',openDrawer);
 document.getElementById('mveil').addEventListener('click',closeDrawer);
 document.getElementById('mdrawer').addEventListener('click',function(e){
   if(e.target.closest('#mclose')){closeDrawer();return}
-  var b=e.target.closest('[data-a="nav"]');if(b)navTo(b.dataset.t,b.dataset.s,b.dataset.anc);
+  var b=e.target.closest('[data-a="nav"]');if(b){navTo(b.dataset.t,b.dataset.s,b.dataset.anc);return}
+  if(e.target.closest('[data-a="drawer-in"]')){closeDrawer();authOpen('in','settings');return}
+  if(e.target.closest('[data-a="drawer-out"]')){
+    closeDrawer();
+    pushNow().then(function(){var tok=AU&&AU.access_token;if(tok)cloudFetch('/auth/v1/logout',{method:'POST'},tok);AU=null;saveAU();lsDel(SYNCK);V.acmsg='Déconnexion faite. Vos données restent sur ce téléphone.';render()});
+  }
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();if(e.key==='Enter'&&e.target&&e.target.id==='lk-in'){var g=document.querySelector('[data-a="lk-go"]');if(g)g.click()}});
 document.addEventListener('visibilitychange',function(){if(document.hidden)V.moiOK=false});
@@ -2826,7 +2842,7 @@ function authDraw(){
   }else{
     var up=m==='up';
     h+='<div class="seg w2"><button type="button" class="'+(up?'':'on')+'" data-au="mode" data-v="in">Se connecter</button><button type="button" class="'+(up?'on':'')+'" data-au="mode" data-v="up">Créer un compte</button></div><form id="au-f" novalidate>'+
-      (up?'<label for="au-n">Ton prénom <span class="muted" style="font-weight:400">(facultatif)</span></label><input id="au-n" class="field" type="text" maxlength="30" autocomplete="given-name" data-au-f="name" value="'+esc(AUV.name)+'" placeholder="Ton prénom">':'')+
+      (up?'<label for="au-n">Votre prénom <span class="muted" style="font-weight:400">(pour vous saluer, facultatif)</span></label><input id="au-n" class="field" type="text" maxlength="30" autocomplete="given-name" data-au-f="name" value="'+esc(AUV.name)+'" placeholder="Votre prénom">':'')+
       '<label for="au-e">Adresse e-mail</label><input id="au-e" class="field" type="email" inputmode="email" autocomplete="'+(up?'email':'username')+'" autocapitalize="off" spellcheck="false" data-au-f="email" value="'+esc(AUV.email)+'" placeholder="prenom@exemple.com">'+
       '<label for="au-p">Mot de passe</label><div class="au-pw"><input id="au-p" class="field" type="'+(AUV.pw?'text':'password')+'" autocomplete="'+(up?'new-password':'current-password')+'" placeholder="'+(up?'8 caractères minimum':'Ton mot de passe')+'"><button type="button" class="au-eye" data-au="eye" aria-label="'+(AUV.pw?'Masquer':'Afficher')+' le mot de passe">'+(AUV.pw?'Masquer':'Afficher')+'</button></div>'+
       '<p id="au-msg" class="au-msg" aria-live="polite"></p><button class="btn au-go" type="submit">'+(up?'Créer mon compte':'Me connecter')+'</button>'+
