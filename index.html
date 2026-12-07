@@ -2164,8 +2164,8 @@ function goBack(){
   var b=document.getElementById('bback');if(b)b.hidden=!NAVH.length;
   window.scrollTo(0,0);
 }
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#bback');if(!b)return;if(HIST>0)history.back();else goBack()});
-window.addEventListener('popstate',function(){if(HIST>0)HIST--;goBack()});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#bback');if(!b)return;goBack()});
+window.addEventListener('popstate',function(){if(HIST>0)HIST--;if(!BACKING)goBack()});
 function render(){
   var v={today:viewToday,quran:viewQuran,duas:viewDuas,fast:viewFast,sadaqa:viewSadaqa,more:viewMore,guide:viewGuide,moi:viewMoi}[V.tab]();
   var ht=howtoHtml();
@@ -2225,7 +2225,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)V.moi
 
 document.querySelector('.tabbar').addEventListener('click',function(e){
   var b=e.target.closest('.tab');if(!b)return;
-  V.tab=b.dataset.tab;V.del=null;V.msg='';render();window.scrollTo(0,0);
+  V.tab=b.dataset.tab;NAVK.forEach(function(k){if(k!=='tab')V[k]=undefined});V.del=null;V.msg='';render();window.scrollTo(0,0);
 });
 
 app.addEventListener('input',function(e){if(e.target&&e.target.id==='nm-q')filterNoms()});
