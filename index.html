@@ -212,6 +212,7 @@ textarea.field{min-height:88px;resize:vertical}
 .btnrow .btn{flex:1;min-width:84px}
 .cfx{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}.cfx i{position:absolute;top:38%;left:50%;width:9px;height:14px;border-radius:2px;opacity:0;animation:cfly 1.9s cubic-bezier(.15,.7,.3,1) forwards}@keyframes cfly{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}.cel{position:fixed;left:50%;top:22%;transform:translateX(-50%) scale(.85);z-index:9999;background:var(--surface);border:2px solid var(--gold);border-radius:18px;padding:16px 22px;text-align:center;max-width:86vw;box-shadow:0 10px 40px rgba(0,0,0,.18);opacity:0;animation:cpop .5s cubic-bezier(.2,1.4,.4,1) forwards}.cel b{display:block;font-family:var(--serif);font-size:24px;color:var(--accent)}.cel span{display:block;margin-top:4px;font-size:15px}.cel.out{animation:cout .4s ease forwards}@keyframes cpop{to{opacity:1;transform:translateX(-50%) scale(1)}}@keyframes cout{to{opacity:0;transform:translateX(-50%) translateY(-12px) scale(.95)}}@media (prefers-reduced-motion:reduce){.cfx{display:none}}
 .prg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}.pt{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}.pt .pe{display:block;font-size:20px;line-height:1.2}.pt .pn{display:block;font-family:var(--serif);font-size:24px;font-weight:700;color:var(--accent);line-height:1.2}.pt .pl{display:block;font-size:12px;color:var(--muted);line-height:1.3}.pt .pb{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.pt .pb i{display:block;height:100%;background:var(--gold)}.resume{width:100%;text-align:left;display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 10px;font:inherit;color:inherit;cursor:pointer}.resume small{color:var(--muted);font-size:13px}.resume b{font-family:var(--serif);font-size:17px}.rep2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px}.rc{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}.rc .rl{font-size:12px;color:var(--muted)}.rc .rv{font-size:14px}.rc .rv b{font-size:20px;font-family:var(--serif);color:var(--accent)}.rep{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.repb{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer}.repb .rl{display:block;font-size:13px;color:var(--muted)}.repb .rn{display:block;font-size:30px;font-weight:700;line-height:1.15;color:var(--accent)}.repb .rs{display:block;font-size:13px;line-height:1.35}.repdh{width:100%;margin-top:0}
+.btn.danger{background:#8C2F2F;color:#fff;border-color:#8C2F2F}.btn.ghost.danger{background:transparent;color:#8C2F2F;border-color:#D9B8B8}.delbox{background:#FBEFEF;border:1px solid #E3C4C4;border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:15px;line-height:1.55}.delbox p{margin:0 0 8px}
 .howto{background:var(--soft);border-radius:12px;padding:11px 13px;margin:0 0 12px;font-size:14px;line-height:1.55}.howto b{display:block;margin-bottom:3px;font-size:14px}.howto p{margin:0}.howto p+p{margin-top:5px}
 .warn{background:var(--soft);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px}
 .ent{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
@@ -2897,6 +2898,11 @@ function accountCard(){
     var ls=parseInt(lsGet(SYNCK)||'0',10);
     h+='<p style="margin:0 0 4px"><b>'+esc(AU.user.email)+'</b></p><p class="muted" style="margin:0 0 12px">'+(V.syncErr==='hors ligne'?'Hors ligne : la synchronisation reprendra dès que vous aurez du réseau.':ls?'Dernière synchronisation : '+esc(new Date(ls).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})):'Pas encore synchronisé.')+'</p>'+
       '<div class="stack"><button class="btn ghost" data-a="ac-sync">Synchroniser maintenant</button><button class="btn ghost" data-a="ac-out">Me déconnecter</button></div>';
+    if(V.delacc){
+      h+='<div class="delbox"><p><b>Supprimer définitivement votre compte ?</b></p><p>Votre compte et toutes vos données enregistrées en ligne seront effacés. Cette action est irréversible. Les données gardées sur ce téléphone restent sur ce téléphone.</p><div class="stack"><button class="btn danger" data-a="ac-del-yes"'+(V.delbusy?' disabled':'')+'>'+(V.delbusy?'Suppression…':'Oui, supprimer mon compte')+'</button><button class="btn ghost" data-a="ac-del-no">Annuler</button></div></div>';
+    }else{
+      h+='<p style="margin:14px 0 0"><button class="btn ghost danger" data-a="ac-del">Supprimer mon compte</button></p>';
+    }
   }else{
     h+='<p class="muted" style="margin:0 0 12px">Créez un compte gratuit pour retrouver vos données sur tous vos appareils.</p><button class="btn" data-a="ac-open">Se connecter ou créer un compte</button>';
   }
@@ -2907,6 +2913,19 @@ app.addEventListener('click',function(e){
   var t=e.target.closest('[data-a]');if(!t)return;var a=t.dataset.a;
   if(a==='ac-open'){authOpen('in','settings')}
   else if(a==='ac-sync'){V.acmsg='Synchronisation…';render();syncStart().then(function(){return pushNow()}).then(function(ok){V.acmsg=ok?'C’est à jour.':(AU?'Impossible pour le moment. Réessaie plus tard.':V.acmsg);render()})}
+  else if(a==='ac-del'){V.delacc=1;V.acmsg='';render()}
+  else if(a==='ac-del-no'){V.delacc=0;V.delbusy=0;render()}
+  else if(a==='ac-del-yes'){
+    if(V.delbusy||!AU)return;V.delbusy=1;render();
+    freshToken().then(function(tok){
+      if(!tok){V.delbusy=0;V.delacc=0;V.acmsg='Votre session a expiré. Reconnectez-vous, puis recommencez.';render();return}
+      return cloudFetch('/rest/v1/rpc/delete_my_account',{method:'POST',body:'{}'},tok).then(function(r){
+        V.delbusy=0;
+        if(r.ok){AU=null;saveAU();lsDel(SYNCK);V.delacc=0;V.acmsg='Votre compte et vos données en ligne ont été supprimés. Vos données restent sur ce téléphone.';render()}
+        else if(r.net){V.delacc=0;V.acmsg='Pas de connexion internet. Réessayez dans un instant.';render()}
+        else{V.delacc=0;V.acmsg='La suppression n’a pas pu se faire. Écrivez-nous à assiam.autrice@gmail.com avec pour objet « Supprimer mon compte », nous la ferons pour vous.';render()}
+      })});
+  }
   else if(a==='ac-out'){
     pushNow().then(function(){var tok=AU&&AU.access_token;if(tok)cloudFetch('/auth/v1/logout',{method:'POST'},tok);AU=null;saveAU();lsDel(SYNCK);V.acmsg='Déconnexion faite. Tes données restent sur ce téléphone.';render()});
   }
