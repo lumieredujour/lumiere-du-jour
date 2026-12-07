@@ -656,7 +656,7 @@ function normState(o){
   var extraPrayers=simple(o.extraPrayers,60),ramItems=simple(o.ramItems,100);
   var pt0=o.pt&&typeof o.pt==='object'?o.pt:{},lat=parseFloat(pt0.lat),lon=parseFloat(pt0.lon);
   var cityIds=PT_CITIES.map(function(c){return c[0]}).concat(['custom']);
-  var pt={set:!!pt0.set,city:cityIds.indexOf(pt0.city)>=0?pt0.city:'paris',name:String(pt0.name||'').slice(0,60),lat:(lat>=-90&&lat<=90)?lat:48.8566,lon:(lon>=-180&&lon<=180)?lon:2.3522,method:PT_METHODS[pt0.method]?pt0.method:'',asr:pt0.asr==='hanafi'?'hanafi':'std',adj:(function(){var a={},z=pt0.adj&&typeof pt0.adj==='object'?pt0.adj:{};['fajr','dhuhr','asr','maghrib','isha'].forEach(function(id){var v=parseInt(z[id],10);a[id]=(v>=-30&&v<=30)?v:0});return a})()};
+  var pt={set:!!pt0.set,city:cityIds.indexOf(pt0.city)>=0?pt0.city:'paris',name:String(pt0.name||'').slice(0,60),lat:(lat>=-90&&lat<=90)?lat:48.8566,lon:(lon>=-180&&lon<=180)?lon:2.3522,method:PT_METHODS[pt0.method]?pt0.method:'',asr:pt0.asr==='hanafi'?'hanafi':'std',tz:(function(){var z=String(pt0.tz||'');if(!z||z.length>60)return '';try{new Intl.DateTimeFormat('en',{timeZone:z});return z}catch(e){return ''}})(),adj:(function(){var a={},z=pt0.adj&&typeof pt0.adj==='object'?pt0.adj:{};['fajr','dhuhr','asr','maghrib','isha'].forEach(function(id){var v=parseInt(z[id],10);a[id]=(v>=-30&&v<=30)?v:0});return a})()};
   var qs=o.quran&&typeof o.quran==='object'?o.quran:{};
   var qd=parseInt(qs.days,10);if(!(qd>=1))qd=30;if(qd>604)qd=604;
   var qlog={};
@@ -887,7 +887,7 @@ function ptCfg(){
   var c=S.pt,city=null;
   PT_CITIES.forEach(function(x){if(x[0]===c.city)city=x});
   var lat,lon,tz,name,defm;
-  if(c.city==='custom'||!city){lat=c.lat;lon=c.lon;tz=(function(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return 'UTC'}})();name=c.name||'Ma position';defm='mwl'}
+  if(c.city==='custom'||!city){lat=c.lat;lon=c.lon;tz=c.tz||(function(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return 'UTC'}})();name=c.name||'Ma position';defm='mwl'}
   else{lat=city[2];lon=city[3];tz=city[4];name=city[1];defm=city[5]}
   return {lat:lat,lon:lon,tz:tz,name:name,meth:c.method||defm,hanafi:c.asr==='hanafi',defm:defm};
 }
@@ -946,6 +946,7 @@ function ptCard(){
     h+='<div class="stack" style="margin-top:12px"><label class="sub" for="pt-city" style="margin:0">Ville</label><select id="pt-city" class="field" data-f="ptcity">'+
       PT_CITIES.map(function(c){return '<option value="'+c[0]+'"'+(S.pt.city===c[0]?' selected':'')+'>'+esc(c[1])+'</option>'}).join('')+
       '<option value="custom"'+(S.pt.city==='custom'?' selected':'')+'>Une autre ville (coordonnées)</option></select>';
+    h+='<label class="sub" for="pt-q" style="margin:8px 0 0">Votre ville n’est pas dans la liste ? Écrivez-la</label><div class="add"><input id="pt-q" class="field" dir="auto" type="text" maxlength="60" placeholder="Ex. Lyon, Tunis, Casablanca" value="'+esc(V.ptq||'')+'" aria-label="Nom de la ville"><button class="btn" data-a="pt-search">Chercher</button></div>'+(V.ptres&&V.ptres.length?'<div class="stack">'+V.ptres.map(function(r,i){return '<button class="btn ghost" style="text-align:left" data-a="pt-pick" data-i="'+i+'">'+esc(r.label)+'</button>'}).join('')+'</div>':'')+'<p class="muted" style="margin:0;font-size:12px">La recherche passe par un service gratuit (Open-Meteo) : seul le nom de la ville est envoyé.</p>';
     if(S.pt.city==='custom'){
       h+='<input id="pt-name" class="field" dir="auto" type="text" maxlength="60" placeholder="Nom de la ville" value="'+esc(S.pt.name)+'" data-f="ptname" aria-label="Nom de la ville">'+
         '<div class="add"><input id="pt-lat" class="field" inputmode="decimal" type="text" placeholder="Latitude (ex. 48.85)" value="'+esc(String(S.pt.lat))+'" aria-label="Latitude"><input id="pt-lon" class="field" inputmode="decimal" type="text" placeholder="Longitude (ex. 2.35)" value="'+esc(String(S.pt.lon))+'" aria-label="Longitude"></div>'+
@@ -2096,15 +2097,31 @@ app.addEventListener('click',function(e){
   else if(a==='pt-ok'){S.pt.set=true;V.ptopen=false;persist();render()}
   else if(a==='pt-coords'){
     var la=parseFloat(String((document.getElementById('pt-lat')||{}).value||'').replace(',','.')),lo=parseFloat(String((document.getElementById('pt-lon')||{}).value||'').replace(',','.'));
-    if(la>=-90&&la<=90&&lo>=-180&&lo<=180){S.pt.lat=la;S.pt.lon=lo;S.pt.city='custom';S.pt.set=true;V.ptmsg='Coordonnées enregistrées.';persist();render()}
+    if(la>=-90&&la<=90&&lo>=-180&&lo<=180){S.pt.lat=la;S.pt.lon=lo;S.pt.city='custom';S.pt.tz='';S.pt.set=true;V.ptmsg='Coordonnées enregistrées.';persist();render()}
     else{V.ptmsg='Latitude entre -90 et 90, longitude entre -180 et 180.';render()}
+  }
+  else if(a==='pt-search'){
+    var qe=document.getElementById('pt-q'),qv=qe?String(qe.value||'').trim():'';V.ptq=qv;
+    if(qv.length<2){V.ptmsg='Écrivez au moins 2 lettres.';V.ptres=[];render();return}
+    V.ptmsg='Recherche en cours…';V.ptres=[];render();
+    var ctl=(typeof AbortController!=='undefined')?new AbortController():null,tmo=setTimeout(function(){if(ctl)ctl.abort()},10000);
+    fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(qv)+'&count=6&language=fr&format=json',ctl?{signal:ctl.signal}:{}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+      clearTimeout(tmo);var rs=(j&&Array.isArray(j.results)?j.results:[]).filter(function(r){return typeof r.latitude==='number'&&typeof r.longitude==='number'&&r.name}).slice(0,6);
+      V.ptres=rs.map(function(r){return {name:String(r.name).slice(0,60),lat:Math.round(r.latitude*10000)/10000,lon:Math.round(r.longitude*10000)/10000,tz:String(r.timezone||''),label:[r.name,r.admin1,r.country].filter(Boolean).join(', ')}});
+      V.ptmsg=V.ptres.length?'Touchez votre ville dans la liste.':'Aucune ville trouvée. Vérifiez l’orthographe.';render();
+    }).catch(function(){clearTimeout(tmo);V.ptmsg='Impossible de chercher pour le moment (connexion ?). Choisissez dans la liste ou utilisez votre position.';V.ptres=[];render()});
+  }
+  else if(a==='pt-pick'){
+    var pr=(V.ptres||[])[parseInt(t.dataset.i,10)];
+    if(pr){S.pt.city='custom';S.pt.name=pr.name;S.pt.lat=pr.lat;S.pt.lon=pr.lon;S.pt.tz=pr.tz;S.pt.set=true;V.ptres=[];V.ptq='';V.ptmsg='Ville enregistrée : '+pr.name+'.';persist()}
+    render();
   }
   else if(a==='pt-geo'){
     try{
       if(!navigator.geolocation){V.ptmsg='La localisation n’est pas disponible ici. Choisissez votre ville dans la liste.';render();return}
       V.ptmsg='Recherche de votre position…';render();
       navigator.geolocation.getCurrentPosition(function(pos){
-        S.pt.lat=Math.round(pos.coords.latitude*10000)/10000;S.pt.lon=Math.round(pos.coords.longitude*10000)/10000;S.pt.city='custom';S.pt.name=S.pt.name||'Ma position';S.pt.set=true;V.ptmsg='Position enregistrée.';persist();render();
+        S.pt.lat=Math.round(pos.coords.latitude*10000)/10000;S.pt.lon=Math.round(pos.coords.longitude*10000)/10000;S.pt.city='custom';S.pt.tz='';S.pt.name=S.pt.name||'Ma position';S.pt.set=true;V.ptmsg='Position enregistrée.';persist();render();
       },function(){V.ptmsg='Impossible d’obtenir votre position (autorisation refusée ou indisponible ici). Choisissez votre ville dans la liste ou entrez vos coordonnées.';render()},{timeout:10000});
     }catch(err){V.ptmsg='La localisation n’est pas disponible ici. Choisissez votre ville dans la liste.';render()}
   }
