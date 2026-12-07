@@ -1994,7 +1994,7 @@ function viewMoi(){
   var T={ecrire:'Écrire à Allah',dhikr:'Dhikr',habits:'Mes habitudes',taches:'Mes tâches'};
   if(sub==='hub'){
     h+=plain('Moi','Un espace rien que pour vous.');
-    h+='<div class="moig">'+moiTile('moi','ecrire','Écrire à Allah','Intention, ressenti, gratitude','ecrire')+moiTile('more','notes','Mes notes','Tout ce que vous gardez','notes')+moiTile('guide','women','Quand je suis indisposée','Ce que je peux faire','femme')+moiTile('fast','','Mes jours à rattraper','Jeûne et rattrapage','fast')+moiTile('moi','dhikr','Dhikr','Un compteur à vous','dhikr')+moiTile('moi','habits','Mes habitudes','Chaque jour','habits')+moiTile('moi','taches','Mes tâches','À ne pas oublier','taches')+moiTile('sadaqa','mine','Ma sadaqa','Ce que je donne','sadaqa')+'</div>';
+    h+='<div class="moig">'+moiTile('moi','ecrire','Écrire à Allah','Intention, ressenti, gratitude','ecrire')+moiTile('duas','mine','Mes invocations','Ajouter les miennes','ecrire')+moiTile('guide','women','Quand je suis indisposée','Ce que je peux faire','femme')+moiTile('fast','','Mes jours à rattraper','Jeûne et rattrapage','fast')+moiTile('more','notes','Mes notes','Tout ce que je garde','notes')+moiTile('moi','dhikr','Dhikr','Un compteur à moi','dhikr')+moiTile('moi','habits','Mes habitudes','Chaque jour','habits')+moiTile('moi','taches','Mes tâches','À ne pas oublier','taches')+moiTile('sadaqa','mine','Ma sadaqa','Ce que je donne','sadaqa')+moiTile('guide','five','Guide de la prière','Comment prier','fast')+'</div>';
     return h;
   }
   h+='<div class="gd-top"><button class="btn ghost gd-back" data-a="nav" data-t="moi" data-s="hub">← Moi</button></div>'+plain(T[sub]||'Moi','');
