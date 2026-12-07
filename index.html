@@ -147,8 +147,8 @@ textarea.field{min-height:88px;resize:vertical}
 .dhikr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tasbih{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:14px;border:1px solid var(--line);background:var(--bg);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .tasbih:active{transform:scale(.97)}
-.dhw{position:relative}.dhw .tasbih{width:100%}.dh-top{position:absolute;top:6px;right:6px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--gold-ink);font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center}
-.bead{position:relative;width:24px;height:24px;border-radius:50%;background:var(--accent);margin-bottom:4px}.bead::after{content:"";position:absolute;top:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--accent-ink);opacity:.55}.bead.spin{animation:beadspin .5s ease-out}@keyframes beadspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.bead.spin{animation:none}}
+.dhw{position:relative}.dhw .tasbih{width:100%}.dh-top{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--gold-ink);font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center}
+.tring{position:relative;width:72px;height:72px;margin-bottom:6px}.tring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}.tr-bg{fill:none;stroke:var(--line);stroke-width:3}.tr-p{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:169.65;transition:stroke-dashoffset .35s ease,stroke .3s}.tring .t-n{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:25px;font-weight:600;color:var(--ink)}.tasbih.pop .tring{animation:tpop .38s ease-out}@keyframes tpop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}.tasbih.full .tr-p{stroke:var(--accent)}@media (prefers-reduced-motion:reduce){.tasbih.pop .tring{animation:none}.tr-p{transition:none}}
 .tasbih.full{background:var(--soft);border-color:var(--accent)}
 .t-name{font-size:13px;font-weight:600;text-align:center;line-height:1.2}
 .t-n{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
@@ -1061,7 +1061,7 @@ function dhSnd(full){
 }
 function dhikrCard(d){
   var h='';
-  h+='<section class="card"><h2>Dhikr</h2><div class="dhikr">'+dhList().map(function(p,pi){var n=d.dhikr[p.id]||0;return '<div class="dhw"><button class="tasbih'+(n>=p.goal?' full':'')+'" data-a="dhikr" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name)+' : '+n+' sur '+p.goal+'"><span class="bead" aria-hidden="true"></span><span class="t-name" dir="auto">'+esc(p.name)+'</span><span class="t-n" id="dh-'+esc(p.id)+'">'+n+'</span><span class="t-goal">sur '+p.goal+'</span></button>'+(pi>0?'<button class="dh-top" data-a="dh-top" data-id="'+esc(p.id)+'" aria-label="Mettre '+esc(p.name)+' en haut">↑</button>':'')+'</div>'}).join('')+'</div><button class="link" data-a="dhikr-reset">Remettre à zéro</button> <button class="link" data-a="dh-snd">'+(S.dhSound===false?'Son : coupé (réactiver)':'Son : activé (couper)')+'</button>'+mgrHtml('dhikr',true,'Nom du dhikr')+'</section>';
+  h+='<section class="card"><h2>Dhikr</h2><div class="dhikr">'+dhList().map(function(p,pi){var n=d.dhikr[p.id]||0;return '<div class="dhw"><button class="tasbih'+(n>=p.goal?' full':'')+'" data-a="dhikr" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name)+' : '+n+' sur '+p.goal+'"><span class="tring" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="tr-bg" cx="32" cy="32" r="27"/><circle class="tr-p" cx="32" cy="32" r="27" style="stroke-dashoffset:'+(169.65*(1-Math.min(1,n/p.goal))).toFixed(1)+'"/></svg><span class="t-n" id="dh-'+esc(p.id)+'">'+n+'</span></span><span class="t-name" dir="auto">'+esc(p.name)+'</span><span class="t-goal">sur '+p.goal+'</span></button>'+(pi>0?'<button class="dh-top" data-a="dh-top" data-id="'+esc(p.id)+'" aria-label="Mettre '+esc(p.name)+' en haut">↑</button>':'')+'</div>'}).join('')+'</div><button class="link" data-a="dhikr-reset">Remettre à zéro</button> &nbsp;·&nbsp; <button class="link" data-a="dh-snd">'+(S.dhSound===false?'Son : coupé (réactiver)':'Son : activé (couper)')+'</button>'+mgrHtml('dhikr',true,'Ce que je veux dire (ex. : Astaghfirullah)')+'</section>';
   return h;
 }
 function gratitudeCard(d){
@@ -1602,10 +1602,10 @@ function viewNotes(){
 
 var MGL={dhikr:'dhikrs',prayer:'extraPrayers',ram:'ramItems'};
 function mgrHtml(kind,withGoal,ph){
-  if(V.mg!==kind)return '<button class="link" data-a="mg-open" data-v="'+kind+'">'+(kind==='dhikr'?'Ajouter ou retirer un dhikr':'Ajouter ou modifier')+'</button>';
+  if(V.mg!==kind)return '<button class="link" data-a="mg-open" data-v="'+kind+'">'+(kind==='dhikr'?'+ Ajouter mon propre dhikr, ou en retirer':'Ajouter ou modifier')+'</button>';
   var list=S[MGL[kind]];
-  var h='<div class="add" style="margin-top:8px"><input id="mg-name" class="field" dir="auto" type="text" placeholder="'+ph+'" aria-label="'+ph+'">'+(withGoal?'<input id="mg-goal" class="field num" type="text" inputmode="numeric" maxlength="6" placeholder="Objectif" aria-label="Objectif">':'')+'<button class="btn" data-a="mg-add" data-v="'+kind+'">Ajouter</button></div>';
-  h+=list.map(function(x){var sure=V.del===x.id;return '<div class="ent"><span dir="auto">'+esc(x.name)+(withGoal?' · '+x.goal:'')+'</span><button class="del'+(sure?' sure':'')+'" style="min-height:40px;min-width:84px" data-a="mg-del" data-v="'+kind+'" data-id="'+esc(x.id)+'">'+(sure?'Confirmer':'Supprimer')+'</button></div>'}).join('');
+  var h='<div class="add" style="margin-top:8px"><input id="mg-name" class="field" dir="auto" type="text" placeholder="'+ph+'" aria-label="'+ph+'">'+(withGoal?'<input id="mg-goal" class="field num" type="text" inputmode="numeric" maxlength="6" placeholder="'+(kind==='dhikr'?'Combien de fois ?':'Objectif')+'" aria-label="Combien de fois">':'')+'<button class="btn" data-a="mg-add" data-v="'+kind+'">Ajouter</button></div>';
+  h+=list.map(function(x){var sure=V.del===x.id;return '<div class="ent"><span dir="auto">'+esc(x.name)+(withGoal?' · '+x.goal+' fois':'')+'</span><button class="del'+(sure?' sure':'')+'" style="min-height:40px;min-width:84px" data-a="mg-del" data-v="'+kind+'" data-id="'+esc(x.id)+'">'+(sure?'Confirmer':'Supprimer')+'</button></div>'}).join('');
   if(kind==='dhikr'){var hid=S.dhHide||[];h+=DHIKR.map(function(x){var off=hid.indexOf(x[0])>=0;return '<div class="ent"><span dir="auto">'+esc(x[1])+' · 33'+(off?' (retiré)':'')+'</span><button class="del" style="min-height:40px;min-width:84px" data-a="dh-hide" data-id="'+x[0]+'">'+(off?'Remettre':'Retirer')+'</button></div>'}).join('')}
   return h+'<button class="link" data-a="mg-open" data-v="'+kind+'">Fermer</button>';
 }
@@ -2054,7 +2054,7 @@ var HOWTO={
  'sadaqa.proj':['À quoi ça sert ?','Suivre ce que vous préparez, vos dépenses et les livres lus pour Allah.','Comment faire : choisissez En cours, Dépenses ou Livres lus.'],
  'moi.hub':['À quoi ça sert ?','Un espace rien que pour vous, avec tout ce qui vous est utile au même endroit.','Comment faire : touchez une case pour l’ouvrir.'],
  'moi.ecrire':['À quoi ça sert ?','Écrire votre intention du jour, ce que vous ressentez et ce pour quoi vous remerciez Allah.'],
- 'moi.dhikr':['À quoi ça sert ?','Compter vos dhikr : SubhanAllah, Alhamdulillah, Allahu akbar, ou les vôtres.','Comment faire : touchez le grand bouton pour compter, la perle tourne et un petit bruit se fait entendre. Le bouton ↑ sur le côté envoie un dhikr tout en haut. Vous pouvez couper le son, retirer des dhikr ou ajouter les vôtres plus bas.'],
+ 'moi.dhikr':['À quoi ça sert ?','Compter vos dhikr : SubhanAllah, Alhamdulillah, Allahu akbar, ou les vôtres.','Comment faire : touchez le grand bouton pour compter, l’anneau se remplit et un petit bruit se fait entendre. Le bouton ↑ sur le côté envoie un dhikr tout en haut. Plus bas, vous pouvez ajouter votre propre dhikr (écrivez ce que vous voulez dire et combien de fois), retirer ceux de base ou couper le son.'],
  'moi.habits':['À quoi ça sert ?','Suivre les bonnes habitudes que vous voulez installer.','Comment faire : choisissez vos habitudes, puis cochez-les chaque jour.'],
  'moi.taches':['À quoi ça sert ?','Ne rien oublier de ce que vous avez à faire.','Comment faire : ajoutez une tâche, puis cochez-la quand c’est fait.']
 };
@@ -2156,7 +2156,7 @@ app.addEventListener('click',function(e){
   else if(a==='goto'){V.tab=t.dataset.v;if(t.dataset.s)V.dsub=t.dataset.s;V.del=null;render();window.scrollTo(0,0)}
   else if(a==='dhikr'){
     d=W(V.date);d.dhikr[id]=(d.dhikr[id]||0)+1;persist();dhSnd(d.dhikr[id]===dhGoal(id));
-    var bd=t.querySelector('.bead');if(bd){bd.classList.remove('spin');void bd.offsetWidth;bd.classList.add('spin')}
+    var rp=t.querySelector('.tr-p');if(rp)rp.style.strokeDashoffset=(169.65*(1-Math.min(1,d.dhikr[id]/dhGoal(id)))).toFixed(1);t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')
     var el=document.getElementById('dh-'+id);if(el){el.textContent=d.dhikr[id];t.classList.toggle('full',d.dhikr[id]>=dhGoal(id))}
   }
   else if(a==='dh-snd'){S.dhSound=(S.dhSound===false);persist();render()}
