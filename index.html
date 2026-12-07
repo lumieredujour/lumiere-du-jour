@@ -1928,10 +1928,30 @@ function calDetail(k){
   if(k<=t)h+='<div style="margin-top:12px"><button class="btn ghost" data-a="cal-open" data-k="'+k+'">Ouvrir ce jour pour le compléter</button></div>';
   return h+'</section>';
 }
+/* ===== Mes livres et podcasts ===== */
+var AUTHOR_URL='https://www.amazon.fr/stores/Assia-M/author/B0HP5J9R2B?ref=ap_rdr&shoppingPortalEnabled=true';
+var BOOKS=[
+ ['Recommencer sans se perdre','Douze récits de femmes qui ont changé leur vie sans renier leurs valeurs.'],
+ ['La quête d’un cœur','Comprendre l’islam à travers les yeux d’une convertie : les questions qu’on n’ose pas poser, et les bases à revoir.'],
+ ['Commentaires désactivés','Ce que les réseaux sociaux font au cœur, raconté à partir d’une histoire vécue.'],
+ ['Me relever, près de Toi','Un livre-carnet d’exercices pour se relever pas à pas.']
+];
+var PODCASTS=[];
+function viewUnivers(){
+  var h=plain('Mes livres et podcasts','Les livres et les podcasts d’Assia M.');
+  h+='<section class="card"><h2>Mes livres</h2><p class="muted" style="margin:0 0 10px">Assia M est autrice. Retrouvez tous ses livres sur sa page d’autrice Amazon.</p>'+
+    BOOKS.map(function(b){return '<div class="ent" style="display:block"><b dir="auto">'+esc(b[0])+'</b><br><span class="muted">'+esc(b[1])+'</span></div>'}).join('')+
+    '<a class="btn" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="'+AUTHOR_URL+'" target="_blank" rel="noopener noreferrer">Voir tous mes livres sur Amazon</a></section>';
+  h+='<section class="card"><h2>Mes podcasts</h2>';
+  if(!PODCASTS.length)h+='<p class="muted" style="margin:0">Les premiers épisodes arrivent bientôt.</p>';
+  else h+=PODCASTS.map(function(e){return '<div class="ent" style="display:block"><b dir="auto">'+esc(e.t)+'</b>'+(e.d?'<br><span class="muted">'+esc(e.d)+'</span>':'')+(e.audio?'<audio controls preload="none" style="width:100%;margin-top:8px" src="'+esc(e.audio)+'"></audio>':'')+(e.url?'<a class="btn ghost" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">Écouter</a>':'')+'</div>'}).join('');
+  return h+'</section>';
+}
 function viewMore(){
   var SUBS=[['help','Aide'],['cal','Agenda'],['plan','Planning'],['notes','Notes'],['marks','Repères'],['bilan','Bilan'],['habits','Habitudes'],['progress','Progrès'],['settings','Réglages']];
   var seg='<div class="seg w3">'+SUBS.map(function(x){return '<button class="'+(V.msub===x[0]?'on':'')+'" data-a="msub" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
   var body={help:viewHelp,cal:viewCal,notes:viewNotes,plan:viewPlan,marks:viewMarks,bilan:viewEvening,habits:viewHabits,progress:viewProgress,settings:viewSettings}[V.msub]||viewCal;
+  if(V.msub==='univers')return banner()+viewUnivers();
   return banner()+seg+body();
 }
 
@@ -2245,6 +2265,8 @@ var MENU=[
  ['Moi (mon espace)','user','moi','hub'],['Écrire à Allah','pen','moi','ecrire'],['Quand je suis indisposée','flower','guide','women'],['Mes invocations','star2','duas','mine'],
  ['Prière'],
  ['Guide de la prière','compass','guide','five'],
+ ['Autrice'],
+ ['Mes livres et podcasts','book','more','univers'],
  ['Organisation'],
  ['Agenda','cal','more','cal'],['Mes habitudes','check','moi','habits'],['Mes tâches','list','moi','taches'],['Mes notes','notes','more','notes'],['Bilan du soir','chart','more','bilan'],['Mes progrès','chart','more','progress'],['Réglages','gear','more','settings'],['Aide','help','more','help']
 ];
