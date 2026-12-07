@@ -253,7 +253,7 @@ textarea.field{min-height:88px;resize:vertical}
 .gd-seq{color:var(--ink);font-weight:600}
 .gd-rn{grid-column:2;grid-row:1/3;text-align:center;min-width:54px;border-radius:12px;background:var(--soft);padding:8px 6px}
 .gd-rn b{display:block;font-size:20px;line-height:1}.gd-rn span{font-size:11px;color:var(--muted)}
-.hp-row{padding:12px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;align-items:flex-start}.hp-row:first-of-type{border-top:0;padding-top:0}.hp-row b{font-size:15px}.hp-row span{font-size:14px;line-height:1.55;color:var(--muted)}.hp-q{border-top:1px solid var(--line);padding:10px 0}.hp-q:first-of-type{border-top:0}.hp-q summary{cursor:pointer;font-size:15px;font-weight:600;line-height:1.5}.hp-q div{margin-top:8px;font-size:14px;line-height:1.6;color:var(--muted)}
+.hp-why{margin:0 0 10px;font-size:15px;line-height:1.65}.hp-sign{margin:12px 0 0;font-size:15px;font-style:italic}.hp-row{padding:12px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;align-items:flex-start}.hp-row:first-of-type{border-top:0;padding-top:0}.hp-row b{font-size:15px}.hp-row span{font-size:14px;line-height:1.55;color:var(--muted)}.hp-q{border-top:1px solid var(--line);padding:10px 0}.hp-q:first-of-type{border-top:0}.hp-q summary{cursor:pointer;font-size:15px;font-weight:600;line-height:1.5}.hp-q div{margin-top:8px;font-size:14px;line-height:1.6;color:var(--muted)}
 .gd-list{margin:0;padding:0 0 0 18px;font-size:14px;line-height:1.6}.gd-list li{margin:0 0 6px}
 .gd-steps{list-style:none;margin:0;padding:0;counter-reset:gd}.gd-steps li{counter-increment:gd;display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;font-size:14px;line-height:1.5}
 .gd-steps li:before{content:counter(gd);flex:0 0 28px;height:28px;border-radius:50%;background:var(--soft);color:var(--gold-ink);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
@@ -1772,31 +1772,44 @@ function hpGo(t,s,l){return '<button class="chip" data-a="goto" data-t="'+t+'" d
 function hpRow(ti,tx,t,s,l){return '<div class="hp-row"><b>'+ti+'</b><span>'+tx+'</span>'+(l?hpGo(t,s,l):'')+'</div>'}
 function hpQ(q,a){return '<details class="hp-q"><summary>'+q+'</summary><div>'+a+'</div></details>'}
 function viewHelp(){
-  var h='<section class="card"><h2>Bienvenue</h2><p class="muted" style="margin:0">Ici, tout est expliqué simplement. Touche un bouton pour aller directement à l’endroit dont on parle. Tout ce que tu notes est gardé sur ton appareil, et synchronisé si tu as un compte.</p></section>';
-  h+='<section class="card"><h2>Où trouver quoi ?</h2>'+
-    hpRow('Accueil','Ta journée : tes 5 prières à cocher, les heures de prière, ton intention, tes habitudes, le dhikr, ta gratitude et les invocations à ne pas oublier.','today','','Aller à l’Accueil')+
-    hpRow('Coran','Ta lecture, ta sourate en cours, tes notes sourate par sourate et la liste des 114 sourates.','quran','plan','Aller au Coran')+
-    hpRow('Invocations','La bibliothèque d’invocations (matin, soir, avant et après la prière, selon ta situation) et les 99 Noms d’Allah. Tu peux compter chaque invocation.','duas','lib','Aller aux Invocations')+
-    hpRow('Jeûne','Tes jeûnes, le Ramadan, les jours à rattraper avec la raison de chacun, et les jours conseillés.','fast','','Aller au Jeûne')+
-    hpRow('Sadaqa','Ta sadaqa du jour, la sadaqa jariya (celle qui continue) et tes projets de foi : Omra, pèlerinage, livres lus, dépenses pour apprendre.','sadaqa','mine','Aller à la Sadaqa')+
-    hpRow('Guide de la prière','Comment prier, les rak’at, l’ablution, la prière de consultation (Istikhara), la nuit… Sur l’Accueil, touche les puces « Guide ».','','','')+
+  var h='';
+  /* 1. Présentation */
+  h+='<section class="card"><h2>Bienvenue dans Lumière du jour</h2><p class="muted" style="margin:0 0 10px">Une application douce et simple pour vous accompagner dans votre rituel de chaque jour, avec Allah au centre. Elle s’adresse aux femmes comme aux hommes.</p><p class="muted" style="margin:0">Voici ce que vous y trouvez. Touchez un bouton pour aller directement à l’endroit dont on parle.</p></section>';
+  h+='<section class="card"><h2>Ce que vous y trouvez</h2>'+
+    hpRow('Accueil : votre journée','Vos cinq prières à toucher quand elles sont faites, avec les prières en plus. Les heures de prière de votre ville. Votre intention du jour, vos habitudes, votre dhikr, votre gratitude, et ce que vous ressentez autour de la prière. Les invocations à ne pas oublier et votre planning du jour.','today','','Aller à l’Accueil')+
+    hpRow('Coran','Un plan de lecture, le suivi de votre sourate en cours, la liste des 114 sourates et vos notes sourate par sourate.','quran','plan','Aller au Coran')+
+    hpRow('Invocations','Une bibliothèque avec les sources, des invocations du matin et du soir séparées, un compteur pour celles qui se répètent, et les Noms d’Allah. Vous pouvez aussi ajouter les vôtres, dans la langue que vous voulez.','duas','lib','Aller aux Invocations')+
+    hpRow('Jeûne','Le jeûne du jour, le Ramadan, les jours à rattraper avec la raison de chacun (une couleur par raison), les jours blancs et les prochains jours conseillés.','fast','','Aller au Jeûne')+
+    hpRow('Sadaqa','Votre sadaqa, la sadaqa jariya (celle qui continue) et vos projets de foi : Omra, pèlerinage, dépenses pour apprendre, livres lus.','sadaqa','mine','Aller à la Sadaqa')+
+    hpRow('Guide de la prière','Comment prier, les rak’at, l’ablution, le bain rituel, la prière de consultation (Istikhara), la prière de nuit, et une partie pour les femmes. Sur l’Accueil, touchez les puces « Guide ».','','','')+
     '</section>';
   h+='<section class="card"><h2>Dans « Plus »</h2>'+
-    hpRow('Agenda','Le calendrier du mois avec les dates hégiriennes, tes jeûnes, ta sadaqa et tes notes.','more','cal','Ouvrir l’Agenda')+
-    hpRow('Planning, Notes, Repères','Tes tâches, tes notes personnelles et les grandes dates de l’année.','more','plan','Ouvrir le Planning')+
-    hpRow('Bilan, Habitudes, Progrès','Ton bilan du soir, ta liste d’habitudes et ton évolution.','more','bilan','Ouvrir le Bilan')+
-    hpRow('Réglages','Ton compte, ton prénom, le thème jour ou nuit, et la sauvegarde de tes données.','more','settings','Ouvrir les Réglages')+
+    hpRow('Agenda','Le calendrier du mois avec les dates hégiriennes, vos jeûnes, votre sadaqa et vos notes.','more','cal','Ouvrir l’Agenda')+
+    hpRow('Planning, Notes, Repères','Vos tâches à ne pas oublier, vos notes personnelles, et les grandes dates de l’année.','more','plan','Ouvrir le Planning')+
+    hpRow('Bilan, Habitudes, Progrès','Votre bilan du soir, votre liste d’habitudes, et votre évolution sur les derniers jours.','more','bilan','Ouvrir le Bilan')+
+    hpRow('Réglages','Votre compte, votre prénom, le thème jour ou nuit, et la sauvegarde de vos données.','more','settings','Ouvrir les Réglages')+
     '</section>';
+  /* 2. Pourquoi */
+  h+='<section class="card"><h2>Pourquoi cette application ?</h2>'+
+    '<p class="hp-why"><b>Au milieu de tout ce que la vie vous demande, vous méritez aussi un espace pour nourrir votre cœur et votre foi.</b></p>'+
+    '<p class="hp-why">C’est avec beaucoup d’amour que j’ai créé Lumière du jour, votre petit refuge spirituel.</p>'+
+    '<p class="hp-why">Un véritable coin à vous, où réunir vos prières, vos invocations, vos habitudes, vos pensées et vos projets. Un espace qui vous ressemble et qui vous accompagne, sans pression ni jugement.</p>'+
+    '<p class="hp-why">Parce que les journées se suivent mais ne se ressemblent pas, chacun avance à son propre rythme.</p>'+
+    '<p class="hp-why">Mon souhait est que cette application vous accompagne chaque jour, avec douceur, sur votre chemin vers Allah.</p>'+
+    '<p class="hp-sign">Avec toute mon affection,<br>Assia M.</p></section>';
+  /* 3. Comment faire */
+  h+='<section class="card"><h2>Pour bien commencer</h2>'+gdSteps(['Sur l’Accueil, choisissez votre ville dans « Heures de prière ».','Touchez chaque prière quand vous l’avez faite.','Dites vos invocations du matin et du soir, et comptez-les.','Le soir, faites votre bilan dans « Plus ».'])+'</section>';
   h+='<section class="card"><h2>Comment faire ?</h2>'+
-    hpQ('Noter une prière faite','Sur l’Accueil, dans « Mes prières », touche le nom de la prière. Elle se colore. Touche encore pour l’enlever.')+
-    hpQ('Compter une invocation','Dans Invocations, ouvre l’invocation : un bouton compteur apparaît quand elle se dit plusieurs fois. Touche-le à chaque fois. Il y a un bouton pour remettre à zéro.')+
-    hpQ('Choisir ce qui apparaît dans ma liste du jour','Dans Invocations, ouvre une invocation et choisis si elle apparaît dans ta liste. Tu peux aussi ajouter les tiennes.')+
-    hpQ('Noter un jour de jeûne manqué','Dans Jeûne, dans « Ce jour », touche « Je n’ai pas jeûné » puis choisis la raison (règles, maladie, voyage…). Chaque raison a sa couleur et le jour s’ajoute à « Jours à rattraper ». Quand tu le rattrapes, touche « Jour de rattrapage » : le compte baisse.')+
-    hpQ('Suivre mon projet de Omra ou de pèlerinage','Dans Sadaqa, touche « Mes projets ». Crée un projet, ajoute ce que tu mets de côté et coche les étapes. Tu peux aussi noter tes dépenses pour apprendre et les livres lus. Tu peux tout supprimer.')+
-    hpQ('Retrouver mes notes sur une sourate','Dans Coran, touche « Notes » : toutes tes notes sont là, sourate par sourate.')+
-    hpQ('Mettre l’appli sur mon téléphone','Sur iPhone, dans Safari : touche Partager, puis « Sur l’écran d’accueil ». Sur Android, dans Chrome : touche les trois points, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ». L’appli s’ouvre alors comme une vraie appli.')+
-    hpQ('Retrouver mes données sur un autre appareil','Dans Plus, Réglages, crée un compte puis connecte-toi sur l’autre appareil avec le même e-mail : tes données se synchronisent. Tu peux aussi copier tes données et les coller sur l’autre appareil.')+
-    hpQ('Je ne trouve pas quelque chose','Reviens ici, dans Plus puis Aide : touche le bouton de la rubrique concernée. Sur l’Accueil, le bouton « Comment utiliser l’appli ? » te ramène aussi à cette page.')+
+    hpQ('Noter une prière faite','Sur l’Accueil, dans « Mes prières », touchez le nom de la prière. Elle se colore. Touchez encore pour l’enlever.')+
+    hpQ('Choisir ma ville pour les heures de prière','Sur l’Accueil, dans la carte « Heures de prière », touchez « Choisir ma ville » (ou « Changer de ville ou de méthode »), puis choisissez votre ville. Les heures peuvent différer de quelques minutes de celles de votre mosquée : en cas de doute, suivez votre mosquée.')+
+    hpQ('Compter une invocation','Dans Invocations, ouvrez l’invocation : un bouton compteur apparaît quand elle se dit plusieurs fois. Touchez-le à chaque fois. Un bouton permet de remettre à zéro.')+
+    hpQ('Choisir ce qui apparaît dans ma liste du jour','Dans Invocations, ouvrez une invocation et choisissez si elle apparaît dans votre liste du jour. Vous pouvez aussi ajouter les vôtres.')+
+    hpQ('Noter un jour de jeûne manqué','Dans Jeûne, dans « Ce jour », touchez « Je n’ai pas jeûné », puis choisissez la raison (règles, maladie, voyage…). Chaque raison a sa couleur et le jour s’ajoute à « Jours à rattraper ». Quand vous le rattrapez, touchez « Jour de rattrapage » : le compte baisse.')+
+    hpQ('Suivre mon projet d’Omra ou de pèlerinage','Dans Sadaqa, touchez « Mes projets ». Créez un projet, ajoutez ce que vous mettez de côté et cochez les étapes. Vous pouvez aussi noter vos dépenses pour apprendre et vos livres lus. Vous pouvez tout supprimer.')+
+    hpQ('Retrouver mes notes sur une sourate','Dans Coran, touchez « Notes » : toutes vos notes sont là, sourate par sourate.')+
+    hpQ('Mettre l’appli sur mon téléphone','Sur iPhone, dans Safari : touchez Partager, puis « Sur l’écran d’accueil ». Sur Android, dans Chrome : touchez les trois points, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ». L’appli s’ouvre alors comme une vraie appli.')+
+    hpQ('Retrouver mes données sur un autre appareil','Dans Plus, Réglages, créez un compte, puis connectez-vous sur l’autre appareil avec la même adresse e-mail : vos données se synchronisent. Vous pouvez aussi copier vos données et les coller sur l’autre appareil.')+
+    hpQ('Je ne trouve pas quelque chose','Revenez ici, dans Plus puis Aide, et touchez le bouton de la rubrique concernée. Sur l’Accueil, le bouton « Comment utiliser l’appli ? » vous ramène aussi à cette page.')+
     '</section>';
   return h;
 }
