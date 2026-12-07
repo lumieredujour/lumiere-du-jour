@@ -210,7 +210,7 @@ textarea.field{min-height:88px;resize:vertical}
 .pbar i{display:block;height:100%;background:var(--accent);border-radius:999px}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
 .btnrow .btn{flex:1;min-width:84px}
-.rep2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px}.rc{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}.rc .rl{font-size:12px;color:var(--muted)}.rc .rv{font-size:14px}.rc .rv b{font-size:20px;font-family:var(--serif);color:var(--accent)}.rep{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.repb{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer}.repb .rl{display:block;font-size:13px;color:var(--muted)}.repb .rn{display:block;font-size:30px;font-weight:700;line-height:1.15;color:var(--accent)}.repb .rs{display:block;font-size:13px;line-height:1.35}.repdh{width:100%;margin-top:0}
+.prg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 10px}.pt{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}.pt .pe{display:block;font-size:20px;line-height:1.2}.pt .pn{display:block;font-family:var(--serif);font-size:24px;font-weight:700;color:var(--accent);line-height:1.2}.pt .pl{display:block;font-size:12px;color:var(--muted);line-height:1.3}.pt .pb{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.pt .pb i{display:block;height:100%;background:var(--gold)}.resume{width:100%;text-align:left;display:flex;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 10px;font:inherit;color:inherit;cursor:pointer}.resume small{color:var(--muted);font-size:13px}.resume b{font-family:var(--serif);font-size:17px}.rep2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 12px}.rc{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}.rc .rl{font-size:12px;color:var(--muted)}.rc .rv{font-size:14px}.rc .rv b{font-size:20px;font-family:var(--serif);color:var(--accent)}.rep{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.repb{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer}.repb .rl{display:block;font-size:13px;color:var(--muted)}.repb .rn{display:block;font-size:30px;font-weight:700;line-height:1.15;color:var(--accent)}.repb .rs{display:block;font-size:13px;line-height:1.35}.repdh{width:100%;margin-top:0}
 .howto{background:var(--soft);border-radius:12px;padding:11px 13px;margin:0 0 12px;font-size:14px;line-height:1.55}.howto b{display:block;margin-bottom:3px;font-size:14px}.howto p{margin:0}.howto p+p{margin-top:5px}
 .warn{background:var(--soft);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px}
 .ent{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
@@ -1023,9 +1023,25 @@ function welcomeCard(){
   if(welcomeHidden()||V.date!==todayKey())return '';
   return '<section class="card remind"><h2 style="margin:0 0 6px">Bienvenue dans Lumière du jour</h2><p class="muted" style="margin:0 0 10px">Votre coin à vous, pour tout noter et garder au même endroit votre rituel de chaque jour. En haut à gauche, le bouton <b>Menu</b> ouvre toutes les rubriques. En bas, voici à quoi servent les boutons :</p><div class="muted" style="margin:0 0 12px;line-height:1.55"><div><b>Accueil</b> : votre journée (prières, habitudes, gratitude).</div><div><b>Coran</b> : votre plan de lecture et vos notes.</div><div><b>Invocations</b> : la bibliothèque et les Noms d’Allah.</div><div><b>Jeûne</b> : vos jours de jeûne et le Ramadan.</div><div><b>Sadaqa</b> : ce que vous donnez et vos projets de foi.</div><div><b>Plus</b> : Agenda, Planning, Notes, Bilan, Habitudes, Progrès, Réglages et Aide.</div></div><button class="btn" data-a="goto" data-t="more" data-s="help" style="width:100%">Comment utiliser l’appli ?</button><div class="remb" style="margin-top:8px"><span></span><button class="link" data-a="welcome-hide" style="margin-top:0">Je connais, masquer</button></div></section>';
 }
+function resumeBtn(){
+  var c=S.quran.cur,x=c.s?SURAHS[c.s-1]:null;
+  if(!x)return '<button class="resume" data-a="qs-resume"><small>Mon Coran</small><b>Choisir ma sourate en cours</b></button>';
+  var det=[];if(c.v)det.push('verset '+esc(String(c.v)));if(c.p)det.push('page '+esc(String(c.p)));
+  return '<button class="resume" data-a="qs-resume"><small>Reprendre ma lecture</small><b>'+esc(x[1])+(det.length?' · '+det.join(' · '):'')+'</b></button>';
+}
+function progressCard(){
+  var s=score(V.date),st=streaks(),done=0,i;
+  for(i=1;i<=114;i++)if(qsEntry(i).r)done++;
+  var qp=S.quran.start?qPlan(todayKey()):null,qline=(qp&&qp.state==='on')?Math.round(qp.pct*100)+' % du plan':done+' / 114 sourates';
+  var qpct=(qp&&qp.state==='on')?Math.round(qp.pct*100):Math.round(done/114*100);
+  return '<div class="prg" aria-label="Mes progrès">'+
+    '<div class="pt"><span class="pe" aria-hidden="true">🔥</span><span class="pn">'+st.cur+'</span><span class="pl">jour'+(st.cur>1?'s':'')+' de suite</span><span class="pl">record : '+st.best+'</span></div>'+
+    '<div class="pt"><span class="pe" aria-hidden="true">🌙</span><span class="pn">'+s.done+'/'+s.total+'</span><span class="pl">ma journée</span><div class="pb"><i style="width:'+Math.round(s.pct*100)+'%"></i></div></div>'+
+    '<div class="pt"><span class="pe" aria-hidden="true">📖</span><span class="pn">'+qpct+' %</span><span class="pl">Coran : '+qline+'</span><div class="pb"><i style="width:'+qpct+'%"></i></div></div></div>'+resumeBtn();
+}
 function viewToday(){
   var d=view(V.date),s=score(V.date),dc=duaCount(V.date),h='';
-  h+=banner()+repCard()+header()+dhBtn()+welcomeCard()+remindCard();
+  h+=banner()+repCard()+header()+progressCard()+dhBtn()+welcomeCard()+remindCard();
   h+='<section class="card score"><div class="ring-wrap">'+ring(s.pct)+'<div class="ring-num" id="scoreNum">'+s.done+'/'+s.total+'</div></div><div><div class="score-title">Ma journée</div><div class="muted" id="scoreMsg">'+scoreText(s.pct)+'</div></div></section>';
   h+=whiteDaysCard();
   h+=ptCard();
@@ -1454,7 +1470,7 @@ function viewQuran(){
   if(sub==='notes')return banner()+plain('Mon Coran','Toutes mes notes, sourate par sourate.')+seg+viewAllNotes();
   if(sub==='track')return banner()+plain('Mon Coran','Ma sourate en cours, mes notes et ce que j’ai déjà lu.')+seg+viewTrack();
   var h=viewQuranPlan();
-  return h.replace('</header>','</header>'+seg);
+  return h.replace('</header>','</header>'+seg+resumeBtn());
 }
 function viewQuranPlan(){
   var h=banner()+plain('Mon Coran','Pages du mushaf de Médine : 604 pages, environ 20 par juz.'),q=S.quran,p=qPlan(todayKey()),i,nr;
@@ -2365,6 +2381,7 @@ app.addEventListener('click',function(e){
   else if(a==='qn-del'){V.del=t.dataset.id;render()}
   else if(a==='qn-cancel'){V.del=null;render()}
   else if(a==='qn-del2'){var ds=Number(t.dataset.s),de=S.quran.sr[ds];if(de){de.n=de.n.filter(function(y){return y.id!==t.dataset.id});qsSet(ds,'n',de.n)}V.del=null;persist();render()}
+  else if(a==='qs-resume'){V.tab='quran';V.qsub='track';V.qdraft='';persist();render();window.scrollTo(0,0)}
   else if(a==='qs-open-track'){var on=Number(t.dataset.id);if(on>=1&&on<=114){qsLoad(on);V.qsub='track';V.qdraft='';persist();render();window.scrollTo(0,0)}}
   else if(a==='qt-f'){V.qtf=t.dataset.v;render()}
   else if(a==='sur-f'){V.surf=t.dataset.v;render()}
