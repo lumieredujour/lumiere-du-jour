@@ -658,7 +658,7 @@ function normState(o){
   var cityIds=PT_CITIES.map(function(c){return c[0]}).concat(['custom']);
   var pt={set:!!pt0.set,city:cityIds.indexOf(pt0.city)>=0?pt0.city:'paris',name:String(pt0.name||'').slice(0,60),lat:(lat>=-90&&lat<=90)?lat:48.8566,lon:(lon>=-180&&lon<=180)?lon:2.3522,method:PT_METHODS[pt0.method]?pt0.method:'',asr:pt0.asr==='hanafi'?'hanafi':'std',adj:(function(){var a={},z=pt0.adj&&typeof pt0.adj==='object'?pt0.adj:{};['fajr','dhuhr','asr','maghrib','isha'].forEach(function(id){var v=parseInt(z[id],10);a[id]=(v>=-30&&v<=30)?v:0});return a})()};
   var qs=o.quran&&typeof o.quran==='object'?o.quran:{};
-  var qd=parseInt(qs.days,10);if(!(qd>=1))qd=30;if(qd>365)qd=365;
+  var qd=parseInt(qs.days,10);if(!(qd>=1))qd=30;if(qd>604)qd=604;
   var qlog={};
   if(qs.log&&typeof qs.log==='object'){Object.keys(qs.log).forEach(function(k){var n=parseInt(qs.log[k],10);if(KEYRE.test(k)&&n>0)qlog[k]=Math.min(604,n)})}
   var qcur={s:0,v:'',p:''};
@@ -684,7 +684,7 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.
 var S=load()||defaults();
 function applyPalette(){try{document.documentElement.setAttribute('data-palette',S.palette||'creme');document.documentElement.setAttribute('data-mode',S.mode||'auto')}catch(e){}}
 applyPalette();
-var V={tab:'today',date:todayKey(),today:todayKey(),del:null,exp:'',msg:'',imp:'',open:null,dsub:'lib',msub:'cal',cwhen:'any',nopen:null,mg:null,pn:null,qdays:30,qram:false,qmsg:'',skind:'argent',smsg:'',sx:0};
+var V={tab:'today',date:todayKey(),today:todayKey(),del:null,exp:'',msg:'',imp:'',open:null,dsub:'lib',msub:'cal',cwhen:'any',nopen:null,mg:null,pn:null,qdays:30,qpp:0,qram:false,qmsg:'',skind:'argent',smsg:'',sx:0};
 
 function peek(k){return S.days[k]||null}
 function W(k){if(!S.days[k])S.days[k]=normDay({});return S.days[k]}
@@ -935,13 +935,13 @@ function ptIcs(){
 function adhanVoice(id){var m={};try{m=JSON.parse(localStorage.getItem('ldj_adhan_voices')||'{}')||{}}catch(e){m={}}return m[id]===2?2:1}
 function ptCard(){
   var g=ptCfg(),k=V.date,r=ptDay(k),isToday=k===todayKey(),n=isToday?ptNext():null;
-  var open=V.ptopen||!S.pt.set;
+  var open=!!V.ptopen;
   var h='<section class="card"><h2>Heures de prière</h2><p class="muted" style="margin:0 0 8px">'+esc(g.name)+' · '+esc(PT_METHODS[g.meth][0])+'</p>';
   if(isToday&&n)h+='<p id="pt-next" style="margin:0 0 10px"><b>'+esc(ptNextText())+'</b></p>';
   h+='<div class="ptgrid">'+PT_NAMES.map(function(x){var on=n&&n.id===x[0]&&!n.tomorrow;return '<div class="ptc'+(on?' on':'')+'"><span>'+x[1]+'</span><b>'+ptFmt(r[x[0]])+'</b></div>'}).join('')+'</div>';
   var anyAdj=['fajr','dhuhr','asr','maghrib','isha'].some(function(id){return S.pt.adj&&S.pt.adj[id]});
   h+='<p class="muted" style="margin:10px 0 0;font-size:13px">'+(anyAdj?'Ajustées selon vos réglages. ':'')+'Heures calculées pour la date affichée. Elles peuvent différer de quelques minutes de celles de votre mosquée : en cas de doute, suivez votre mosquée.</p>';
-  h+='<div style="margin-top:10px"><button class="btn ghost" data-a="pt-open" aria-expanded="'+open+'">'+(S.pt.set?(V.ptopen?'Fermer les réglages':'Changer de ville ou de méthode'):'Choisir ma ville')+'</button></div>'+'<details class="hp-q" style="margin-top:10px"><summary>Écouter l’adhan</summary><div><p class="muted" style="margin:0 0 8px;font-size:13px">Pour chaque prière, choisissez la voix que vous préférez, puis touchez la flèche pour écouter. Votre choix est gardé. L’adhan se joue quand vous appuyez : il ne sonne pas tout seul à l’heure de la prière. Les crédits sont dans Plus, puis Aide.</p>'+[['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha']].map(function(p){var cur=adhanVoice(p[0]);return '<div style="margin:14px 0 0"><b style="font-size:15px">'+p[1]+'</b><div style="display:flex;gap:6px;margin-top:6px">'+[1,2].map(function(n){return '<button class="btn'+(cur===n?'':' ghost')+'" data-a="adhan-sel" data-id="'+p[0]+'" data-v="'+n+'" aria-pressed="'+(cur===n)+'" style="flex:1;padding:0 4px">'+(cur===n?'✓ ':'')+'Voix '+n+'</button>'}).join('')+'<button class="btn ghost" data-a="adhan-play" data-id="'+p[0]+'" style="flex:1;padding:0 4px">▶ Écouter</button></div></div>'}).join('')+'<p class="muted" style="margin:12px 0 0;font-size:13px">Pour Fajr, l’adhan a une phrase en plus. Il sera ajouté quand les enregistrements auront été vérifiés par une personne qui connaît bien.</p></div></details>';
+  h+='<div style="margin-top:10px"><button class="btn ghost" data-a="pt-open" aria-expanded="'+open+'">'+(V.ptopen?'Fermer les réglages':(S.pt.set?'Changer de ville ou de méthode':'Choisir ma ville'))+'</button></div>';var adhanH='<details class="hp-q" style="margin-top:10px"><summary>Écouter l’adhan</summary><div><p class="muted" style="margin:0 0 8px;font-size:13px">Pour chaque prière, choisissez la voix que vous préférez, puis touchez la flèche pour écouter. Votre choix est gardé. L’adhan se joue quand vous appuyez : il ne sonne pas tout seul à l’heure de la prière. Les crédits sont dans Plus, puis Aide.</p>'+[['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha']].map(function(p){var cur=adhanVoice(p[0]);return '<div style="margin:14px 0 0"><b style="font-size:15px">'+p[1]+'</b><div style="display:flex;gap:6px;margin-top:6px">'+[1,2].map(function(n){return '<button class="btn'+(cur===n?'':' ghost')+'" data-a="adhan-sel" data-id="'+p[0]+'" data-v="'+n+'" aria-pressed="'+(cur===n)+'" style="flex:1;padding:0 4px">'+(cur===n?'✓ ':'')+'Voix '+n+'</button>'}).join('')+'<button class="btn ghost" data-a="adhan-play" data-id="'+p[0]+'" style="flex:1;padding:0 4px">▶ Écouter</button></div></div>'}).join('')+'<p class="muted" style="margin:12px 0 0;font-size:13px">Pour Fajr, l’adhan a une phrase en plus. Il sera ajouté quand les enregistrements auront été vérifiés par une personne qui connaît bien.</p></div></details>';
   if(open){
     h+='<div class="stack" style="margin-top:12px"><label class="sub" for="pt-city" style="margin:0">Ville</label><select id="pt-city" class="field" data-f="ptcity">'+
       PT_CITIES.map(function(c){return '<option value="'+c[0]+'"'+(S.pt.city===c[0]?' selected':'')+'>'+esc(c[1])+'</option>'}).join('')+
@@ -958,7 +958,7 @@ function ptCard(){
       '<label class="sub" for="pt-asr" style="margin:0">Asr</label><select id="pt-asr" class="field" data-f="ptasr"><option value="std"'+(S.pt.asr==='hanafi'?'':' selected')+'>Standard (majorité des écoles)</option><option value="hanafi"'+(S.pt.asr==='hanafi'?' selected':'')+'>École hanafite (plus tardif)</option></select>'+
       (S.pt.set?'':'<button class="btn" data-a="pt-ok">Valider</button>')+'</div>';
   }
-  return h+'</section>';
+  return h+adhanH+'</section>';
 }
 function quickCard(){
   var L=[['istikhara','Istikhara (prière de consultation)'],['yunus','Dou’a de Yunus'],['rabi','Le Coran, printemps du cœur'],['hamm','Tristesse et soucis'],['karb','Détresse'],['yahayy','Ya Hayyu ya Qayyum'],['moussa','Examen ou entretien'],['ibrahim','Salutations sur le Prophète ﷺ'],['tachahhoud','Tachahhoud']];
@@ -968,7 +968,7 @@ function brandLine(){return '<div class="brand"><span class="brand-n">Lumière d
 function welcomeHidden(){try{return localStorage.getItem('ldj_welcome_hide')==='1'}catch(e){return false}}
 function welcomeCard(){
   if(welcomeHidden()||V.date!==todayKey())return '';
-  return '<section class="card remind"><h2 style="margin:0 0 6px">Bienvenue dans Lumière du jour</h2><p class="muted" style="margin:0 0 10px">Votre coin à vous, pour tout noter et garder au même endroit votre rituel de chaque jour. Pour savoir où trouver chaque chose, commencez ici.</p><button class="btn" data-a="goto" data-t="more" data-s="help" style="width:100%">Comment utiliser l’appli ?</button><div class="remb" style="margin-top:8px"><span></span><button class="link" data-a="welcome-hide" style="margin-top:0">Je connais, masquer</button></div></section>';
+  return '<section class="card remind"><h2 style="margin:0 0 6px">Bienvenue dans Lumière du jour</h2><p class="muted" style="margin:0 0 10px">Votre coin à vous, pour tout noter et garder au même endroit votre rituel de chaque jour. Voici à quoi servent les boutons en bas de l’écran :</p><div class="muted" style="margin:0 0 12px;line-height:1.55"><div><b>Accueil</b> : votre journée (prières, habitudes, gratitude).</div><div><b>Coran</b> : votre plan de lecture et vos notes.</div><div><b>Invocations</b> : la bibliothèque et les Noms d’Allah.</div><div><b>Jeûne</b> : vos jours de jeûne et le Ramadan.</div><div><b>Sadaqa</b> : ce que vous donnez et vos projets de foi.</div><div><b>Plus</b> : Agenda, Planning, Notes, Bilan, Habitudes, Progrès, Réglages et Aide.</div></div><button class="btn" data-a="goto" data-t="more" data-s="help" style="width:100%">Comment utiliser l’appli ?</button><div class="remb" style="margin-top:8px"><span></span><button class="link" data-a="welcome-hide" style="margin-top:0">Je connais, masquer</button></div></section>';
 }
 function viewToday(){
   var d=view(V.date),s=score(V.date),dc=duaCount(V.date),h='';
@@ -1167,7 +1167,7 @@ function filterNoms(){
 }
 function viewNoms(){
   var themes=NOMTH.map(function(t){return t[0]});
-  var h='<p class="muted" style="margin:0 0 6px">Allah a de très beaux noms. Dans le Coran, Il dit d’invoquer par eux. Touchez une carte pour retrouver une courte invocation avec ce nom, puis touchez encore pour revenir.</p>'+
+  var h='<div class="warn" style="margin:0 0 10px"><b>Touchez un nom pour le retourner</b> : vous y trouverez une courte invocation. Touchez encore pour revenir.</div><p class="muted" style="margin:0 0 6px">Allah a de très beaux noms. Dans le Coran, Il dit d’invoquer par eux.</p>'+
     '<p class="muted" style="margin:0 0 12px;font-size:13px">Ces invocations sont de simples formules pour t’aider à utiliser le nom. Ce ne sont pas des hadiths. Pour quelques noms (Al-Mudhill, Aḍ-Ḍārr), on les cite avec leur nom associé. Al-Qarīb et Ash-Shāfī sont à part (« Autre liste ») : ils ne sont pas dans la liste des 99 que nous suivons. Ash-Shāfī vient de l’invocation du Prophète ﷺ pour le malade, rapportée par Bukhari et Muslim.</p>'+
     '<input id="nm-q" class="field" type="search" autocomplete="off" placeholder="Un mot : tristesse, peur, argent, colère…" aria-label="Chercher un nom d’Allah par mot" style="margin-bottom:8px">'+
     '<div class="chips" style="margin:0 0 8px">'+themes.map(function(t){return '<button class="chip" data-a="nm-tag" data-v="'+t+'">'+t+'</button>'}).join('')+'</div>'+
@@ -1356,12 +1356,12 @@ function viewQuranPlan(){
   var h=banner()+plain('Mon Coran','Pages du mushaf de Médine : 604 pages, environ 20 par juz.'),q=S.quran,p=qPlan(todayKey()),i,nr;
   if(!q.start){
     nr=nextRamadan();
-    h+='<section class="card"><h2>Planifier ma lecture</h2><p class="muted" style="margin:0 0 12px">Choisissez en combien de jours vous voulez finir le Coran. L’appli calcule votre objectif de pages par jour et vous prévient quand vous prenez du retard.</p><div class="chips" style="margin:0 0 4px">'+
-      [15,30,60,90].map(function(n){var on=!V.qram&&V.qdays===n;return '<button class="chip'+(on?' on':'')+'" data-a="q-days" data-n="'+n+'" aria-pressed="'+on+'">'+n+' jours</button>'}).join('')+'</div>'+
-      '<label class="sub" for="q-custom" style="display:block">Ou un autre nombre de jours (1 à 365)</label><input id="q-custom" class="field num" type="text" inputmode="numeric" maxlength="3" placeholder="Ex. 45">';
+    h+='<section class="card"><h2>Planifier ma lecture</h2><p class="muted" style="margin:0 0 12px">Choisissez votre rythme : un nombre de pages par jour, ou en combien de jours vous voulez finir le Coran. L’appli calcule le reste et vous prévient quand vous prenez du retard.</p><div class="sub" style="margin:0 0 6px">Pages par jour</div><div class="chips" style="margin:0 0 4px">'+[1,2,5,10,20].map(function(n){var on=!V.qram&&V.qpp===n;return '<button class="chip'+(on?' on':'')+'" data-a="q-pages" data-n="'+n+'" aria-pressed="'+on+'">'+n+' page'+(n>1?'s':'')+'</button>'}).join('')+'</div><label class="sub" for="q-custompages" style="display:block">Ou un autre nombre de pages par jour (1 à 100)</label><input id="q-custompages" class="field num" type="text" inputmode="numeric" maxlength="3" placeholder="Ex. 3"><div class="sub" style="margin:14px 0 6px">Ou en combien de jours</div><div class="chips" style="margin:0 0 4px">'+
+      [15,30,60,90].map(function(n){var on=!V.qram&&!V.qpp&&V.qdays===n;return '<button class="chip'+(on?' on':'')+'" data-a="q-days" data-n="'+n+'" aria-pressed="'+on+'">'+n+' jours</button>'}).join('')+'</div>'+
+      '<label class="sub" for="q-custom" style="display:block">Ou un autre nombre de jours (1 à 604)</label><input id="q-custom" class="field num" type="text" inputmode="numeric" maxlength="3" placeholder="Ex. 45">';
     if(nr)h+='<div class="chips"><button class="chip'+(V.qram?' on':'')+'" data-a="q-ram" aria-pressed="'+V.qram+'">Commencer au 1er Ramadan (30 jours, vers le '+esc(frShort(nr.k))+')</button></div>';
     var dn=V.qram?30:V.qdays;
-    h+='<p class="muted" style="margin:12px 0">Environ '+Math.ceil(QP/dn)+' pages par jour sur '+dn+' jours.</p><button class="btn" data-a="q-start" style="width:100%">Commencer ce plan</button></section>';
+    h+='<p class="muted" style="margin:12px 0">Environ '+Math.ceil(QP/dn)+' page'+(Math.ceil(QP/dn)>1?'s':'')+' par jour sur '+dn+' jours'+(dn>=90?' (environ '+Math.round(dn/30)+' mois)':'')+'.</p><button class="btn" data-a="q-start" style="width:100%">Commencer ce plan</button></section>';
     return h;
   }
   if(p.state==='wait'){
@@ -1381,6 +1381,7 @@ function viewQuranPlan(){
   }
   h+='<section class="card"><h2>Rappel quotidien</h2><p class="muted" style="margin:0">Une page web ne peut pas vous envoyer de notification quand elle est fermée. Ici, votre objectif du jour et votre retard s’affichent dès que vous ouvrez l’appli, sur l’accueil et dans cet onglet. Pour un vrai rappel, mettez une alarme sur votre téléphone à l’heure où vous voulez lire.</p></section>';
   var sure=V.del==='qreset';
+  if(p.state==='on'&&!p.finished)h+='<section class="card"><h2>Changer mon rythme</h2><p class="muted" style="margin:0 0 10px">Trop ou pas assez ? Choisissez combien de pages lire par jour. Vos pages déjà lues sont gardées.</p><div class="chips" style="margin:0 0 8px">'+[1,2,5,10,20].map(function(n){return '<button class="chip" data-a="q-pace" data-n="'+n+'">'+n+' page'+(n>1?'s':'')+'</button>'}).join('')+'</div><div class="add"><input id="q-pace-custom" class="field num" type="text" inputmode="numeric" maxlength="3" placeholder="Autre nombre (1 à 100)" aria-label="Pages par jour"><button class="btn" data-a="q-pace-go">Appliquer</button></div></section>';
   h+='<section class="card"><h2>Mon plan</h2><button class="del'+(sure?' sure':'')+'" style="width:100%;min-height:46px" data-a="q-reset">'+(sure?'Confirmer : tout effacer':'Arrêter ce plan et recommencer')+'</button></section>';
   return h;
 }
@@ -2123,13 +2124,15 @@ app.addEventListener('click',function(e){
     render();
   }
   else if(a==='ram'){d=W(V.date);d.ram[t.dataset.k]=!d.ram[t.dataset.k];persist();render()}
-  else if(a==='q-days'){V.qdays=Number(t.dataset.n);V.qram=false;render()}
+  else if(a==='q-days'){V.qdays=Number(t.dataset.n);V.qpp=0;V.qram=false;render()}
+  else if(a==='q-pages'){var qpn=Number(t.dataset.n);V.qpp=qpn;V.qdays=Math.ceil(QP/qpn);V.qram=false;render()}
   else if(a==='q-ram'){V.qram=!V.qram;render()}
   else if(a==='q-start'){
     var cu=document.getElementById('q-custom'),cn=cu&&cu.value?parseInt(cu.value,10):0;
-    var dys=(cn>=1&&cn<=365)?cn:V.qdays,st=todayKey(),nr2;
+    var cpe=document.getElementById('q-custompages'),cpn=cpe&&cpe.value?parseInt(cpe.value,10):0;
+    var dys=(cpn>=1&&cpn<=100)?Math.ceil(QP/cpn):(cn>=1&&cn<=604)?cn:V.qdays,st=todayKey(),nr2;
     if(V.qram){nr2=nextRamadan();if(nr2){st=nr2.k;dys=30}}
-    S.quran={start:st,days:dys,log:{}};V.qmsg='';persist();render();
+    S.quran={start:st,days:dys,log:{}};V.qpp=0;V.qmsg='';persist();render();
   }
   else if(a==='q-add'){
     var tq=todayKey(),pl=qPlan(tq),nn=Math.min(Number(t.dataset.n),QP-qTotal());
@@ -2152,6 +2155,14 @@ app.addEventListener('click',function(e){
       if(pv<bf){V.qmsg='Cette page est avant ce qui est déjà noté les jours précédents.'}
       else{S.quran.log[tq4]=pv-bf;V.qmsg='Page mise à jour.';persist()}
     }else{V.qmsg='Indiquez un nombre de 0 à 604.'}
+    render();
+  }
+  else if(a==='q-pace'||a==='q-pace-go'){
+    var pn2=a==='q-pace'?Number(t.dataset.n):parseInt((document.getElementById('q-pace-custom')||{value:''}).value,10);
+    if(pn2>=1&&pn2<=100&&S.quran.start){
+      var tq4=todayKey(),bf=qBefore(tq4),rest=Math.max(1,QP-bf);
+      if(dayDiff(S.quran.start,tq4)>=0){S.quran.start=tq4;S.quran.days=Math.max(1,Math.ceil(rest/pn2));V.qmsg='';persist()}
+    }
     render();
   }
   else if(a==='q-reset'){
