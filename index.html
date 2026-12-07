@@ -1931,16 +1931,16 @@ function calDetail(k){
 /* ===== Mes livres et podcasts ===== */
 var AUTHOR_URL='https://www.amazon.fr/stores/Assia-M/author/B0HP5J9R2B?ref=ap_rdr&shoppingPortalEnabled=true';
 var BOOKS=[
- ['Recommencer sans se perdre','Douze récits de femmes qui ont changé leur vie sans renier leurs valeurs.','https://amzn.eu/d/0fzXAA1F',''],
- ['La quête d’un cœur','Comprendre l’islam à travers les yeux d’une convertie : les questions qu’on n’ose pas poser, et les bases à revoir.','https://amzn.eu/d/03lEUWsq',''],
- ['Commentaires désactivés','Ce que les réseaux sociaux font au cœur, raconté à partir d’une histoire vécue.','https://amzn.eu/d/0iekEPr8',''],
- ['Me relever, près de Toi','Un livre-carnet d’exercices pour se relever pas à pas.','https://amzn.eu/d/03Z58cqB','']
+ ['Recommencer sans se perdre','Douze récits de femmes qui ont changé leur vie sans renier leurs valeurs.','https://amzn.eu/d/0fzXAA1F','img/recommencer.jpg'],
+ ['La quête d’un cœur','Comprendre l’islam à travers les yeux d’une convertie : les questions qu’on n’ose pas poser, et les bases à revoir.','https://amzn.eu/d/03lEUWsq','img/quete.jpg'],
+ ['Commentaires désactivés','Ce que les réseaux sociaux font au cœur, raconté à partir d’une histoire vécue.','https://amzn.eu/d/0iekEPr8','img/commentaires.jpg'],
+ ['Me relever, près de Toi','Un livre-carnet d’exercices pour se relever pas à pas.','https://amzn.eu/d/03Z58cqB','img/me-relever.jpg']
 ];
 var PODCASTS=[];
 function viewUnivers(){
   var h=plain('Mes livres et podcasts','Les livres et les podcasts d’Assia M.');
   h+='<section class="card"><h2>Mes livres</h2><p class="muted" style="margin:0 0 10px">Assia M est autrice. Retrouvez tous ses livres sur sa page d’autrice Amazon.</p>'+
-    BOOKS.map(function(b){return '<div class="ent" style="display:flex;gap:12px;align-items:flex-start">'+(b[3]?'<a href="'+esc(b[2])+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(b[3])+'" alt="Couverture : '+esc(b[0])+'" style="width:84px;border-radius:6px;display:block"></a>':'')+'<div style="flex:1"><b dir="auto">'+esc(b[0])+'</b><br><span class="muted">'+esc(b[1])+'</span><br><a class="btn ghost" style="display:inline-block;text-decoration:none;margin-top:8px;min-height:40px" href="'+esc(b[2])+'" target="_blank" rel="noopener noreferrer">Voir sur Amazon</a></div></div>'}).join('')+
+    BOOKS.map(function(b){return '<div class="ent" style="display:flex;gap:12px;align-items:flex-start">'+(b[3]?'<a href="'+esc(b[2])+'" target="_blank" rel="noopener noreferrer"><img src="'+esc(b[3])+'" alt="Couverture : '+esc(b[0])+'" style="width:84px;border-radius:6px;display:block"></a>':'')+'<div style="flex:1"><b dir="auto">'+esc(b[0])+'</b><br><span class="muted">'+esc(b[1])+'</span><br><a class="btn ghost" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin-top:8px;min-height:40px;padding:0 14px" href="'+esc(b[2])+'" target="_blank" rel="noopener noreferrer">Voir sur Amazon</a></div></div>'}).join('')+
     '<a class="btn" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="'+AUTHOR_URL+'" target="_blank" rel="noopener noreferrer">Voir tous mes livres sur Amazon</a></section>';
   h+='<section class="card"><h2>Mes podcasts</h2>';
   if(!PODCASTS.length)h+='<p class="muted" style="margin:0">Les premiers épisodes arrivent bientôt.</p>';
