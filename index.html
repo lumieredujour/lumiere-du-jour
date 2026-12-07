@@ -210,6 +210,7 @@ textarea.field{min-height:88px;resize:vertical}
 .pbar i{display:block;height:100%;background:var(--accent);border-radius:999px}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
 .btnrow .btn{flex:1;min-width:84px}
+.howto{background:var(--soft);border-radius:12px;padding:11px 13px;margin:0 0 12px;font-size:14px;line-height:1.55}.howto b{display:block;margin-bottom:3px;font-size:14px}.howto p{margin:0}.howto p+p{margin-top:5px}
 .warn{background:var(--soft);border-left:4px solid var(--accent);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:14px}
 .ent{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .ent small{display:block;color:var(--muted);font-size:13px}
@@ -2007,8 +2008,41 @@ function viewMoi(){
   return h;
 }
 var MIC={ecrire:'<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/>',notes:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',femme:'<circle cx="12" cy="9" r="3"/><path d="M12 12v9M9 17c1.5 0 3-1 3-2.5M15 17c-1.5 0-3-1-3-2.5"/>',fast:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',dhikr:'<circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/>',habits:'<path d="M5 12l4 4 10-10"/>',taches:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',sadaqa:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'};
+/* ===== Encadré « À quoi ça sert » ===== */
+var HOWTO={
+ 'quran.plan':['À quoi ça sert ?','Suivre votre lecture du Coran jour après jour.','Comment faire : choisissez le nombre de pages que vous voulez lire par jour, puis notez ce que vous avez lu.'],
+ 'quran.track':['À quoi ça sert ?','Retrouver votre sourate en cours, vos notes et ce que vous avez déjà lu.'],
+ 'quran.idx':['À quoi ça sert ?','Vous orienter parmi les sourates.','Comment faire : touchez une sourate pour l’ouvrir.'],
+ 'quran.notes':['À quoi ça sert ?','Retrouver au même endroit toutes vos notes sur le Coran.'],
+ 'duas.lib':['À quoi ça sert ?','Lire des invocations vérifiées dans des sources reconnues.','Comment faire : touchez une invocation pour la lire, la marquer comme dite, ou choisir si elle apparaît dans votre liste du jour.'],
+ 'duas.mine':['À quoi ça sert ?','Garder vos propres invocations et vos demandes à Allah.','Comment faire : ajoutez une invocation (elle apparaîtra dans « À ne pas oublier »), ou écrivez une demande et marquez-la quand elle est exaucée.'],
+ 'duas.notes':['À quoi ça sert ?','Garder ce que vous voulez retenir : une leçon, un rappel, une invocation entendue.','Comment faire : écrivez, il n’y a pas de format imposé.'],
+ 'fast':['À quoi ça sert ?','Suivre vos jeûnes et les jours à rattraper.','Comment faire : pour chaque jour, notez si vous avez jeûné, pas jeûné, ou rattrapé. Plus bas, vous voyez les jours blancs et les prochains jours conseillés.'],
+ 'sadaqa.mine':['À quoi ça sert ?','Garder la trace de vos gestes de sadaqa.','Comment faire : ajoutez un geste (avec un montant si c’est de l’argent), et fixez un objectif pour le mois si vous le souhaitez.'],
+ 'sadaqa.jar':['À quoi ça sert ?','Découvrir des idées de sadaqa jariya, une aumône dont la récompense continue.'],
+ 'sadaqa.proj':['À quoi ça sert ?','Suivre ce que vous préparez, vos dépenses et les livres lus pour Allah.','Comment faire : choisissez En cours, Dépenses ou Livres lus.'],
+ 'moi.hub':['À quoi ça sert ?','Un espace rien que pour vous, avec tout ce qui vous est utile au même endroit.','Comment faire : touchez une case pour l’ouvrir.'],
+ 'moi.ecrire':['À quoi ça sert ?','Écrire votre intention du jour, ce que vous ressentez et ce pour quoi vous remerciez Allah.'],
+ 'moi.dhikr':['À quoi ça sert ?','Compter vos dhikr.','Comment faire : touchez un dhikr pour compter. Le bouton ↑ sur le côté l’envoie tout en haut. Vous pouvez en retirer ou ajouter les vôtres.'],
+ 'moi.habits':['À quoi ça sert ?','Suivre les bonnes habitudes que vous voulez installer.','Comment faire : choisissez vos habitudes, puis cochez-les chaque jour.'],
+ 'moi.taches':['À quoi ça sert ?','Ne rien oublier de ce que vous avez à faire.','Comment faire : ajoutez une tâche, puis cochez-la quand c’est fait.']
+};
+function howtoKey(){
+  var t=V.tab;
+  if(t==='quran')return 'quran.'+(V.qsub==='idx'?'idx':V.qsub==='track'?'track':V.qsub==='notes'?'notes':'plan');
+  if(t==='duas')return 'duas.'+(V.dsub||'lib');
+  if(t==='sadaqa')return 'sadaqa.'+(V.ssub||'mine');
+  if(t==='moi')return 'moi.'+(V.moi||'hub');
+  return t;
+}
+function howtoHtml(){
+  var x=HOWTO[howtoKey()];if(!x)return '';
+  return '<div class="howto"><b>'+x[0]+'</b>'+x.slice(1).map(function(l){return '<p>'+l+'</p>'}).join('')+'</div>';
+}
 function render(){
   var v={today:viewToday,quran:viewQuran,duas:viewDuas,fast:viewFast,sadaqa:viewSadaqa,more:viewMore,guide:viewGuide,moi:viewMoi}[V.tab]();
+  var ht=howtoHtml();
+  if(ht){var i=v.indexOf('</header>');v=i>=0?v.slice(0,i+9)+ht+v.slice(i+9):ht+v}
   app.innerHTML=v;
   Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(b){
     var on=b.dataset.tab===(V.tab==='guide'?'today':V.tab);b.classList.toggle('on',on);
