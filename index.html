@@ -1049,15 +1049,25 @@ function habitsCard(d){
   h+='</section>';
   return h;
 }
-var AC=null;
+var DHW={};
+function dhWav(seq){
+  var sr=22050,tot=0;seq.forEach(function(q){tot=Math.max(tot,q[1]+q[2])});
+  var n=Math.floor(sr*(tot+0.03)),buf=new Int16Array(n),i,k;
+  seq.forEach(function(q){var st=Math.floor(sr*q[1]),len=Math.floor(sr*q[2]);for(i=0;i<len&&st+i<n;i++){var t=i/sr,f=q[0]*(1-0.3*i/len),ph=(f*t)%1,tri=4*Math.abs(ph-0.5)-1,env=Math.min(1,i/(sr*0.004))*Math.exp(-5*i/len);buf[st+i]+=Math.round(tri*env*0.6*32767/ (1))}});
+  var by=new Uint8Array(44+n*2),dv=new DataView(by.buffer);
+  function w(o,t){for(var j=0;j<t.length;j++)by[o+j]=t.charCodeAt(j)}
+  w(0,'RIFF');dv.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,n*2,true);
+  for(k=0;k<n;k++)dv.setInt16(44+k*2,Math.max(-32768,Math.min(32767,buf[k])),true);
+  var bin='';for(k=0;k<by.length;k+=8192)bin+=String.fromCharCode.apply(null,by.subarray(k,k+8192));
+  return 'data:audio/wav;base64,'+btoa(bin);
+}
 function dhSnd(full){
   try{
     if(navigator.vibrate)navigator.vibrate(full?[30,40,30]:12);
     if(S.dhSound===false)return;
-    var A=window.AudioContext||window.webkitAudioContext;if(!A)return;
-    if(!AC)AC=new A();if(AC.state==='suspended')AC.resume();
-    var T0=AC.currentTime,seq=full?[[660,0,.4],[990,.14,.5]]:[[1100,0,.1],[860,.045,.1],[680,.09,.1]];
-    seq.forEach(function(q){var o=AC.createOscillator(),g=AC.createGain(),t0=T0+q[1];o.type='triangle';o.frequency.setValueAtTime(q[0],t0);o.frequency.exponentialRampToValueAtTime(q[0]*0.7,t0+q[2]);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.55,t0+0.006);g.gain.exponentialRampToValueAtTime(0.0001,t0+q[2]);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+q[2]+0.03)});
+    var key=full?'full':'tick';
+    if(!DHW[key])DHW[key]=dhWav(full?[[660,0,.4],[990,.14,.5]]:[[1100,0,.1],[860,.045,.1],[680,.09,.1]]);
+    var a=new Audio(DHW[key]);a.volume=1;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){});
   }catch(e){}
 }
 function dhikrCard(d){
