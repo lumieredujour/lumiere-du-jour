@@ -950,9 +950,14 @@ function quickCard(){
   return '<section class="card"><h2>Accès rapide</h2><p class="muted" style="margin:0 0 10px">Les invocations pour les moments importants.</p><div class="chips" style="margin:0">'+L.map(function(x){return '<button class="chip" data-a="read-dua" data-id="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><button class="btn ghost" data-a="open-notes" style="margin-top:12px;width:100%">Ajouter une note personnelle</button><button class="btn ghost" data-a="goto" data-t="more" data-s="help" style="margin-top:8px;width:100%">Comment utiliser l’appli ?</button></section>';
 }
 function brandLine(){return '<div class="brand"><span class="brand-n">Lumière du jour</span><span class="brand-t">Se rapprocher d’Allah, jour après jour</span></div>'}
+function welcomeHidden(){try{return localStorage.getItem('ldj_welcome_hide')==='1'}catch(e){return false}}
+function welcomeCard(){
+  if(welcomeHidden()||V.date!==todayKey())return '';
+  return '<section class="card remind"><h2 style="margin:0 0 6px">Bienvenue dans Lumière du jour</h2><p class="muted" style="margin:0 0 10px">Votre coin à vous, pour tout noter et garder au même endroit votre rituel de chaque jour. Pour savoir où trouver chaque chose, commencez ici.</p><button class="btn" data-a="goto" data-t="more" data-s="help" style="width:100%">Comment utiliser l’appli ?</button><div class="remb" style="margin-top:8px"><span></span><button class="link" data-a="welcome-hide" style="margin-top:0">Je connais, masquer</button></div></section>';
+}
 function viewToday(){
   var d=view(V.date),s=score(V.date),dc=duaCount(V.date),h='';
-  h+=banner()+brandLine()+header()+remindCard();
+  h+=banner()+brandLine()+header()+welcomeCard()+remindCard();
   h+='<section class="card score"><div class="ring-wrap">'+ring(s.pct)+'<div class="ring-num" id="scoreNum">'+s.done+'/'+s.total+'</div></div><div><div class="score-title">Ma journée</div><div class="muted" id="scoreMsg">'+scoreText(s.pct)+'</div></div></section>';
   h+=ptCard();
   h+=quickCard();
@@ -2049,6 +2054,7 @@ app.addEventListener('click',function(e){
   else if(a==='open-notes'){V.tab='more';V.msub='notes';V.del=null;render();window.scrollTo(0,0)}
   else if(a==='pro-prev'){V.proPrev=t.dataset.v;render()}
   else if(a==='rem-later'){V.remHide=true;render()}
+  else if(a==='welcome-hide'){try{localStorage.setItem('ldj_welcome_hide','1')}catch(e){}render()}
   else if(a==='qsub'){V.qsub=t.dataset.v==='idx'?'idx':t.dataset.v==='track'?'track':t.dataset.v==='notes'?'notes':'plan';render();window.scrollTo(0,0)}
   else if(a==='qs-read'){var qn=Number(t.dataset.id);if(qn>=1&&qn<=114){qsSet(qn,'r',!qsEntry(qn).r);persist();var sy=window.scrollY;render();window.scrollTo(0,sy)}}
   else if(a==='qs-go'){var gn=Number(t.dataset.id);if(gn>=1&&gn<=114){if(S.quran.cur.s!==gn){qsLoad(gn);V.qdraft=''}persist();render();window.scrollTo(0,0)}}
