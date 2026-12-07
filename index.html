@@ -652,6 +652,7 @@ function normDay(d){
     ram:d.ram&&typeof d.ram==='object'?d.ram:{},
     pfeel:d.pfeel&&typeof d.pfeel==='object'?d.pfeel:{},
     pnote:d.pnote&&typeof d.pnote==='object'?d.pnote:{},
+    ecrits:(Array.isArray(d.ecrits)?d.ecrits:[]).filter(function(e){return e&&typeof e.t==='string'&&e.t.trim()}).slice(0,100).map(function(e){return {t:e.t.slice(0,5000),at:Number(e.at)||0}}),
     pentries:(function(){var o={},src=d.pentries&&typeof d.pentries==='object'?d.pentries:{};['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){if(Array.isArray(src[k]))o[k]=src[k].filter(function(e){return e&&typeof e.t==='string'&&e.t.trim()}).slice(0,60).map(function(e){return {t:e.t.slice(0,3000),at:Number(e.at)||0}})});return o})(),
     fast:['sunna','ramadan','qada','missed'].indexOf(d.fast)>=0?d.fast:'',
     fastWhy:['regles','maladie','voyage','autre'].indexOf(d.fastWhy)>=0?d.fastWhy:'',
@@ -1033,6 +1034,8 @@ function viewToday(){
   h+='<section class="card"><h2>Mes prières</h2><div class="prayers">'+PRAYERS.map(function(p){var on=!!d.prayers[p[0]];return '<button class="pray'+(on?' on':'')+'" data-a="pray" data-id="'+p[0]+'" aria-pressed="'+on+'"><span class="dot"></span><span>'+p[1]+'</span></button>'}).join('')+'</div>'+
     '<button class="link" data-a="dtog" data-k="pp" aria-expanded="'+(!!V.dets.pp)+'">'+(V.dets.pp?'Masquer les prières en plus et le guide':'Prières en plus, guide et suivi')+'</button>'+(!V.dets.pp?'</section>':
     guideChips()+rawatibHtml(d)+'<div class="sub">Prières en plus</div><div class="chips" style="margin-top:0">'+SUNNA.concat(S.extraPrayers.map(function(x){return [x.id,x.name]})).map(function(p){var on=!!d.sunna[p[0]];return '<button class="chip'+(on?' on':'')+'" data-a="sunna" data-id="'+p[0]+'" aria-pressed="'+on+'">'+p[1]+'</button>'}).join('')+'</div>'+mgrHtml('prayer',false,'Nom de la prière')+'</section>');
+  h+='<section class="card"><button class="btn ghost" style="width:100%" data-a="dtog" data-k="feel" aria-expanded="'+(!!V.dets.feel)+'">'+(V.dets.feel?'Masquer : autour de ma prière':'Autour de ma prière : invocations et ressenti')+'</button></section>';
+  if(V.dets.feel)h+=feelCard(d);
   h+='<section class="card"><h2>Aller plus loin</h2><div class="chips" style="margin:0"><button class="chip" data-a="nav" data-t="moi" data-s="ecrire">Écrire à Allah</button><button class="chip" data-a="nav" data-t="moi" data-s="dhikr">Dhikr</button><button class="chip" data-a="nav" data-t="moi" data-s="habits">Mes habitudes</button><button class="chip" data-a="nav" data-t="moi" data-s="taches">Mes tâches</button><button class="chip" data-a="nav" data-t="moi" data-s="hub">Moi</button></div></section>';
   return h;
 }
@@ -1654,6 +1657,15 @@ function pnList(d,pid){
   var L=pnAll(d,pid);if(!L.length)return '';
   return '<div class="stack" style="margin-top:10px">'+L.map(function(e){var key='pe'+pid+(e.old?'o':e.i),sure=V.del===key,tm=e.at?new Date(e.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';return '<div class="ent" style="align-items:flex-start"><span dir="auto" style="white-space:pre-wrap;flex:1">'+esc(e.t)+(tm?'<br><small class="muted">'+tm+'</small>':'')+'</span><button class="del'+(sure?' sure':'')+'" style="min-height:40px;min-width:84px" data-a="pn-del" data-p="'+pid+'" data-i="'+(e.old?'o':e.i)+'">'+(sure?'Confirmer':'Supprimer')+'</button></div>'}).join('')+'</div>';
 }
+function ecritsCard(d){
+  var h='<section class="card"><h2>Écrire à Allah</h2><p class="muted" style="margin:0 0 10px">Écrivez ce que vous voulez : ce que vous ressentez, ce que vous demandez, ce que vous confiez. Chaque message s’ajoute à la liste, vous pouvez en écrire autant que vous voulez.</p>';
+  h+='<textarea id="ec-new" dir="auto" class="field" style="min-height:90px" maxlength="5000" placeholder="Écrire à Allah…" aria-label="Écrire à Allah"></textarea><button class="btn" style="width:100%;margin-top:8px" data-a="ec-add">Ajouter</button>';
+  if(d.ecrits.length)h+='<div class="stack" style="margin-top:12px">'+d.ecrits.map(function(e,i){var key='ec'+i,sure=V.del===key,tm=e.at?new Date(e.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';return '<div class="ent" style="align-items:flex-start"><span dir="auto" style="white-space:pre-wrap;flex:1">'+esc(e.t)+(tm?'<br><small class="muted">'+tm+'</small>':'')+'</span><button class="del'+(sure?' sure':'')+'" style="min-height:40px;min-width:84px" data-a="ec-del" data-i="'+i+'">'+(sure?'Confirmer':'Supprimer')+'</button></div>'}).join('')+'</div>';
+  var days=Object.keys(S.days).filter(function(k){return k!==V.date&&S.days[k].ecrits&&S.days[k].ecrits.length}).sort().reverse().slice(0,30);
+  if(days.length){h+='<button class="link" data-a="dtog" data-k="ecold" aria-expanded="'+(!!V.dets.ecold)+'">'+(V.dets.ecold?'Masquer mes messages précédents':'Voir mes messages précédents ('+days.length+' jour'+(days.length>1?'s':'')+')')+'</button>';
+    if(V.dets.ecold)h+=days.map(function(k){return '<div class="sub">'+esc(frShort(k))+'</div>'+S.days[k].ecrits.map(function(e){return '<div class="fr" style="margin:0 0 6px;white-space:pre-wrap" dir="auto">'+esc(e.t)+'</div>'}).join('')}).join('')}
+  return h+'</section>';
+}
 function feelCard(d){
   var sel=pnSel(d),nm='';PRAYERS.forEach(function(p){if(p[0]===sel)nm=p[1]});
   var h='<section class="card"><h2>Autour de ma prière</h2><p class="muted" style="margin:0 0 10px">Choisissez votre prière, cochez les invocations, puis écrivez ce que vous ressentez et ce que vous confiez à Allah. Cela reste sur votre téléphone.</p><div class="chips" style="margin:0 0 4px">'+
@@ -2054,12 +2066,12 @@ function viewMoi(){
   var sub=V.moi||'hub',d=view(V.date),h=banner();
   var T={ecrire:'Écrire à Allah',dhikr:'Dhikr',habits:'Mes habitudes',taches:'Mes tâches'};
   if(sub==='hub'){
-    h+=plain('Moi','Un espace rien que pour vous.');
-    h+='<div class="moig">'+moiTile('moi','ecrire','Écrire à Allah','Intention, ressenti, gratitude','ecrire')+moiTile('duas','mine','Mes invocations','Ajouter les miennes','ecrire')+moiTile('guide','women','Quand je suis indisposée','Ce que je peux faire','femme')+moiTile('fast','','Mes jours à rattraper','Jeûne et rattrapage','fast')+moiTile('more','notes','Mes notes','Tout ce que je garde','notes')+moiTile('moi','dhikr','Dhikr','Un compteur à moi','dhikr')+moiTile('moi','habits','Mes habitudes','Chaque jour','habits')+moiTile('moi','taches','Mes tâches','À ne pas oublier','taches')+moiTile('sadaqa','mine','Ma sadaqa','Ce que je donne','sadaqa')+moiTile('guide','five','Guide de la prière','Comment prier','fast')+'</div>';
+    h+=plain('Moi','Votre espace à vous : écrire, comprendre, garder.');
+    h+='<div class="moig">'+moiTile('moi','ecrire','Écrire à Allah','Mon espace pour écrire','ecrire')+moiTile('guide','women','Quand je suis indisposée','Ce que je peux faire','femme')+moiTile('duas','mine','Mes invocations','Ajouter les miennes','ecrire')+moiTile('fast','','Mes jours à rattraper','Jeûne et rattrapage','fast')+moiTile('more','notes','Mes notes','Tout ce que je garde','notes')+'</div>';
     return h;
   }
-  h+='<div class="gd-top"><button class="btn ghost gd-back" data-a="nav" data-t="moi" data-s="hub">← Moi</button></div>'+plain(T[sub]||'Moi','');
-  if(sub==='ecrire')h+=intentionCard(d)+feelCard(d)+gratitudeCard(d);
+  h+=(sub==='ecrire'?'<div class="gd-top"><button class="btn ghost gd-back" data-a="nav" data-t="moi" data-s="hub">← Moi</button></div>':'<div class="gd-top"><button class="btn ghost gd-back" data-a="nav" data-t="today" data-s="">← Accueil</button></div>')+plain(T[sub]||'Moi','');
+  if(sub==='ecrire')h+=intentionCard(d)+ecritsCard(d)+gratitudeCard(d);
   else if(sub==='dhikr')h+=dhikrCard(d);
   else if(sub==='habits')h+=habitsCard(d);
   else if(sub==='taches')h+=taskCard();
@@ -2081,7 +2093,7 @@ var HOWTO={
  'sadaqa.jar':['À quoi ça sert ?','Découvrir des idées de sadaqa jariya, une aumône dont la récompense continue.'],
  'sadaqa.proj':['À quoi ça sert ?','Suivre ce que vous préparez, vos dépenses et les livres lus pour Allah.','Comment faire : choisissez En cours, Dépenses ou Livres lus.'],
  'moi.hub':['À quoi ça sert ?','Un espace rien que pour vous, avec tout ce qui vous est utile au même endroit.','Comment faire : touchez une case pour l’ouvrir.'],
- 'moi.ecrire':['À quoi ça sert ?','Écrire votre intention du jour, ce que vous ressentez et ce pour quoi vous remerciez Allah.'],
+ 'moi.ecrire':['À quoi ça sert ?','Un endroit rien que pour écrire : votre intention du jour, ce que vous confiez à Allah, et ce pour quoi vous Le remerciez.','Comment faire : écrivez, puis touchez Ajouter. Chaque message reste dans la liste.'],
  'moi.dhikr':['À quoi ça sert ?','Compter vos dhikr : SubhanAllah, Alhamdulillah, Allahu akbar, ou les vôtres.','Comment faire : touchez le grand bouton pour compter, l’anneau se remplit et un petit bruit se fait entendre. Le bouton ↑ sur le côté envoie un dhikr tout en haut. Plus bas, vous pouvez ajouter votre propre dhikr (écrivez ce que vous voulez dire et combien de fois), retirer ceux de base ou couper le son.'],
  'moi.habits':['À quoi ça sert ?','Suivre les bonnes habitudes que vous voulez installer.','Comment faire : choisissez vos habitudes, puis cochez-les chaque jour.'],
  'moi.taches':['À quoi ça sert ?','Ne rien oublier de ce que vous avez à faire.','Comment faire : ajoutez une tâche, puis cochez-la quand c’est fait.']
@@ -2141,13 +2153,13 @@ function render(){
 /* ---------- Actions ---------- */
 var MENU=[
  ['Principal'],
- ['Accueil','sun','today'],['Coran','book','quran','plan'],['Invocations','star2','duas','lib'],['Noms d’Allah','star','duas','noms'],['Jeûne','clock','fast'],['Jours blancs','moon','fast','','jb'],['Sadaqa','heart','sadaqa','mine'],
+ ['Accueil','sun','today'],['Coran','book','quran','plan'],['Invocations','star2','duas','lib'],['Noms d’Allah','star','duas','noms'],['Jeûne','clock','fast'],['Jours blancs','moon','fast','','jb'],['Sadaqa','heart','sadaqa','mine'],['Dhikr','beads','moi','dhikr'],
  ['Moi'],
- ['Écrire à Allah','pen','moi','ecrire'],['Moi (mon espace)','user','moi','hub'],['Quand je suis indisposée','flower','guide','women'],['Dhikr','beads','moi','dhikr'],['Mes habitudes','check','moi','habits'],['Mes tâches','list','moi','taches'],
+ ['Moi (mon espace)','user','moi','hub'],['Écrire à Allah','pen','moi','ecrire'],['Quand je suis indisposée','flower','guide','women'],['Mes invocations','star2','duas','mine'],
  ['Prière'],
  ['Guide de la prière','compass','guide','five'],
  ['Organisation'],
- ['Agenda','cal','more','cal'],['Mes notes','notes','more','notes'],['Bilan du soir','chart','more','bilan'],['Mes progrès','chart','more','progress'],['Réglages','gear','more','settings'],['Aide','help','more','help']
+ ['Agenda','cal','more','cal'],['Mes habitudes','check','moi','habits'],['Mes tâches','list','moi','taches'],['Mes notes','notes','more','notes'],['Bilan du soir','chart','more','bilan'],['Mes progrès','chart','more','progress'],['Réglages','gear','more','settings'],['Aide','help','more','help']
 ];
 var MENU_IC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>',book:'<path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13"/>',star2:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',star:'<path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',pen:MIC.ecrire,user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',flower:MIC.femme,beads:MIC.dhikr,check:MIC.habits,list:MIC.taches,compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',notes:MIC.notes,chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 .900-1 1.700M12 17h.01"/>'};
 function navTo(t,s,anc){
@@ -2262,6 +2274,8 @@ app.addEventListener('click',function(e){
     else{V.del=id}
     render();
   }
+  else if(a==='ec-add'){var ev=(document.getElementById('ec-new')||{value:''}).value.trim();if(ev){d=W(V.date);if(d.ecrits.length<100){d.ecrits.push({t:ev.slice(0,5000),at:Date.now()});persist()}render()}}
+  else if(a==='ec-del'){var ei=Number(t.dataset.i),ek='ec'+ei;if(V.del===ek){d=W(V.date);d.ecrits.splice(ei,1);V.del=null;persist()}else V.del=ek;render()}
   else if(a==='pn-add'){var pi=t.dataset.p,pv=(document.getElementById('pn-new')||{value:''}).value.trim();if(pv){d=W(V.date);if(!d.pentries[pi])d.pentries[pi]=[];if(d.pentries[pi].length<60){d.pentries[pi].push({t:pv.slice(0,3000),at:Date.now()});persist()}render()}}
   else if(a==='pn-del'){var dp=t.dataset.p,di=t.dataset.i,dk2='pe'+dp+di;if(V.del===dk2){d=W(V.date);if(di==='o')d.pnote[dp]='';else if(d.pentries[dp])d.pentries[dp].splice(Number(di),1);V.del=null;persist()}else V.del=dk2;render()}
   else if(a==='grat-add'){d=W(V.date);if(d.gratitude.length<20){d.gratitude.push('');persist();render()}}
