@@ -148,7 +148,7 @@ textarea.field{min-height:88px;resize:vertical}
 .tasbih{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:14px;border:1px solid var(--line);background:var(--bg);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .tasbih:active{transform:scale(.97)}
 .dhw{position:relative}.dhw .tasbih{width:100%}.dh-top{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--gold-ink);font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center}
-.tring{position:relative;width:72px;height:72px;margin-bottom:6px}.tring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}.tr-bg{fill:none;stroke:var(--line);stroke-width:3}.tr-p{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:169.65;transition:stroke-dashoffset .35s ease,stroke .3s}.tring .t-n{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:25px;font-weight:600;color:var(--ink)}.tasbih.pop .tring{animation:tpop .38s ease-out}@keyframes tpop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}.tasbih.full .tr-p{stroke:var(--accent)}@media (prefers-reduced-motion:reduce){.tasbih.pop .tring{animation:none}.tr-p{transition:none}}
+.tsp{display:block;width:100%;height:100%}.tsp.go{animation:tspin .55s cubic-bezier(.3,.7,.3,1)}@keyframes tspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}.tr-g{transform-origin:32px 32px;transition:transform .35s ease}.tr-d{fill:var(--gold-ink)}.tasbih.full .tr-d{fill:var(--accent)}.tring{position:relative;width:72px;height:72px;margin-bottom:6px}.tring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}.tr-bg{fill:none;stroke:var(--line);stroke-width:3}.tr-p{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:169.65;transition:stroke-dashoffset .35s ease,stroke .3s}.tring .t-n{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:25px;font-weight:600;color:var(--ink)}.tasbih.pop .tring{animation:tpop .38s ease-out}@keyframes tpop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}.tasbih.full .tr-p{stroke:var(--accent)}@media (prefers-reduced-motion:reduce){.tasbih.pop .tring{animation:none}.tr-p{transition:none}.tsp.go{animation:none}.tr-g{transition:none}}
 .tasbih.full{background:var(--soft);border-color:var(--accent)}
 .t-name{font-size:13px;font-weight:600;text-align:center;line-height:1.2}
 .t-n{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
@@ -652,6 +652,7 @@ function normDay(d){
     ram:d.ram&&typeof d.ram==='object'?d.ram:{},
     pfeel:d.pfeel&&typeof d.pfeel==='object'?d.pfeel:{},
     pnote:d.pnote&&typeof d.pnote==='object'?d.pnote:{},
+    pentries:(function(){var o={},src=d.pentries&&typeof d.pentries==='object'?d.pentries:{};['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){if(Array.isArray(src[k]))o[k]=src[k].filter(function(e){return e&&typeof e.t==='string'&&e.t.trim()}).slice(0,60).map(function(e){return {t:e.t.slice(0,3000),at:Number(e.at)||0}})});return o})(),
     fast:['sunna','ramadan','qada','missed'].indexOf(d.fast)>=0?d.fast:'',
     fastWhy:['regles','maladie','voyage','autre'].indexOf(d.fastWhy)>=0?d.fastWhy:'',
     dhikr:Object.assign({sub:0,hamd:0,akbar:0},d.dhikr&&typeof d.dhikr==='object'?d.dhikr:{}),
@@ -1055,13 +1056,13 @@ function dhSnd(full){
     if(S.dhSound===false)return;
     var A=window.AudioContext||window.webkitAudioContext;if(!A)return;
     if(!AC)AC=new A();if(AC.state==='suspended')AC.resume();
-    var fr=full?[660,990]:[520];
-    fr.forEach(function(f,k){var o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime+k*0.12;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.25,t0+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t0+(full?0.35:0.09));o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+(full?0.4:0.12))});
+    var T0=AC.currentTime,seq=full?[[660,0,.4],[990,.14,.5]]:[[1100,0,.1],[860,.045,.1],[680,.09,.1]];
+    seq.forEach(function(q){var o=AC.createOscillator(),g=AC.createGain(),t0=T0+q[1];o.type='triangle';o.frequency.setValueAtTime(q[0],t0);o.frequency.exponentialRampToValueAtTime(q[0]*0.7,t0+q[2]);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.55,t0+0.006);g.gain.exponentialRampToValueAtTime(0.0001,t0+q[2]);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+q[2]+0.03)});
   }catch(e){}
 }
 function dhikrCard(d){
   var h='';
-  h+='<section class="card"><h2>Dhikr</h2><div class="dhikr">'+dhList().map(function(p,pi){var n=d.dhikr[p.id]||0;return '<div class="dhw"><button class="tasbih'+(n>=p.goal?' full':'')+'" data-a="dhikr" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name)+' : '+n+' sur '+p.goal+'"><span class="tring" aria-hidden="true"><svg viewBox="0 0 64 64"><circle class="tr-bg" cx="32" cy="32" r="27"/><circle class="tr-p" cx="32" cy="32" r="27" style="stroke-dashoffset:'+(169.65*(1-Math.min(1,n/p.goal))).toFixed(1)+'"/></svg><span class="t-n" id="dh-'+esc(p.id)+'">'+n+'</span></span><span class="t-name" dir="auto">'+esc(p.name)+'</span><span class="t-goal">sur '+p.goal+'</span></button>'+(pi>0?'<button class="dh-top" data-a="dh-top" data-id="'+esc(p.id)+'" aria-label="Mettre '+esc(p.name)+' en haut">↑</button>':'')+'</div>'}).join('')+'</div><button class="link" data-a="dhikr-reset">Remettre à zéro</button> &nbsp;·&nbsp; <button class="link" data-a="dh-snd">'+(S.dhSound===false?'Son : coupé (réactiver)':'Son : activé (couper)')+'</button>'+mgrHtml('dhikr',true,'Ce que je veux dire (ex. : Astaghfirullah)')+'</section>';
+  h+='<section class="card"><h2>Dhikr</h2><div class="dhikr">'+dhList().map(function(p,pi){var n=d.dhikr[p.id]||0;return '<div class="dhw"><button class="tasbih'+(n>=p.goal?' full':'')+'" data-a="dhikr" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name)+' : '+n+' sur '+p.goal+'"><span class="tring" aria-hidden="true"><span class="tsp"><svg viewBox="0 0 64 64"><circle class="tr-bg" cx="32" cy="32" r="27"/><circle class="tr-p" cx="32" cy="32" r="27" style="stroke-dashoffset:'+(169.65*(1-Math.min(1,n/p.goal))).toFixed(1)+'"/><g class="tr-g" style="transform:rotate('+(360*Math.min(1,n/p.goal)).toFixed(1)+'deg)"><circle class="tr-d" cx="59" cy="32" r="4.2"/></g></svg></span><span class="t-n" id="dh-'+esc(p.id)+'">'+n+'</span></span><span class="t-name" dir="auto">'+esc(p.name)+'</span><span class="t-goal">sur '+p.goal+'</span></button>'+(pi>0?'<button class="dh-top" data-a="dh-top" data-id="'+esc(p.id)+'" aria-label="Mettre '+esc(p.name)+' en haut">↑</button>':'')+'</div>'}).join('')+'</div><button class="link" data-a="dhikr-reset">Remettre à zéro</button> &nbsp;·&nbsp; <button class="link" data-a="dh-snd">'+(S.dhSound===false?'Son : coupé (réactiver)':'Son : activé (couper)')+'</button>'+mgrHtml('dhikr',true,'Ce que je veux dire (ex. : Astaghfirullah)')+'</section>';
   return h;
 }
 function gratitudeCard(d){
@@ -1626,14 +1627,19 @@ function prayerDuas(d,sel,nm){
   return '<div class="sub">Avant et pendant l’attente de '+esc(nm)+'</div>'+row('pendant','Pendant l’appel à la prière : répète le muezzin')+row('adhan','Après l’appel à la prière')+row('entre','Entre l’adhan et l’iqama : demandez ce que vous voulez')+
     '<div class="sub">Après '+esc(nm)+'</div>'+row('salam','Pardon et paix (Astaghfirullah ×3…)')+row('tasbih','Subhan Allah 33, Al-hamdulillah 33, Allahu akbar 34')+cs;
 }
+function pnAll(d,pid){var a=[];if((d.pnote[pid]||'').trim())a.push({t:d.pnote[pid],old:1});(d.pentries[pid]||[]).forEach(function(e,i){a.push({t:e.t,at:e.at,i:i})});return a}
+function pnList(d,pid){
+  var L=pnAll(d,pid);if(!L.length)return '';
+  return '<div class="stack" style="margin-top:10px">'+L.map(function(e){var key='pe'+pid+(e.old?'o':e.i),sure=V.del===key,tm=e.at?new Date(e.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';return '<div class="ent" style="align-items:flex-start"><span dir="auto" style="white-space:pre-wrap;flex:1">'+esc(e.t)+(tm?'<br><small class="muted">'+tm+'</small>':'')+'</span><button class="del'+(sure?' sure':'')+'" style="min-height:40px;min-width:84px" data-a="pn-del" data-p="'+pid+'" data-i="'+(e.old?'o':e.i)+'">'+(sure?'Confirmer':'Supprimer')+'</button></div>'}).join('')+'</div>';
+}
 function feelCard(d){
   var sel=pnSel(d),nm='';PRAYERS.forEach(function(p){if(p[0]===sel)nm=p[1]});
   var h='<section class="card"><h2>Autour de ma prière</h2><p class="muted" style="margin:0 0 10px">Choisissez votre prière, cochez les invocations, puis écrivez ce que vous ressentez et ce que vous confiez à Allah. Cela reste sur votre téléphone.</p><div class="chips" style="margin:0 0 4px">'+
-    PRAYERS.map(function(p){var on=sel===p[0],has=!!(d.pfeel[p[0]]||(d.pnote[p[0]]||'').trim());return '<button class="chip'+(on?' on':'')+'" data-a="pn" data-id="'+p[0]+'" aria-pressed="'+on+'">'+p[1]+(has?' ·':'')+'</button>'}).join('')+'</div>'+
+    PRAYERS.map(function(p){var on=sel===p[0],has=!!(d.pfeel[p[0]]||pnAll(d,p[0]).length);return '<button class="chip'+(on?' on':'')+'" data-a="pn" data-id="'+p[0]+'" aria-pressed="'+on+'">'+p[1]+(has?' ·':'')+'</button>'}).join('')+'</div>'+
     prayerDuas(d,sel,nm)+
     '<div class="sub">Ce que je ressens après '+esc(nm)+'</div><div class="chips" style="margin-top:0">'+
     FEELS.map(function(x){var on=d.pfeel[sel]===x;return '<button class="chip'+(on?' on':'')+'" data-a="pfeel" data-p="'+sel+'" data-v="'+esc(x)+'" aria-pressed="'+on+'">'+x+'</button>'}).join('')+'</div>'+
-    '<textarea dir="auto" class="field" style="margin-top:10px;min-height:100px" data-f="pnote" data-p="'+sel+'" placeholder="Ce que je ressens, ce que je dis à Allah…" aria-label="Ce que je confie à Allah">'+esc(d.pnote[sel]||'')+'</textarea></section>';
+    pnList(d,sel)+'<textarea id="pn-new" dir="auto" class="field" style="margin-top:10px;min-height:80px" maxlength="3000" placeholder="Ce que je ressens, ce que je dis à Allah…" aria-label="Ce que je confie à Allah"></textarea><button class="btn" style="width:100%;margin-top:8px" data-a="pn-add" data-p="'+sel+'">Ajouter</button><p class="muted" style="margin:6px 0 0;font-size:13px">Vous pouvez ajouter autant de lignes que vous voulez, une par une.</p></section>';
   return h;
 }
 function dueList(){
@@ -1733,7 +1739,7 @@ function viewEvening(){
   var past=[],i2,kk,dd2,bb;
   for(i2=1;i2<=14;i2++){
     kk=addDays(todayKey(),-i2);dd2=peek(kk);if(!dd2)continue;bb=dd2.bilan;
-    var conf=PRAYERS.filter(function(p){return dd2.pfeel[p[0]]||(dd2.pnote[p[0]]||'').trim()});
+    var conf=PRAYERS.filter(function(p){return dd2.pfeel[p[0]]||pnAll(dd2,p[0]).length});
     if(bb.good.trim()||bb.wrong.trim()||bb.better.trim()||conf.length)past.push({k:kk,b:bb,d:dd2,conf:conf});
   }
   if(past.length){
@@ -1742,7 +1748,7 @@ function viewEvening(){
       if(x.b.good.trim())r+='<small style="margin-top:4px">De bien</small><div class="fr" style="margin:0" dir="auto">'+esc(x.b.good)+'</div>';
       if(x.b.wrong.trim())r+='<small style="margin-top:6px">De pas bien</small><div class="fr" style="margin:0" dir="auto">'+esc(x.b.wrong)+'</div>';
       if(x.b.better.trim())r+='<small style="margin-top:6px">Mon effort</small><div class="fr" style="margin:0" dir="auto">'+esc(x.b.better)+'</div>';
-      x.conf.forEach(function(p){r+='<small style="margin-top:6px">Après '+p[1]+(x.d.pfeel[p[0]]?' · '+esc(x.d.pfeel[p[0]]):'')+'</small>'+((x.d.pnote[p[0]]||'').trim()?'<div class="fr" style="margin:0" dir="auto">'+esc(x.d.pnote[p[0]])+'</div>':'')});
+      x.conf.forEach(function(p){r+='<small style="margin-top:6px">Après '+p[1]+(x.d.pfeel[p[0]]?' · '+esc(x.d.pfeel[p[0]]):'')+'</small>'+pnAll(x.d,p[0]).map(function(e){return '<div class="fr" style="margin:0 0 4px;white-space:pre-wrap" dir="auto">'+esc(e.t)+'</div>'}).join('')});
       return r+'</div>';
     }).join('')+'</section>';
   }
@@ -2156,7 +2162,7 @@ app.addEventListener('click',function(e){
   else if(a==='goto'){V.tab=t.dataset.v;if(t.dataset.s)V.dsub=t.dataset.s;V.del=null;render();window.scrollTo(0,0)}
   else if(a==='dhikr'){
     d=W(V.date);d.dhikr[id]=(d.dhikr[id]||0)+1;persist();dhSnd(d.dhikr[id]===dhGoal(id));
-    var rp=t.querySelector('.tr-p');if(rp)rp.style.strokeDashoffset=(169.65*(1-Math.min(1,d.dhikr[id]/dhGoal(id)))).toFixed(1);t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')
+    var rg=t.querySelector('.tr-g');if(rg)rg.style.transform='rotate('+(360*Math.min(1,d.dhikr[id]/dhGoal(id))).toFixed(1)+'deg)';var sp=t.querySelector('.tsp');if(sp){sp.classList.remove('go');void sp.offsetWidth;sp.classList.add('go')}var rp=t.querySelector('.tr-p');if(rp)rp.style.strokeDashoffset=(169.65*(1-Math.min(1,d.dhikr[id]/dhGoal(id)))).toFixed(1);t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')
     var el=document.getElementById('dh-'+id);if(el){el.textContent=d.dhikr[id];t.classList.toggle('full',d.dhikr[id]>=dhGoal(id))}
   }
   else if(a==='dh-snd'){S.dhSound=(S.dhSound===false);persist();render()}
@@ -2210,6 +2216,8 @@ app.addEventListener('click',function(e){
     else{V.del=id}
     render();
   }
+  else if(a==='pn-add'){var pi=t.dataset.p,pv=(document.getElementById('pn-new')||{value:''}).value.trim();if(pv){d=W(V.date);if(!d.pentries[pi])d.pentries[pi]=[];if(d.pentries[pi].length<60){d.pentries[pi].push({t:pv.slice(0,3000),at:Date.now()});persist()}render()}}
+  else if(a==='pn-del'){var dp=t.dataset.p,di=t.dataset.i,dk2='pe'+dp+di;if(V.del===dk2){d=W(V.date);if(di==='o')d.pnote[dp]='';else if(d.pentries[dp])d.pentries[dp].splice(Number(di),1);V.del=null;persist()}else V.del=dk2;render()}
   else if(a==='grat-add'){d=W(V.date);if(d.gratitude.length<20){d.gratitude.push('');persist();render()}}
   else if(a==='mg-open'){V.mg=(V.mg===t.dataset.v)?null:t.dataset.v;V.del=null;render()}
   else if(a==='mg-add'){
