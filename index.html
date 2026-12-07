@@ -2364,8 +2364,7 @@ document.getElementById('mdrawer').addEventListener('click',function(e){
   var b=e.target.closest('[data-a="nav"]');if(b){navTo(b.dataset.t,b.dataset.s,b.dataset.anc);return}
   if(e.target.closest('[data-a="drawer-in"]')){closeDrawer();authOpen('in','settings');return}
   if(e.target.closest('[data-a="drawer-out"]')){
-    closeDrawer();
-    pushNow().then(function(){var tok=AU&&AU.access_token;if(tok)cloudFetch('/auth/v1/logout',{method:'POST'},tok);AU=null;saveAU();lsDel(SYNCK);V.acmsg='Déconnexion faite. Vos données restent sur ce téléphone.';render()});
+    closeDrawer();doLogout('Déconnexion faite. Vos données restent sur ce téléphone.');
   }
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();if(e.key==='Enter'&&e.target&&e.target.id==='lk-in'){var g=document.querySelector('[data-a="lk-go"]');if(g)g.click()}});
@@ -2779,6 +2778,16 @@ function freshToken(){
 var pushT=null,applying=false;
 function schedulePush(){if(!AU||applying||!cloudOn())return;clearTimeout(pushT);pushT=setTimeout(pushNow,2500)}
 function localTs(){return parseInt(lsGet(TSK)||'0',10)||0}
+function doLogout(msg){
+  var a=AU,tok=a&&a.access_token,uid=a&&a.user&&a.user.id,ts=localTs()||Date.now(),snap;
+  try{snap=JSON.stringify({user_id:uid,data:S,updated_at:new Date(ts).toISOString()})}catch(e){snap=null}
+  AU=null;saveAU();lsDel(SYNCK);V.acmsg=msg;V.delacc=0;
+  navTo('today');window.scrollTo(0,0);
+  if(tok){
+    var go=snap&&uid?cloudFetch('/rest/v1/user_data?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:snap},tok):Promise.resolve();
+    Promise.resolve(go).catch(function(){}).then(function(){cloudFetch('/auth/v1/logout',{method:'POST'},tok)});
+  }
+}
 function pushNow(){
   if(!AU)return Promise.resolve(false);
   return freshToken().then(function(tok){if(!tok)return false;
@@ -2942,7 +2951,7 @@ app.addEventListener('click',function(e){
       })});
   }
   else if(a==='ac-out'){
-    pushNow().then(function(){var tok=AU&&AU.access_token;if(tok)cloudFetch('/auth/v1/logout',{method:'POST'},tok);AU=null;saveAU();lsDel(SYNCK);V.acmsg='Déconnexion faite. Tes données restent sur ce téléphone.';render()});
+    doLogout('Déconnexion faite. Vos données restent sur ce téléphone.');
   }
 });
 
