@@ -889,6 +889,12 @@ function header(title){
 function banner(){
   return storageOk?'':'<div class="banner">Votre navigateur ne garde pas les données ici. Allez dans Plus, puis Réglages, et copiez vos données pour ne rien perdre.</div>';
 }
+function whiteDaysCard(){
+  if(V.date!==todayKey())return '';
+  var h=hijri(V.date);if(!h||h.m===9||h.m===12||h.d<11||h.d>12)return '';
+  var n=13-h.d,txt=n===1?'Les jours blancs commencent demain (le 13)':'Les jours blancs commencent dans 2 jours (le 13)';
+  return '<section class="card remind"><h2 style="margin:0 0 6px">'+txt+'</h2><p class="muted" style="margin:0 0 10px">Jeûne conseillé les 13, 14 et 15 du mois. Selon le pays ou la mosquée, le début du mois peut varier d’un jour.</p><button class="btn ghost" data-a="nav" data-t="fast" data-s="" data-anc="jb">Voir les jours blancs</button></section>';
+}
 function fastLine(){
   var f=fastInfo(V.date),d=view(V.date),t=todayKey(),next=fastInfo(addDays(V.date,1)),txt='';
   if(!hijri(V.date)&&!fromKey(V.date).getDay)return '';
@@ -995,6 +1001,7 @@ function viewToday(){
   var d=view(V.date),s=score(V.date),dc=duaCount(V.date),h='';
   h+=banner()+header()+welcomeCard()+remindCard();
   h+='<section class="card score"><div class="ring-wrap">'+ring(s.pct)+'<div class="ring-num" id="scoreNum">'+s.done+'/'+s.total+'</div></div><div><div class="score-title">Ma journée</div><div class="muted" id="scoreMsg">'+scoreText(s.pct)+'</div></div></section>';
+  h+=whiteDaysCard();
   h+=ptCard();
   h+=ramCard();
   var yb=(V.date===todayKey()&&peek(addDays(V.date,-1)))?peek(addDays(V.date,-1)).bilan.better.trim():'';
