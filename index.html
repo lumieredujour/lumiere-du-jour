@@ -918,6 +918,20 @@ function ptNextText(){
   var h=Math.floor(n.mins/60),m=n.mins%60;
   return 'Prochaine prière : '+nm+' à '+ptFmt(n.h)+(n.tomorrow?' (demain)':'')+', dans '+(h>0?h+' h ':'')+m+' min';
 }
+function ptIcs(){
+  var g=ptCfg(),t=todayKey(),pad=function(n){return (n<10?'0':'')+n},L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lumiere du jour//FR','CALSCALE:GREGORIAN'],i,j,ids=['fajr','dhuhr','asr','maghrib','isha'],now=new Date(),st=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+pad(now.getUTCSeconds())+'Z';
+  for(i=0;i<30;i++){
+    var k=addDays(t,i),r=ptDay(k);
+    for(j=0;j<ids.length;j++){
+      var v=ptFix(r[ids[j]],24);if(v!==v)continue;
+      var h=Math.floor(v),m=Math.round((v-h)*60);if(m===60){h+=1;m=0}if(h>=24)continue;
+      var nm='';PT_NAMES.forEach(function(x){if(x[0]===ids[j])nm=x[1]});
+      L.push('BEGIN:VEVENT','UID:'+ids[j]+'-'+k+'@lumieredujour','DTSTAMP:'+st,'DTSTART:'+k.replace(/-/g,'')+'T'+pad(h)+pad(m)+'00','DURATION:PT5M','SUMMARY:Prière du '+nm,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Prière du '+nm,'TRIGGER:PT0M','END:VALARM','END:VEVENT');
+    }
+  }
+  L.push('END:VCALENDAR');
+  return L.join('\r\n');
+}
 function ptCard(){
   var g=ptCfg(),k=V.date,r=ptDay(k),isToday=k===todayKey(),n=isToday?ptNext():null;
   var open=V.ptopen||!S.pt.set;
@@ -926,7 +940,7 @@ function ptCard(){
   h+='<div class="ptgrid">'+PT_NAMES.map(function(x){var on=n&&n.id===x[0]&&!n.tomorrow;return '<div class="ptc'+(on?' on':'')+'"><span>'+x[1]+'</span><b>'+ptFmt(r[x[0]])+'</b></div>'}).join('')+'</div>';
   var anyAdj=['fajr','dhuhr','asr','maghrib','isha'].some(function(id){return S.pt.adj&&S.pt.adj[id]});
   h+='<p class="muted" style="margin:10px 0 0;font-size:13px">'+(anyAdj?'Ajustées selon vos réglages. ':'')+'Heures calculées pour la date affichée. Elles peuvent différer de quelques minutes de celles de votre mosquée : en cas de doute, suivez votre mosquée.</p>';
-  h+='<div style="margin-top:10px"><button class="btn ghost" data-a="pt-open" aria-expanded="'+open+'">'+(S.pt.set?(V.ptopen?'Fermer les réglages':'Changer de ville ou de méthode'):'Choisir ma ville')+'</button></div>';
+  h+='<div style="margin-top:10px"><button class="btn ghost" data-a="pt-open" aria-expanded="'+open+'">'+(S.pt.set?(V.ptopen?'Fermer les réglages':'Changer de ville ou de méthode'):'Choisir ma ville')+'</button></div>'+(S.pt.set?'<details class="hp-q" style="margin-top:10px"><summary>Rappels de prière sur mon téléphone</summary><div><p class="muted" style="margin:0 0 8px;font-size:13px">Une page web ne peut pas sonner quand elle est fermée. Cette astuce ajoute à l’agenda de votre téléphone une alarme à chaque heure de prière, pour les 30 prochains jours. Ouvrez ensuite le fichier avec votre agenda et acceptez l’ajout. Le son est celui de vos notifications. Si vous changez de ville ou d’ajustement, refaites-le.</p><button class="btn ghost" data-a="pt-ics" style="width:100%">Télécharger les rappels (30 jours)</button></div></details>':'');
   if(open){
     h+='<div class="stack" style="margin-top:12px"><label class="sub" for="pt-city" style="margin:0">Ville</label><select id="pt-city" class="field" data-f="ptcity">'+
       PT_CITIES.map(function(c){return '<option value="'+c[0]+'"'+(S.pt.city===c[0]?' selected':'')+'>'+esc(c[1])+'</option>'}).join('')+
@@ -2054,6 +2068,7 @@ app.addEventListener('click',function(e){
   else if(a==='open-notes'){V.tab='more';V.msub='notes';V.del=null;render();window.scrollTo(0,0)}
   else if(a==='pro-prev'){V.proPrev=t.dataset.v;render()}
   else if(a==='rem-later'){V.remHide=true;render()}
+  else if(a==='pt-ics'){try{var b=new Blob([ptIcs()],{type:'text/calendar'}),u=URL.createObjectURL(b),an=document.createElement('a');an.href=u;an.download='rappels-priere.ics';document.body.appendChild(an);an.click();setTimeout(function(){document.body.removeChild(an);URL.revokeObjectURL(u)},1500)}catch(e){}}
   else if(a==='welcome-hide'){try{localStorage.setItem('ldj_welcome_hide','1')}catch(e){}render()}
   else if(a==='qsub'){V.qsub=t.dataset.v==='idx'?'idx':t.dataset.v==='track'?'track':t.dataset.v==='notes'?'notes':'plan';render();window.scrollTo(0,0)}
   else if(a==='qs-read'){var qn=Number(t.dataset.id);if(qn>=1&&qn<=114){qsSet(qn,'r',!qsEntry(qn).r);persist();var sy=window.scrollY;render();window.scrollTo(0,sy)}}
