@@ -2782,21 +2782,29 @@ function checkSession(){
   if(!AU||document.hidden)return;var tok=AU.access_token;
   cloudFetch('/auth/v1/user',{method:'GET'},tok).then(function(r){
     if(!AU||AU.access_token!==tok)return;
-    if(r.status===401||r.status===403){AU=null;saveAU();lsDel(SYNCK);V.acmsg='Vous avez été déconnecté(e).';navTo('today');bye('Vous avez été déconnecté(e).')}
+    if(r.status===401||r.status===403){AU=null;saveAU();lsDel(SYNCK);V.acmsg='Vous avez été déconnecté(e).';navTo('today');AUV.note='';lsDel(SKIPK);authOpen('in','start')}
   });
 }
 document.addEventListener('visibilitychange',function(){if(!document.hidden)checkSession()});
 window.addEventListener('focus',checkSession);
 setInterval(checkSession,30000);
 function bye(m){var d=document.createElement('div');d.textContent=m;d.setAttribute('role','status');d.style.cssText='position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#1F3A2E;color:#F7F1E3;padding:12px 18px;border-radius:14px;font-size:15px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:86vw;text-align:center';document.body.appendChild(d);setTimeout(function(){d.remove()},3000)}
+function wipeLocal(){
+  applying=true;S=defaults();try{localStorage.removeItem(KEY)}catch(e){}lsDel(TSK);lsDel(SYNCK);lsDel(SKIPK);applying=false;
+  applyPalette();render();
+}
 function doLogout(msg){
   var a=AU,tok=a&&a.access_token,uid=a&&a.user&&a.user.id,ts=localTs()||Date.now(),snap;
   try{snap=JSON.stringify({user_id:uid,data:S,updated_at:new Date(ts).toISOString()})}catch(e){snap=null}
-  AU=null;saveAU();lsDel(SYNCK);V.acmsg=msg;V.delacc=0;
-  navTo('today');window.scrollTo(0,0);bye('Vous êtes déconnecté(e).');
+  AU=null;saveAU();lsDel(SYNCK);lsDel(SKIPK);V.acmsg=msg;V.delacc=0;
+  navTo('today');window.scrollTo(0,0);
+  AUV.note='';authOpen('in','start');
   if(tok){
-    var go=snap&&uid?cloudFetch('/rest/v1/user_data?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:snap},tok):Promise.resolve();
-    Promise.resolve(go).catch(function(){}).then(function(){cloudFetch('/auth/v1/logout',{method:'POST'},tok)});
+    var go=snap&&uid?cloudFetch('/rest/v1/user_data?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:snap},tok):Promise.resolve({ok:false});
+    Promise.resolve(go).catch(function(){return {ok:false}}).then(function(r){
+      if(r&&r.ok&&!AU)wipeLocal();
+      cloudFetch('/auth/v1/logout',{method:'POST'},tok);
+    });
   }
 }
 function pushNow(){
