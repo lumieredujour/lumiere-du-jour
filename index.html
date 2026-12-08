@@ -2587,7 +2587,7 @@ app.addEventListener('click',function(e){
   else if(a==='nm-tag'){var q=document.getElementById('nm-q');if(q){q.value=(q.value.trim()===t.dataset.v?'':t.dataset.v);filterNoms()}}
   else if(a==='flip'){t.classList.toggle('flipped');t.setAttribute('aria-pressed',t.classList.contains('flipped')?'true':'false')}
   else if(a==='msub'){V.msub=t.dataset.v;V.del=null;render()}
-  else if(a==='goto'){var gt=t.dataset.t,gs=t.dataset.s;V.tab=gt;V.del=null;if(gt==='more'&&gs)V.msub=gs;else if(gt==='quran'&&gs)V.qsub=gs;else if(gt==='duas'&&gs)V.dsub=gs;else if(gt==='sadaqa'&&gs){V.ssub=gs;V.jar=''}if(gt==='more'&&gs==='cal')calInit();render();window.scrollTo(0,0)}
+  else if(a==='goto'){var gt=t.dataset.t||t.dataset.v,gs=t.dataset.s;V.tab=gt;V.del=null;if(gt==='more'&&gs)V.msub=gs;else if(gt==='quran'&&gs)V.qsub=gs;else if(gt==='duas'&&gs)V.dsub=gs;else if(gt==='sadaqa'&&gs){V.ssub=gs;V.jar=''}if(gt==='more'&&gs==='cal')calInit();render();window.scrollTo(0,0)}
   else if(a==='dtog'){var dk=t.dataset.k;V.dets[dk]=!V.dets[dk];render()}
   else if(a==='nav'){navTo(t.dataset.t,t.dataset.s,t.dataset.anc);if(t.dataset.anc==='prenom-card'){setTimeout(function(){var i=document.getElementById('myname');if(i&&i.focus)i.focus()},50)}}
   else if(a==='gopen'){V.tab='guide';V.gsub=t.dataset.v||'five';V.del=null;render();window.scrollTo(0,0)}
