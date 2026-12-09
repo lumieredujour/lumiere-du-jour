@@ -1755,17 +1755,22 @@ function qPlay(){
 }
 /* ===== Sourates de protection ===== */
 var PROT=[[1,1,0,'Sourate Al-Fatiha','1',['Des compagnons du Prophète ﷺ ont récité Al-Fatiha sur le chef d’une tribu piqué par un scorpion (ou mordu par un serpent). Quand le Prophète ﷺ l’a appris, il a approuvé et demandé comment l’homme avait su que c’était une roqya. Rapporté par Al-Bukhari (n° 5736). Si vous êtes piqué ou mordu, consultez aussi un médecin.']],[2,255,255,'Ayat al-Kursi','Sourate Al-Baqara, 2:255',['Avant de dormir, récitez Ayat al-Kursi en entier : un gardien envoyé par Allah reste auprès de vous pendant la nuit, et Satan ne s’approche pas de vous jusqu’au matin. Rapporté par Al-Bukhari (n° 2311).']],[7,112,115,'Sourate Al-A’raf','7:112-115'],[20,65,69,'Sourate Ta-Ha','20:65-69'],[37,1,10,'Sourate As-Saffat','37:1-10'],[112,1,0,'Sourate Al-Ikhlas','112',['Chaque nuit, en allant au lit, le Prophète ﷺ joignait ses mains, soufflait légèrement dedans en récitant Al-Ikhlas, Al-Falaq et An-Nas, puis les passait sur son corps, en commençant par la tête, le visage et le devant du corps. Il le faisait trois fois. Rapporté par Al-Bukhari (n° 5017).','Dans les deux rak’at de la sunna avant la prière du Fajr, le Prophète ﷺ récitait Al-Kafirun puis Al-Ikhlas. Rapporté par Muslim (n° 726).']],[113,1,0,'Sourate Al-Falaq','113',['Chaque nuit, en allant au lit, le Prophète ﷺ joignait ses mains, soufflait légèrement dedans en récitant Al-Ikhlas, Al-Falaq et An-Nas, puis les passait sur son corps, en commençant par la tête, le visage et le devant du corps. Il le faisait trois fois. Rapporté par Al-Bukhari (n° 5017).']],[114,1,0,'Sourate An-Nas','114',['Chaque nuit, en allant au lit, le Prophète ﷺ joignait ses mains, soufflait légèrement dedans en récitant Al-Ikhlas, Al-Falaq et An-Nas, puis les passait sur son corps, en commençant par la tête, le visage et le devant du corps. Il le faisait trois fois. Rapporté par Al-Bukhari (n° 5017).']],[109,1,0,'Sourate Al-Kafirun','109',['Dans les deux rak’at de la sunna avant la prière du Fajr, le Prophète ﷺ récitait Al-Kafirun puis Al-Ikhlas. Rapporté par Muslim (n° 726).']],[93,1,0,'Sourate Ad-Duha','93'],[36,1,0,'Sourate Ya-Sin','36']];
+var PH=null,PHERR=false;
+function phLoad(){if(PH||PHERR)return;fetch('quran-translit.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j['112'])throw 0;PH=j;if(V.tab==='quran'&&V.qsub==='prot')render()}).catch(function(){PHERR=true})}
+function protPref(k){var key='ldj_p'+k;if(V[key]===undefined){var v='1';try{v=localStorage.getItem(key)||'1'}catch(e){}V[key]=(v!=='0')}return V[key]}
+function phHtml(t){return String(t).replace(/<(\/?)([ubi])>/g,'\u0001$1$2\u0002').replace(/[<>&]/g,function(c){return c==='<'?'&lt;':c==='>'?'&gt;':'&amp;'}).replace(/\u0001(\/?)([ubi])\u0002/g,'<$1$2>')}
 function protBody(x){
   var n=x[0],vs=QV[n],a=x[1],b=x[2]||(vs.length-1),fs=qFs(),bis=(QV[1]&&QV[1][1])||'',h='<div style="--qfs:'+fs+'px">',i;
   if(x[5]&&x[5].length)h+='<div style="border-left:3px solid var(--gold);background:var(--soft);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:15px"><b>Ce que rapporte la Sunna</b>'+x[5].map(function(t){return '<p style="margin:6px 0 0">'+esc(t)+'</p>'}).join('')+'</div>';
-  if(n!==1&&n!==9&&a===1)h+='<p class="qbis" lang="ar" style="font-size:'+(fs+2)+'px">'+esc(bis)+'</p>';
+  if(n!==1&&n!==9&&a===1)h+='<p class="qbis" lang="ar" style="font-size:'+(fs+2)+'px">'+esc(bis)+'</p>'+((PH&&PH['1']&&PH['1'][1]&&protPref('ph'))?'<div class="qf" lang="en" style="text-align:center;font-size:'+Math.round(fs*0.62)+'px;font-style:normal">'+phHtml(PH['1'][1])+'</div>':'');
   for(i=a;i<=b&&i<vs.length;i++){
     var t=vs[i]||'';
     if(i===1&&n!==1&&n!==9&&bis&&t.indexOf(bis)===0)t=t.slice(bis.length).replace(/^\s+/,'');
     if(!t)continue;
-    var fr=(QF&&QF[n]&&QF[n][i])||null,fh='';
-    if(fr&&fr[0])fh='<div class="qf" style="font-size:'+Math.round(fs*0.6)+'px">'+esc(String(fr[0]).replace(/\[\d+\]/g,''))+'</div>';
-    h+='<div class="qw" style="cursor:default"><div class="qv" lang="ar" style="font-size:'+fs+'px">'+esc(t)+'<span class="qn">'+i+'</span></div>'+fh+'</div>';
+    var fr=(QF&&QF[n]&&QF[n][i])||null,fh='',ph=(PH&&PH[n]&&PH[n][i])||'',phh='';
+    if(ph&&protPref('ph'))phh='<div class="qf" lang="en" style="font-size:'+Math.round(fs*0.62)+'px;font-style:normal;letter-spacing:.2px">'+phHtml(ph)+'</div>';
+    if(fr&&fr[0]&&protPref('fr'))fh='<div class="qf" style="font-size:'+Math.round(fs*0.6)+'px">'+esc(String(fr[0]).replace(/\[\d+\]/g,''))+'</div>';
+    h+='<div class="qw" style="cursor:default"><div class="qv" lang="ar" style="font-size:'+fs+'px">'+esc(t)+'<span class="qn">'+i+'</span></div>'+phh+fh+'</div>';
   }
   return h+'</div>';
 }
@@ -1777,12 +1782,15 @@ function viewProt(){
     qLoad(function(){if(V.tab==='quran'&&V.qsub==='prot')render()});
     return h+'<section class="card"><p class="muted">Chargement du texte…</p></section>';
   }
-  h+='<p class="muted" style="margin:0 0 8px">Touchez une sourate pour l’ouvrir : le texte arabe est suivi de sa traduction française. Les références citées viennent de recueils authentiques (Al-Bukhari et Muslim).</p>';
+  phLoad();
+  var pf=protPref('fr'),pp=protPref('ph');
+  h+='<section class="card"><b style="font-family:var(--serif)">Affichage</b><p class="muted" style="margin:4px 0 8px;font-size:14px">Le texte arabe est toujours affiché. Choisissez ce que vous voulez voir en plus.</p><div class="qpl">Traduction française</div><div class="qseg"><button data-a="prot-opt" data-k="fr" data-v="0" aria-pressed="'+(!pf)+'" class="'+(pf?'':'on')+'">Masquée</button><button data-a="prot-opt" data-k="fr" data-v="1" aria-pressed="'+pf+'" class="'+(pf?'on':'')+'">Affichée</button></div><div class="qpl" style="margin-top:8px">Phonétique (pour lire sans l’alphabet arabe)</div><div class="qseg"><button data-a="prot-opt" data-k="ph" data-v="0" aria-pressed="'+(!pp)+'" class="'+(pp?'':'on')+'">Masquée</button><button data-a="prot-opt" data-k="ph" data-v="1" aria-pressed="'+pp+'" class="'+(pp?'on':'')+'">Affichée</button></div>'+(pp?'<p class="muted" style="margin:8px 0 0;font-size:13px">Cette phonétique est écrite à l’anglaise : « u » se lit « ou », « sh » comme « ch ». Elle aide à lire, mais rien ne remplace d’écouter un récitant.</p>':'')+'</section>';
+  h+='<p class="muted" style="margin:0 0 8px">Touchez une sourate pour l’ouvrir. Les références citées viennent de recueils authentiques (Al-Bukhari et Muslim).</p>';
   PROT.forEach(function(x,k){
     var open=V.protOpen===k;
-    h+='<section class="card" style="padding:0"><button class="qrh" style="width:100%;padding:14px 16px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px" data-a="prot-tog" data-k="'+k+'" aria-expanded="'+open+'"><span><b style="font-family:var(--serif);font-size:18px">'+esc(x[3])+'</b><br><span class="muted" style="font-size:14px">'+esc(x[4])+'</span></span><span aria-hidden="true" style="font-size:22px">'+(open?'−':'+')+'</span></button>'+(open?'<div style="padding:0 16px 14px">'+protBody(x)+'<button class="btn ghost" style="width:100%;margin-top:10px" data-a="q-goto" data-s="'+x[0]+'" data-v="'+x[1]+'">Lire dans le Coran, avec mes favoris et notes</button></div>':'')+'</section>';
+    h+='<section class="card" id="prot'+k+'" style="padding:0;scroll-margin-top:72px"><button class="qrh" style="width:100%;padding:14px 16px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px" data-a="prot-tog" data-k="'+k+'" aria-expanded="'+open+'"><span><b style="font-family:var(--serif);font-size:18px">'+esc(x[3])+'</b><br><span class="muted" style="font-size:14px">'+esc(x[4])+'</span></span><span aria-hidden="true" style="font-size:22px">'+(open?'−':'+')+'</span></button>'+(open?'<div style="padding:0 16px 14px">'+protBody(x)+'<button class="btn ghost" style="width:100%;margin-top:10px" data-a="q-goto" data-s="'+x[0]+'" data-v="'+x[1]+'">Lire dans le Coran, avec mes favoris et notes</button></div>':'')+'</section>';
   });
-  h+='<p class="qcr">Texte arabe : Tanzil Project (tanzil.net), version Uthmani, licence Creative Commons BY 3.0, reproduit sans modification. Traduction française : Muhammad Hamidullah.</p>';
+  h+='<p class="qcr">Texte arabe : Tanzil Project (tanzil.net), version Uthmani, licence Creative Commons BY 3.0, reproduit sans modification. Traduction française : Muhammad Hamidullah. Phonétique : Tanzil Project (tanzil.net/trans), usage non commercial, mots reproduits sans modification.</p>';
   return h;
 }
 function viewQuran(){
@@ -3134,7 +3142,8 @@ app.addEventListener('click',function(e){
   else if(a==='task-ics'){S.tasks.forEach(function(x){if(x.id===id){try{var b2=new Blob([taskIcs(x)],{type:'text/calendar'}),u2=URL.createObjectURL(b2),an2=document.createElement('a');an2.href=u2;an2.download='rappel.ics';document.body.appendChild(an2);an2.click();setTimeout(function(){document.body.removeChild(an2);URL.revokeObjectURL(u2)},1500)}catch(e){}}})}
   else if(a==='pt-ics'){try{var b=new Blob([ptIcs()],{type:'text/calendar'}),u=URL.createObjectURL(b),an=document.createElement('a');an.href=u;an.download='rappels-priere.ics';document.body.appendChild(an);an.click();setTimeout(function(){document.body.removeChild(an);URL.revokeObjectURL(u)},1500)}catch(e){}}
   else if(a==='welcome-hide'){try{localStorage.setItem('ldj_welcome_hide','1')}catch(e){}render()}
-  else if(a==='prot-tog'){var pk=Number(t.dataset.k);V.protOpen=V.protOpen===pk?-1:pk;render()}
+  else if(a==='prot-opt'){var ok='ldj_p'+t.dataset.k;V[ok]=(t.dataset.v==='1');try{localStorage.setItem(ok,V[ok]?'1':'0')}catch(e){}render()}
+  else if(a==='prot-tog'){var pk=Number(t.dataset.k);V.protOpen=V.protOpen===pk?-1:pk;render();if(V.protOpen===pk){var pe=document.getElementById('prot'+pk);if(pe&&pe.scrollIntoView)pe.scrollIntoView({block:'start'})}}
   else if(a==='qsub'){V.qsub=t.dataset.v==='idx'?'idx':t.dataset.v==='track'?'track':t.dataset.v==='notes'?'notes':'plan';render();window.scrollTo(0,0)}
   else if(a==='qs-read'){var qn=Number(t.dataset.id);if(qn>=1&&qn<=114){qsSet(qn,'r',!qsEntry(qn).r);persist();var sy=window.scrollY;render();window.scrollTo(0,sy)}}
   else if(a==='qs-go'){var gn=Number(t.dataset.id);if(gn>=1&&gn<=114){if(S.quran.cur.s!==gn){qsLoad(gn);V.qdraft=''}persist();render();window.scrollTo(0,0)}}
