@@ -1858,6 +1858,15 @@ function viewProjets(){
   V.pmsg='';
   return h;
 }
+function viewPriere(){
+  var d=view(V.date),h=banner()+plain('Mes prières','Les horaires, vos cinq prières, ce que vous ressentez et confiez à Allah, les prières en plus et le guide.');
+  h+=ptCard();
+  h+='<section class="card"><h2>Mes prières du jour</h2><div class="prayers">'+PRAYERS.map(function(p){var on=!!d.prayers[p[0]];return '<button class="pray'+(on?' on':'')+'" data-a="pray" data-id="'+p[0]+'" aria-pressed="'+on+'"><span class="dot"></span><span>'+p[1]+'</span></button>'}).join('')+'</div></section>';
+  h+=ressentiCard(d);
+  h+='<section class="card"><h2>Guide de la prière</h2>'+guideChips()+'</section>';
+  h+='<section class="card"><h2>Prières en plus</h2>'+rawatibHtml(d)+'<div class="chips" style="margin-top:8px">'+SUNNA.concat(S.extraPrayers.map(function(x){return [x.id,x.name]})).map(function(p){var on=!!d.sunna[p[0]];return '<button class="chip'+(on?' on':'')+'" data-a="sunna" data-id="'+p[0]+'" aria-pressed="'+on+'">'+p[1]+'</button>'}).join('')+'</div>'+mgrHtml('prayer',false,'Nom de la prière')+'</section>';
+  return h;
+}
 function viewSadaqa(){if(V.ssub==='proj')V.ssub='mine';return V.ssub==='jar'?viewSadaqaJar():viewSadaqaMine()}
 
 function viewNotes(){
@@ -2511,7 +2520,7 @@ function celCheck(){
   if(now.day&&!p.day)return celebrate('Journée complète !','Félicitations, vous avez tout accompli aujourd’hui.');
 }
 function render(){
-  var v={today:viewToday,quran:viewQuran,duas:viewDuas,fast:viewFast,sadaqa:viewSadaqa,proj:viewProjets,more:viewMore,guide:viewGuide,moi:viewMoi}[V.tab]();
+  var v={today:viewToday,quran:viewQuran,duas:viewDuas,fast:viewFast,sadaqa:viewSadaqa,proj:viewProjets,pri:viewPriere,more:viewMore,guide:viewGuide,moi:viewMoi}[V.tab]();
   var ht=(V.tab==='quran'&&V.qsub==='read')?'':howtoHtml();
   if(ht){var i=v.indexOf('</header>');v=i>=0?v.slice(0,i+9)+ht+v.slice(i+9):ht+v}
   app.innerHTML=v;
@@ -2536,7 +2545,7 @@ var MENU=[
  ['Moi'],
  ['Moi (mon espace)','user','moi','hub'],['Écrire à Allah','pen','moi','ecrire'],['Quand je suis indisposée','flower','guide','women'],['Mes invocations','star2','duas','mine'],
  ['Prière'],
- ['Guide de la prière','compass','guide','five'],
+ ['Mes prières et horaires','clock','pri'],['Guide de la prière','compass','guide','five'],
  ['Autrice'],
  ['Mes livres et podcasts','book','more','univers'],
  ['Organisation'],
