@@ -690,7 +690,7 @@ function normState(o){
   var dhHide=(Array.isArray(o.dhHide)?o.dhHide:[]).filter(function(x){return x==='sub'||x==='hamd'||x==='akbar'});
   var dhikrs=(Array.isArray(o.dhikrs)?o.dhikrs:[]).filter(function(c){return c&&c.id&&c.name}).map(function(c){var g=parseInt(c.goal,10);if(!(g>=1))g=33;if(g>100000)g=100000;return {id:String(c.id),name:String(c.name).slice(0,60),goal:g}});
   var simple=function(a,n){return (Array.isArray(a)?a:[]).filter(function(c){return c&&c.id&&c.name}).map(function(c){return {id:String(c.id),name:String(c.name).slice(0,n)}})};
-  var extraPrayers=simple(o.extraPrayers,60),ramItems=simple(o.ramItems,100);
+  var extraPrayers=simple(o.extraPrayers,60),ramItems=simple(o.ramItems,100),pmemo=simple(o.pmemo,400).slice(0,40);
   var pt0=o.pt&&typeof o.pt==='object'?o.pt:{},lat=parseFloat(pt0.lat),lon=parseFloat(pt0.lon);
   var cityIds=PT_CITIES.map(function(c){return c[0]}).concat(['custom']);
   var pt={set:!!pt0.set,city:cityIds.indexOf(pt0.city)>=0?pt0.city:'paris',name:String(pt0.name||'').slice(0,60),lat:(lat>=-90&&lat<=90)?lat:48.8566,lon:(lon>=-180&&lon<=180)?lon:2.3522,method:PT_METHODS[pt0.method]?pt0.method:'',asr:pt0.asr==='hanafi'?'hanafi':'std',tz:(function(){var z=String(pt0.tz||'');if(!z||z.length>60)return '';try{new Intl.DateTimeFormat('en',{timeZone:z});return z}catch(e){return ''}})(),adj:(function(){var a={},z=pt0.adj&&typeof pt0.adj==='object'?pt0.adj:{};['fajr','dhuhr','asr','maghrib','isha'].forEach(function(id){var v=parseInt(z[id],10);a[id]=(v>=-30&&v<=30)?v:0});return a})()};
@@ -717,9 +717,9 @@ function normState(o){
   var df=(Array.isArray(o.depf)?o.depf:[]).filter(function(e){return e&&e.id&&KEYRE.test(e.date)}).slice(0,3000).map(function(e){return {id:String(e.id).slice(0,40),date:e.date,amt:nAmt(e.amt),cat:['livre','cours','pelerinage','autre'].indexOf(e.cat)>=0?e.cat:'autre',note:typeof e.note==='string'?e.note.slice(0,80):''}});
   var lv=(Array.isArray(o.livres)?o.livres:[]).filter(function(e){return e&&e.id&&typeof e.title==='string'&&e.title.trim()}).slice(0,2000).map(function(e){return {id:String(e.id).slice(0,40),title:e.title.slice(0,100),date:KEYRE.test(e.date)?e.date:'',note:typeof e.note==='string'?e.note.slice(0,200):''}});
   var sg=parseFloat(o.sadaqaGoal);if(!(sg>=0))sg=0;if(sg>100000)sg=100000;
-  return {name:typeof o.name==='string'?o.name.slice(0,30):'',habits:habits,days:days,hijriOffset:off,qadaTotal:q,carnet:carnet,customDuas:cdu,quran:{start:KEYRE.test(qs.start)?qs.start:'',days:qd,log:qlog,cur:qcur,sr:qsr,fav:qfav,vn:qvn,hl:qhl},sadaqa:sad,sadaqaGoal:sg,projets:pr,depf:df,livres:lv,duaOff:duaOff,notes:notes,tasks:tasks,palette:palette,mode:mode,paletteSet:!!(o.paletteSet&&['creme','noir','rose','lilas','marine'].indexOf(o.palette)>=0),dhikrs:dhikrs,dhHide:dhHide,dhOrder:dhOrder,dhSound:o.dhSound===false?false:true,extraPrayers:extraPrayers,ramItems:ramItems,pt:pt};
+  return {name:typeof o.name==='string'?o.name.slice(0,30):'',habits:habits,days:days,hijriOffset:off,qadaTotal:q,carnet:carnet,customDuas:cdu,quran:{start:KEYRE.test(qs.start)?qs.start:'',days:qd,log:qlog,cur:qcur,sr:qsr,fav:qfav,vn:qvn,hl:qhl},sadaqa:sad,sadaqaGoal:sg,projets:pr,depf:df,livres:lv,duaOff:duaOff,notes:notes,tasks:tasks,palette:palette,mode:mode,paletteSet:!!(o.paletteSet&&['creme','noir','rose','lilas','marine'].indexOf(o.palette)>=0),dhikrs:dhikrs,dhHide:dhHide,dhOrder:dhOrder,dhSound:o.dhSound===false?false:true,extraPrayers:extraPrayers,pmemo:pmemo,ramItems:ramItems,pt:pt};
 }
-function defaults(){return {name:'',habits:[{id:'h1',name:'Dhikr du matin'},{id:'h2',name:'Lecture du Coran'},{id:'h3',name:'Boire 8 verres d’eau'}],days:{},hijriOffset:0,qadaTotal:0,carnet:[],customDuas:[],quran:{start:'',days:30,log:{},cur:{s:0,v:'',p:''},sr:{},fav:{},vn:{},hl:{}},sadaqa:[],sadaqaGoal:0,projets:[],depf:[],livres:[],duaOff:{},notes:[],tasks:[],palette:'creme',mode:'auto',paletteSet:false,dhikrs:[],extraPrayers:[],ramItems:[],pt:{set:false,city:'paris',name:'',lat:48.8566,lon:2.3522,method:'',asr:'std',adj:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0}}}}
+function defaults(){return {name:'',pmemo:[],habits:[{id:'h1',name:'Dhikr du matin'},{id:'h2',name:'Lecture du Coran'},{id:'h3',name:'Boire 8 verres d’eau'}],days:{},hijriOffset:0,qadaTotal:0,carnet:[],customDuas:[],quran:{start:'',days:30,log:{},cur:{s:0,v:'',p:''},sr:{},fav:{},vn:{},hl:{}},sadaqa:[],sadaqaGoal:0,projets:[],depf:[],livres:[],duaOff:{},notes:[],tasks:[],palette:'creme',mode:'auto',paletteSet:false,dhikrs:[],extraPrayers:[],ramItems:[],pt:{set:false,city:'paris',name:'',lat:48.8566,lon:2.3522,method:'',asr:'std',adj:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0}}}}
 function load(){try{var r=localStorage.getItem(KEY);if(r)return normState(JSON.parse(r))}catch(e){storageOk=false}return null}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem('ldj_ts',String(Date.now()))}catch(e){storageOk=false}schedulePush()}
 
@@ -1069,6 +1069,7 @@ function viewToday(){
   h+='<section class="card"><h2>Mes prières</h2><div class="prayers">'+PRAYERS.map(function(p){var on=!!d.prayers[p[0]];return '<button class="pray'+(on?' on':'')+'" data-a="pray" data-id="'+p[0]+'" aria-pressed="'+on+'"><span class="dot"></span><span>'+p[1]+'</span></button>'}).join('')+'</div>'+
     '<button class="link" data-a="dtog" data-k="pp" aria-expanded="'+(!!V.dets.pp)+'">'+(V.dets.pp?'Masquer les prières en plus et le guide':'Prières en plus, guide et suivi')+'</button>'+(!V.dets.pp?'</section>':
     guideChips()+rawatibHtml(d)+'<div class="sub">Prières en plus</div><div class="chips" style="margin-top:0">'+SUNNA.concat(S.extraPrayers.map(function(x){return [x.id,x.name]})).map(function(p){var on=!!d.sunna[p[0]];return '<button class="chip'+(on?' on':'')+'" data-a="sunna" data-id="'+p[0]+'" aria-pressed="'+on+'">'+p[1]+'</button>'}).join('')+'</div>'+mgrHtml('prayer',false,'Nom de la prière')+'</section>');
+  h+=pmemoCard(true);
   h+='<section class="card"><button class="btn ghost" style="width:100%" data-a="dtog" data-k="feel" aria-expanded="'+(!!V.dets.feel)+'">'+(V.dets.feel?'Masquer : autour de ma prière':'Autour de ma prière : mes invocations')+'</button></section>';
   if(V.dets.feel)h+=feelCard(d);
   h+='<section class="card"><h2>Aller plus loin</h2><div class="chips" style="margin:0"><button class="chip" data-a="nav" data-t="moi" data-s="ecrire">Écrire à Allah</button><button class="chip" data-a="nav" data-t="moi" data-s="dhikr">Dhikr</button><button class="chip" data-a="nav" data-t="moi" data-s="habits">Mes habitudes</button><button class="chip" data-a="nav" data-t="moi" data-s="taches">Mes tâches</button><button class="chip" data-a="nav" data-t="moi" data-s="hub">Moi</button></div></section>';
@@ -1859,10 +1860,10 @@ function viewProjets(){
   return h;
 }
 function viewPriere(){
-  var d=view(V.date),h=banner()+plain('Mes prières','Les horaires, vos cinq prières, ce que vous ressentez et confiez à Allah, les prières en plus et le guide.');
-  h+=ptCard();
+  var d=view(V.date),h=banner()+header('Mes prières');
+  h+=(V.date===todayKey()?ptCard():'<p class="muted" style="margin:0 0 10px">Vous regardez un jour passé : vous voyez ce que vous aviez noté ce jour-là. Touchez › pour revenir à aujourd’hui.</p>');
   h+='<section class="card"><h2>Mes prières du jour</h2><div class="prayers">'+PRAYERS.map(function(p){var on=!!d.prayers[p[0]];return '<button class="pray'+(on?' on':'')+'" data-a="pray" data-id="'+p[0]+'" aria-pressed="'+on+'"><span class="dot"></span><span>'+p[1]+'</span></button>'}).join('')+'</div></section>';
-  h+=ressentiCard(d);
+  h+=ressentiCard(d)+pmemoCard(false);
   h+='<section class="card"><h2>Guide de la prière</h2>'+guideChips()+'</section>';
   h+='<section class="card"><h2>Prières en plus</h2>'+rawatibHtml(d)+'<div class="chips" style="margin-top:8px">'+SUNNA.concat(S.extraPrayers.map(function(x){return [x.id,x.name]})).map(function(p){var on=!!d.sunna[p[0]];return '<button class="chip'+(on?' on':'')+'" data-a="sunna" data-id="'+p[0]+'" aria-pressed="'+on+'">'+p[1]+'</button>'}).join('')+'</div>'+mgrHtml('prayer',false,'Nom de la prière')+'</section>';
   return h;
@@ -1926,11 +1927,25 @@ function feelCard(d){
   var sel=pnSel(d),nm='';PRAYERS.forEach(function(p){if(p[0]===sel)nm=p[1]});
   return '<section class="card"><h2>Autour de ma prière</h2><p class="muted" style="margin:0 0 10px">Choisissez votre prière, puis cochez les invocations que vous avez dites.</p>'+pnChips(d,sel)+prayerDuas(d,sel,nm)+'</section>';
 }
+var FEELTIP={
+'Paix':['Qu’est-ce qui t’a apporté cette paix ?','Remercie Allah avec des mots simples, et demande-Lui qu’elle reste dans ton cœur après la prière.'],
+'Gratitude':['De quoi veux-tu Le remercier ?','Dis « Alhamdulillah », puis nomme tout bas une chose pour laquelle tu es reconnaissante aujourd’hui.'],
+'Émotion':['Qu’est-ce qui t’a touchée ?','Laisse venir ce que tu ressens, sans te retenir. Tu peux parler à Allah avec tes mots, dans ta langue, comme à Quelqu’un qui t’écoute.'],
+'Espoir':['Qu’est-ce que tu espères ?','Garde toujours l’espoir. Allah dit dans le Coran de ne pas désespérer de Sa miséricorde (sourate Az-Zumar, 53). Tu peux dire : « Ya Allah, j’espère en Ta miséricorde. »'],
+'Distraction':['À quoi pensais-tu pendant ta prière ?','Ça arrive à tout le monde, ne te gronde pas. Reviens doucement à ce que tu récites. À la prochaine prière, essaie de te préparer : éloigne ton téléphone, prends ton temps pour l’ablution et pense à Qui tu vas parler.'],
+'Lourdeur':['Qu’est-ce qui te pèse en ce moment ?','Dis-le simplement à Allah, avec tes mots. Pose-toi deux questions : qu’est-ce qui me pèse ? Qu’est-ce que je peux Lui confier maintenant ? Tu peux dire : « Ya Allah, soulage mon cœur. » Écris-le ci-dessous si tu veux.']
+};
+function feelTip(f){var x=FEELTIP[f];return x?'<div class="howto" style="margin:10px 0 0"><b>'+esc(f)+' : '+x[0]+'</b><p>'+esc(x[1])+'</p></div>':''}
+function pmemoCard(home){
+  var L=S.pmemo||[];
+  if(home){if(!L.length)return '';return '<section class="card"><h2>À dire à Allah pendant ma prière</h2><div class="stack">'+L.map(function(x){return '<div class="fr" dir="auto" style="white-space:pre-wrap">'+esc(x.name)+'</div>'}).join('')+'</div><button class="link" data-a="nav" data-t="pri">Modifier ma liste</button></section>'}
+  return '<section class="card"><h2>Ce que je dois dire à Allah pendant ma prière</h2><p class="muted" style="margin:0 0 10px">Écrivez ici ce que vous ne voulez pas oublier de Lui dire. Cette liste s’affiche aussi sur l’Accueil, jusqu’à ce que vous la retiriez.</p>'+(L.length?'<div class="stack">'+L.map(function(x){return '<div class="ent" style="align-items:flex-start"><span dir="auto" style="white-space:pre-wrap;flex:1">'+esc(x.name)+'</span><button class="del" data-a="pm-del" data-id="'+esc(x.id)+'" aria-label="Retirer cette ligne">×</button></div>'}).join('')+'</div>':'')+'<textarea id="pm-new" dir="auto" class="field" style="margin-top:10px;min-height:70px" maxlength="400" placeholder="Par exemple : demander pardon, remercier pour…, demander de l’aide pour…" aria-label="Ce que je veux dire à Allah"></textarea><button class="btn" style="width:100%;margin-top:8px" data-a="pm-add">Ajouter</button></section>';
+}
 function ressentiCard(d){
   var sel=pnSel(d),nm='';PRAYERS.forEach(function(p){if(p[0]===sel)nm=p[1]});
   return '<section class="card"><h2>Ce que je ressens après ma prière</h2><p class="muted" style="margin:0 0 10px">Choisissez votre prière, puis écrivez ce que vous ressentez et ce que vous confiez à Allah.</p>'+pnChips(d,sel)+
     '<div class="sub">Après '+esc(nm)+'</div><div class="chips" style="margin-top:0">'+
-    FEELS.map(function(x){var on=d.pfeel[sel]===x;return '<button class="chip'+(on?' on':'')+'" data-a="pfeel" data-p="'+sel+'" data-v="'+esc(x)+'" aria-pressed="'+on+'">'+x+'</button>'}).join('')+'</div>'+
+    FEELS.map(function(x){var on=d.pfeel[sel]===x;return '<button class="chip'+(on?' on':'')+'" data-a="pfeel" data-p="'+sel+'" data-v="'+esc(x)+'" aria-pressed="'+on+'">'+x+'</button>'}).join('')+'</div>'+feelTip(d.pfeel[sel])+
     pnList(d,sel)+'<textarea id="pn-new" dir="auto" class="field" style="margin-top:10px;min-height:80px" maxlength="3000" placeholder="Ce que je ressens, ce que je dis à Allah…" aria-label="Ce que je confie à Allah"></textarea><button class="btn" style="width:100%;margin-top:8px" data-a="pn-add" data-p="'+sel+'">Ajouter</button><p class="muted" style="margin:6px 0 0;font-size:13px">Vous pouvez ajouter autant de lignes que vous voulez, une par une.</p></section>';
 }
 function dueList(){
@@ -2693,6 +2708,8 @@ app.addEventListener('click',function(e){
   else if(a==='ec-save'){var si=Number(t.dataset.i),sv=(document.getElementById('ec-ed')||{value:''}).value.trim();d=W(V.date);if(sv&&d.ecrits[si]){d.ecrits[si].t=sv.slice(0,5000);persist()}V.ecedit=undefined;render()}
   else if(a==='jr-open'){var jk=t.dataset.d;if(KEYRE.test(jk)){V.date=jk;V.moi='ecrire';V.tab='moi';V.ecedit=undefined;V.del=null;render();window.scrollTo(0,0)}}
   else if(a==='ec-del'){var ei=Number(t.dataset.i),ek='ec'+ei;if(V.del===ek){d=W(V.date);d.ecrits.splice(ei,1);V.del=null;persist()}else V.del=ek;render()}
+  else if(a==='pm-add'){var pmv=(document.getElementById('pm-new')||{value:''}).value.trim();if(pmv&&S.pmemo.length<40){S.pmemo.push({id:uid('m'),name:pmv.slice(0,400)});persist()}render()}
+  else if(a==='pm-del'){S.pmemo=S.pmemo.filter(function(x){return x.id!==t.dataset.id});persist();render()}
   else if(a==='pn-add'){var pi=t.dataset.p,pv=(document.getElementById('pn-new')||{value:''}).value.trim();if(pv){d=W(V.date);if(!d.pentries[pi])d.pentries[pi]=[];if(d.pentries[pi].length<60){d.pentries[pi].push({t:pv.slice(0,3000),at:Date.now()});persist()}render()}}
   else if(a==='pn-del'){var dp=t.dataset.p,di=t.dataset.i,dk2='pe'+dp+di;if(V.del===dk2){d=W(V.date);if(di==='o')d.pnote[dp]='';else if(d.pentries[dp])d.pentries[dp].splice(Number(di),1);V.del=null;persist()}else V.del=dk2;render()}
   else if(a==='grat-add'){d=W(V.date);if(d.gratitude.length<20){d.gratitude.push('');persist();render()}}
