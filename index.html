@@ -159,7 +159,7 @@ textarea.field{min-height:88px;resize:vertical}
 .dhikr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tasbih{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px;border-radius:14px;border:1px solid var(--line);background:var(--bg);user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .tasbih:active{transform:scale(.97)}
-.dhw{position:relative}.dhw .tasbih{width:100%}.dh-top{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--gold-ink);font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center}
+.dhw{position:relative}.dhw .tasbih{width:100%}.dh-rz{position:absolute;top:5px;left:5px;min-width:30px;height:30px;padding:0 6px;border-radius:15px;border:1px solid var(--line);background:var(--surface);color:var(--gold-ink);font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center}.dh-rz.sure{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.dh-top{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--gold-ink);font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center}
 .why-src{margin:8px 0 0!important;font-size:13px;color:var(--muted)}.snd-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:10px 12px;background:var(--soft);border-radius:12px;font-size:14px;line-height:1.35}.tgl{flex:none;width:52px;height:30px;border-radius:15px;border:1px solid var(--line);background:#cfc7b2;position:relative;padding:0;cursor:pointer;transition:background .2s}.tgl i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}.tgl.on{background:var(--accent)}.tgl.on i{left:25px}.dh-rst{display:flex;flex-direction:column;gap:6px;margin-top:12px}.dh-rst small{font-size:13px}.tsp{display:block;width:100%;height:100%}.tsp.go{animation:tspin .55s cubic-bezier(.3,.7,.3,1)}@keyframes tspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}.tr-g{transform-origin:32px 32px;transition:transform .35s ease}.tr-d{fill:var(--gold-ink)}.tasbih.full .tr-d{fill:var(--accent)}.tring{position:relative;width:72px;height:72px;margin-bottom:6px}.tring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}.tr-bg{fill:none;stroke:var(--line);stroke-width:3}.tr-p{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:169.65;transition:stroke-dashoffset .35s ease,stroke .3s}.tring .t-n{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:25px;font-weight:600;color:var(--ink)}.tasbih.pop .tring{animation:tpop .38s ease-out}@keyframes tpop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}.tasbih.full .tr-p{stroke:var(--accent)}@media (prefers-reduced-motion:reduce){.tasbih.pop .tring{animation:none}.tr-p{transition:none}.tsp.go{animation:none}.tr-g{transition:none}}
 .tasbih.full{background:var(--soft);border-color:var(--accent)}
 .t-name{font-size:13px;font-weight:600;text-align:center;line-height:1.2}
@@ -682,10 +682,10 @@ function normDay(d){
     pfeel:d.pfeel&&typeof d.pfeel==='object'?d.pfeel:{},
     pnote:d.pnote&&typeof d.pnote==='object'?d.pnote:{},
     mood:['bien','joie','paix','gratitude','fatigue','tristesse','inquietude','colere'].indexOf(d.mood)>=0?d.mood:'',
-    mnote:(function(){var o={},src=d.mnote&&typeof d.mnote==='object'?d.mnote:{};['why','react','help','thanks'].forEach(function(k){if(typeof src[k]==='string')o[k]=src[k].slice(0,3000)});return o})(),
-    reform:(function(){var o={},src=d.reform&&typeof d.reform==='object'?d.reform:{};['good','step'].forEach(function(k){if(typeof src[k]==='string')o[k]=src[k].slice(0,3000)});return o})(),
-    ecrits:(Array.isArray(d.ecrits)?d.ecrits:[]).filter(function(e){return e&&typeof e.t==='string'&&e.t.trim()}).slice(0,100).map(function(e){return {t:e.t.slice(0,5000),at:Number(e.at)||0}}),
-    pentries:(function(){var o={},src=d.pentries&&typeof d.pentries==='object'?d.pentries:{};['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){if(Array.isArray(src[k]))o[k]=src[k].filter(function(e){return e&&typeof e.t==='string'&&e.t.trim()}).slice(0,60).map(function(e){return {t:e.t.slice(0,3000),at:Number(e.at)||0}})});return o})(),
+    mnote:(function(){var o={},src=d.mnote&&typeof d.mnote==='object'?d.mnote:{};['why','react','help','thanks'].forEach(function(k){if(typeof src[k]==='string')o[k]=src[k].slice(0,1e6)});return o})(),
+    reform:(function(){var o={},src=d.reform&&typeof d.reform==='object'?d.reform:{};['good','step'].forEach(function(k){if(typeof src[k]==='string')o[k]=src[k].slice(0,1e6)});return o})(),
+    ecrits:(Array.isArray(d.ecrits)?d.ecrits:[]).filter(function(e){return e&&typeof e.t==='string'&&e.t.trim()}).slice(0,10000).map(function(e){return {t:e.t.slice(0,1e6),at:Number(e.at)||0}}),
+    pentries:(function(){var o={},src=d.pentries&&typeof d.pentries==='object'?d.pentries:{};['fajr','dhuhr','asr','maghrib','isha'].forEach(function(k){if(Array.isArray(src[k]))o[k]=src[k].filter(function(e){return e&&typeof e.t==='string'&&e.t.trim()}).slice(0,1000).map(function(e){return {t:e.t.slice(0,1e6),at:Number(e.at)||0}})});return o})(),
     fast:['sunna','ramadan','qada','missed'].indexOf(d.fast)>=0?d.fast:'',
     fastWhy:['regles','maladie','voyage','autre'].indexOf(d.fastWhy)>=0?d.fastWhy:'',
     dhikr:Object.assign({sub:0,hamd:0,akbar:0},d.dhikr&&typeof d.dhikr==='object'?d.dhikr:{}),
@@ -695,26 +695,26 @@ function normDay(d){
 }
 function normState(o){
   o=o&&typeof o==='object'?o:{};
-  var habits=(Array.isArray(o.habits)?o.habits:[]).filter(function(h){return h&&h.id&&h.name}).map(function(h){return {id:String(h.id),name:String(h.name).slice(0,100)}});
+  var habits=(Array.isArray(o.habits)?o.habits:[]).filter(function(h){return h&&h.id&&h.name}).map(function(h){return {id:String(h.id),name:String(h.name).slice(0,1e6)}});
   var days={};
   if(o.days&&typeof o.days==='object'){Object.keys(o.days).forEach(function(k){if(KEYRE.test(k))days[k]=normDay(o.days[k])})}
   var off=parseInt(o.hijriOffset,10);if([-1,0,1].indexOf(off)<0)off=0;
   var q=parseInt(o.qadaTotal,10);if(!(q>=0))q=0;if(q>99)q=99;
-  var carnet=(Array.isArray(o.carnet)?o.carnet:[]).filter(function(c){return c&&c.id&&c.text}).map(function(c){return {id:String(c.id),text:String(c.text).slice(0,2000),date:KEYRE.test(c.date)?c.date:todayKey(),answered:!!c.answered}});
-  var cdu=(Array.isArray(o.customDuas)?o.customDuas:[]).filter(function(c){return c&&c.id&&c.title}).map(function(c){return {id:String(c.id),title:String(c.title).slice(0,200),text:String(c.text||'').slice(0,20000),when:['any','both','friday','prayer'].indexOf(c.when)>=0?c.when:'any'}});
+  var carnet=(Array.isArray(o.carnet)?o.carnet:[]).filter(function(c){return c&&c.id&&c.text}).map(function(c){return {id:String(c.id),text:String(c.text).slice(0,1e6),date:KEYRE.test(c.date)?c.date:todayKey(),answered:!!c.answered}});
+  var cdu=(Array.isArray(o.customDuas)?o.customDuas:[]).filter(function(c){return c&&c.id&&c.title}).map(function(c){return {id:String(c.id),title:String(c.title).slice(0,1e6),text:String(c.text||'').slice(0,1e6),when:['any','both','friday','prayer'].indexOf(c.when)>=0?c.when:'any'}});
   var duaOff={};if(o.duaOff&&typeof o.duaOff==='object'){Object.keys(o.duaOff).forEach(function(k){if(o.duaOff[k])duaOff[k]=true})}
-  var notes=(Array.isArray(o.notes)?o.notes:[]).filter(function(c){return c&&c.id}).map(function(c){return {id:String(c.id),title:String(c.title||'').slice(0,200),text:String(c.text||'').slice(0,20000),date:KEYRE.test(c.date)?c.date:todayKey()}});
-  var tasks=(Array.isArray(o.tasks)?o.tasks:[]).filter(function(t){return t&&t.id&&t.text&&KEYRE.test(t.date)}).map(function(t){return {id:String(t.id),date:t.date,text:String(t.text).slice(0,1000),done:!!t.done}});
+  var notes=(Array.isArray(o.notes)?o.notes:[]).filter(function(c){return c&&c.id}).map(function(c){return {id:String(c.id),title:String(c.title||'').slice(0,1e6),text:String(c.text||'').slice(0,1e6),date:KEYRE.test(c.date)?c.date:todayKey()}});
+  var tasks=(Array.isArray(o.tasks)?o.tasks:[]).filter(function(t){return t&&t.id&&t.text&&KEYRE.test(t.date)}).map(function(t){return {id:String(t.id),date:t.date,text:String(t.text).slice(0,1e6),done:!!t.done,time:/^([01]\d|2[0-3]):[0-5]\d$/.test(t.time||'')?t.time:''}});
   var mode=['auto','light','dark'].indexOf(o.mode)>=0?o.mode:'auto';
   var palette=(o.paletteSet&&['creme','noir','rose','lilas','marine'].indexOf(o.palette)>=0)?o.palette:'creme';
   var dhOrder=(Array.isArray(o.dhOrder)?o.dhOrder:[]).filter(function(x){return typeof x==='string'&&x.length<=40}).slice(0,100);
   var dhHide=(Array.isArray(o.dhHide)?o.dhHide:[]).filter(function(x){return ['lila','sbhd','sub','hamd','akbar','istig'].indexOf(x)>=0});
-  var dhikrs=(Array.isArray(o.dhikrs)?o.dhikrs:[]).filter(function(c){return c&&c.id&&c.name}).map(function(c){var g=parseInt(c.goal,10);if(!(g>=1))g=33;if(g>100000)g=100000;return {id:String(c.id),name:String(c.name).slice(0,60),goal:g}});
+  var dhikrs=(Array.isArray(o.dhikrs)?o.dhikrs:[]).filter(function(c){return c&&c.id&&c.name}).map(function(c){var g=parseInt(c.goal,10);if(!(g>=1))g=33;if(g>100000)g=100000;return {id:String(c.id),name:String(c.name).slice(0,1e6),goal:g}});
   var simple=function(a,n){return (Array.isArray(a)?a:[]).filter(function(c){return c&&c.id&&c.name}).map(function(c){return {id:String(c.id),name:String(c.name).slice(0,n)}})};
-  var extraPrayers=simple(o.extraPrayers,60),ramItems=simple(o.ramItems,100),pmemo=simple(o.pmemo,400).slice(0,40);
+  var extraPrayers=simple(o.extraPrayers,1e6),ramItems=simple(o.ramItems,1e6),pmemo=simple(o.pmemo,1e6).slice(0,1000);
   var pt0=o.pt&&typeof o.pt==='object'?o.pt:{},lat=parseFloat(pt0.lat),lon=parseFloat(pt0.lon);
   var cityIds=PT_CITIES.map(function(c){return c[0]}).concat(['custom']);
-  var pt={set:!!pt0.set,city:cityIds.indexOf(pt0.city)>=0?pt0.city:'paris',name:String(pt0.name||'').slice(0,60),lat:(lat>=-90&&lat<=90)?lat:48.8566,lon:(lon>=-180&&lon<=180)?lon:2.3522,method:PT_METHODS[pt0.method]?pt0.method:'',asr:pt0.asr==='hanafi'?'hanafi':'std',tz:(function(){var z=String(pt0.tz||'');if(!z||z.length>60)return '';try{new Intl.DateTimeFormat('en',{timeZone:z});return z}catch(e){return ''}})(),adj:(function(){var a={},z=pt0.adj&&typeof pt0.adj==='object'?pt0.adj:{};['fajr','dhuhr','asr','maghrib','isha'].forEach(function(id){var v=parseInt(z[id],10);a[id]=(v>=-30&&v<=30)?v:0});return a})()};
+  var pt={set:!!pt0.set,city:cityIds.indexOf(pt0.city)>=0?pt0.city:'paris',name:String(pt0.name||'').slice(0,1e6),lat:(lat>=-90&&lat<=90)?lat:48.8566,lon:(lon>=-180&&lon<=180)?lon:2.3522,method:PT_METHODS[pt0.method]?pt0.method:'',asr:pt0.asr==='hanafi'?'hanafi':'std',tz:(function(){var z=String(pt0.tz||'');if(!z||z.length>60)return '';try{new Intl.DateTimeFormat('en',{timeZone:z});return z}catch(e){return ''}})(),adj:(function(){var a={},z=pt0.adj&&typeof pt0.adj==='object'?pt0.adj:{};['fajr','dhuhr','asr','maghrib','isha'].forEach(function(id){var v=parseInt(z[id],10);a[id]=(v>=-30&&v<=30)?v:0});return a})()};
   var qs=o.quran&&typeof o.quran==='object'?o.quran:{};
   var qd=parseInt(qs.days,10);if(!(qd>=1))qd=30;if(qd>604)qd=604;
   var qlog={};
@@ -724,19 +724,19 @@ function normState(o){
   var qsr={};
   if(qs.sr&&typeof qs.sr==='object'){Object.keys(qs.sr).forEach(function(k){var kn=parseInt(k,10),e=qs.sr[k];if(!(kn>=1&&kn<=114)||!e||typeof e!=='object')return;var r=!!e.r,nn=[];
     if(Array.isArray(e.n))e.n.slice(0,300).forEach(function(x){if(x&&typeof x.t==='string'&&x.t.trim())nn.push({id:String(x.id||('q'+nn.length+kn)).slice(0,40),t:x.t.slice(0,20000),d:KEYRE.test(x.d)?x.d:''})});
-    else if(typeof e.t==='string'&&e.t.trim())nn.push({id:'q0'+kn,t:e.t.slice(0,20000),d:''});
+    else if(typeof e.t==='string'&&e.t.trim())nn.push({id:'q0'+kn,t:e.t.slice(0,1e6),d:''});
     var ev=parseInt(e.v,10),ep=parseInt(e.p,10);ev=(ev>=1&&ev<=300)?ev:'';ep=(ep>=1&&ep<=604)?ep:'';if(r||nn.length||ev||ep)qsr[kn]={r:r,n:nn,v:ev,p:ep}})}
   var qfav={},qvn={},VKR=/^(\d{1,3}):(\d{1,3})$/;
   function vkOk(k){var m=VKR.exec(k);return !!m&&+m[1]>=1&&+m[1]<=114&&+m[2]>=1&&+m[2]<=286}
   if(qs.fav&&typeof qs.fav==='object')Object.keys(qs.fav).slice(0,7000).forEach(function(k){if(vkOk(k)&&qs.fav[k])qfav[k]=KEYRE.test(qs.fav[k])?qs.fav[k]:'1'});
-  if(qs.vn&&typeof qs.vn==='object')Object.keys(qs.vn).slice(0,7000).forEach(function(k){var tv=qs.vn[k];if(vkOk(k)&&typeof tv==='string'&&tv.trim())qvn[k]=tv.slice(0,5000)});
+  if(qs.vn&&typeof qs.vn==='object')Object.keys(qs.vn).slice(0,7000).forEach(function(k){var tv=qs.vn[k];if(vkOk(k)&&typeof tv==='string'&&tv.trim())qvn[k]=tv.slice(0,1e6)});
   var qhl={};if(qs.hl&&typeof qs.hl==='object')Object.keys(qs.hl).slice(0,7000).forEach(function(k){if(vkOk(k)&&['o','v','r'].indexOf(qs.hl[k])>=0)qhl[k]=qs.hl[k]});
   var KINDS=['argent','nourriture','aide','jariya','autre'];
-  var sad=(Array.isArray(o.sadaqa)?o.sadaqa:[]).filter(function(e){return e&&e.id&&KEYRE.test(e.date)}).map(function(e){var a=parseFloat(e.amt);if(!(a>=0))a=0;if(a>1000000)a=1000000;return {id:String(e.id),date:e.date,amt:Math.round(a*100)/100,kind:KINDS.indexOf(e.kind)>=0?e.kind:'argent',note:String(e.note||'').slice(0,80)}});
+  var sad=(Array.isArray(o.sadaqa)?o.sadaqa:[]).filter(function(e){return e&&e.id&&KEYRE.test(e.date)}).map(function(e){var a=parseFloat(e.amt);if(!(a>=0))a=0;if(a>1000000)a=1000000;return {id:String(e.id),date:e.date,amt:Math.round(a*100)/100,kind:KINDS.indexOf(e.kind)>=0?e.kind:'argent',note:String(e.note||'').slice(0,1e6)}});
   function nAmt(v){var a=parseFloat(v);if(!(a>=0))a=0;if(a>10000000)a=10000000;return Math.round(a*100)/100}
-  var pr=(Array.isArray(o.projets)?o.projets:[]).filter(function(e){return e&&e.id&&typeof e.name==='string'&&e.name.trim()}).slice(0,50).map(function(e){return {id:String(e.id).slice(0,40),name:e.name.slice(0,60),type:['omra','hajj','autre','vacances'].indexOf(e.type)>=0?e.type:'autre',target:nAmt(e.target),saved:nAmt(e.saved),lines:(Array.isArray(e.lines)?e.lines:[]).filter(function(x){return x&&x.id&&typeof x.t==='string'}).slice(0,40).map(function(x){return {id:String(x.id).slice(0,40),t:x.t.slice(0,60),amt:nAmt(x.amt)}}),log:(Array.isArray(e.log)?e.log:[]).filter(function(x){return x&&x.id&&KEYRE.test(x.date)&&isFinite(x.amt)&&x.amt!==0}).slice(-300).map(function(x){return {id:String(x.id).slice(0,40),date:x.date,amt:Math.max(-10000000,Math.min(10000000,Math.round(Number(x.amt)*100)/100))}}),steps:(Array.isArray(e.steps)?e.steps:[]).filter(function(x){return x&&x.id&&typeof x.t==='string'&&x.t.trim()}).slice(0,30).map(function(x){return {id:String(x.id).slice(0,40),t:x.t.slice(0,80),done:!!x.done,n:typeof x.n==='string'?x.n.slice(0,2000):''}})}});
-  var df=(Array.isArray(o.depf)?o.depf:[]).filter(function(e){return e&&e.id&&KEYRE.test(e.date)}).slice(0,3000).map(function(e){return {id:String(e.id).slice(0,40),date:e.date,amt:nAmt(e.amt),cat:['livre','cours','pelerinage','autre'].indexOf(e.cat)>=0?e.cat:'autre',note:typeof e.note==='string'?e.note.slice(0,80):''}});
-  var lv=(Array.isArray(o.livres)?o.livres:[]).filter(function(e){return e&&e.id&&typeof e.title==='string'&&e.title.trim()}).slice(0,2000).map(function(e){return {id:String(e.id).slice(0,40),title:e.title.slice(0,100),date:KEYRE.test(e.date)?e.date:'',note:typeof e.note==='string'?e.note.slice(0,200):''}});
+  var pr=(Array.isArray(o.projets)?o.projets:[]).filter(function(e){return e&&e.id&&typeof e.name==='string'&&e.name.trim()}).slice(0,50).map(function(e){return {id:String(e.id).slice(0,40),name:e.name.slice(0,1e6),type:['omra','hajj','autre','vacances'].indexOf(e.type)>=0?e.type:'autre',target:nAmt(e.target),saved:nAmt(e.saved),lines:(Array.isArray(e.lines)?e.lines:[]).filter(function(x){return x&&x.id&&typeof x.t==='string'}).slice(0,40).map(function(x){return {id:String(x.id).slice(0,40),t:x.t.slice(0,1e6),amt:nAmt(x.amt)}}),log:(Array.isArray(e.log)?e.log:[]).filter(function(x){return x&&x.id&&KEYRE.test(x.date)&&isFinite(x.amt)&&x.amt!==0}).slice(-300).map(function(x){return {id:String(x.id).slice(0,40),date:x.date,amt:Math.max(-10000000,Math.min(10000000,Math.round(Number(x.amt)*100)/100))}}),steps:(Array.isArray(e.steps)?e.steps:[]).filter(function(x){return x&&x.id&&typeof x.t==='string'&&x.t.trim()}).slice(0,30).map(function(x){return {id:String(x.id).slice(0,40),t:x.t.slice(0,1e6),done:!!x.done,n:typeof x.n==='string'?x.n.slice(0,2000):''}})}});
+  var df=(Array.isArray(o.depf)?o.depf:[]).filter(function(e){return e&&e.id&&KEYRE.test(e.date)}).slice(0,3000).map(function(e){return {id:String(e.id).slice(0,40),date:e.date,amt:nAmt(e.amt),cat:['livre','cours','pelerinage','autre'].indexOf(e.cat)>=0?e.cat:'autre',note:typeof e.note==='string'?e.note.slice(0,1e6):''}});
+  var lv=(Array.isArray(o.livres)?o.livres:[]).filter(function(e){return e&&e.id&&typeof e.title==='string'&&e.title.trim()}).slice(0,2000).map(function(e){return {id:String(e.id).slice(0,40),title:e.title.slice(0,1e6),date:KEYRE.test(e.date)?e.date:'',note:typeof e.note==='string'?e.note.slice(0,1e6):''}});
   var sg=parseFloat(o.sadaqaGoal);if(!(sg>=0))sg=0;if(sg>100000)sg=100000;
   return {name:typeof o.name==='string'?o.name.slice(0,30):'',habits:habits,days:days,hijriOffset:off,qadaTotal:q,carnet:carnet,customDuas:cdu,quran:{start:KEYRE.test(qs.start)?qs.start:'',days:qd,log:qlog,cur:qcur,sr:qsr,fav:qfav,vn:qvn,hl:qhl},sadaqa:sad,sadaqaGoal:sg,projets:pr,depf:df,livres:lv,duaOff:duaOff,notes:notes,tasks:tasks,palette:palette,mode:mode,paletteSet:!!(o.paletteSet&&['creme','noir','rose','lilas','marine'].indexOf(o.palette)>=0),dhikrs:dhikrs,dhHide:dhHide,dhOrder:dhOrder,dhSound:o.dhSound===false?false:true,extraPrayers:extraPrayers,pmemo:pmemo,ramItems:ramItems,pt:pt};
 }
@@ -1020,6 +1020,17 @@ function ptIcs(){
   L.push('END:VCALENDAR');
   return L.join('\r\n');
 }
+function taskIcs(x){
+  var pad=function(n){return (n<10?'0':'')+n},now=new Date(),st=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+pad(now.getUTCSeconds())+'Z',ds=x.date.replace(/-/g,''),tx=String(x.text).replace(/[\r\n]+/g,' ').replace(/([,;\\])/g,'\\$1').slice(0,200);
+  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lumiere du jour//FR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+x.id+'@lumieredujour','DTSTAMP:'+st];
+  if(x.time){var hh=x.time.slice(0,2),mm=x.time.slice(3,5);L.push('DTSTART:'+ds+'T'+hh+mm+'00','DURATION:PT30M','SUMMARY:'+tx,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx,'TRIGGER:-PT15M','END:VALARM')}
+  else{var nx=addDays(x.date,1).replace(/-/g,'');L.push('DTSTART;VALUE=DATE:'+ds,'DTEND;VALUE=DATE:'+nx,'SUMMARY:'+tx,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+tx,'TRIGGER:PT9H','END:VALARM')}
+  L.push('END:VEVENT','END:VCALENDAR');return L.join('\r\n');
+}
+function taskRow(x,k){
+  var lab=(x.time?'<b>'+esc(x.time)+'</b> · ':'')+esc(x.text)+(k&&x.date<k?'<br><span class="muted">prévu le '+esc(frShort(x.date))+'</span>':'');
+  return '<div class="stack" style="margin-bottom:8px">'+tick(lab,x.done,'data-a="task" data-id="'+esc(x.id)+'"')+'<button class="link" style="margin:0" data-a="task-ics" data-id="'+esc(x.id)+'">Mettre un rappel sur mon téléphone</button></div>';
+}
 function adhanVoice(id){var m={};try{m=JSON.parse(localStorage.getItem('ldj_adhan_voices')||'{}')||{}}catch(e){m={}}return m[id]===2?2:1}
 function ptCard(){
   var g=ptCfg(),k=V.date,r=ptDay(k),isToday=k===todayKey(),n=isToday?ptNext():null;
@@ -1077,12 +1088,24 @@ function progressCard(){
     '<div class="pt"><span class="pe" aria-hidden="true">🌙</span><span class="pn">'+s.done+'/'+s.total+'</span><span class="pl">ma journée</span><div class="pb"><i style="width:'+Math.round(s.pct*100)+'%"></i></div></div>'+
     '<div class="pt"><span class="pe" aria-hidden="true">📖</span><span class="pn">'+qpct+' %</span><span class="pl">Coran : '+qline+'</span><div class="pb"><i style="width:'+qpct+'%"></i></div></div></div>'+resumeBtn();
 }
+function homeTasksCard(){
+  var t=todayKey();if(V.date!==t)return '';
+  var L=S.tasks.filter(function(x){return x.date===t||(x.date<t&&!x.done)}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:((a.time||'99')<(b.time||'99')?-1:1)});
+  if(!L.length)return '';
+  return '<section class="card"><h2>Mes tâches du jour</h2>'+L.map(function(x){return tick((x.time?'<b>'+esc(x.time)+'</b> · ':'')+esc(x.text)+(x.date<t?'<br><span class="muted">prévu le '+esc(frShort(x.date))+'</span>':''),x.done,'data-a="task" data-id="'+esc(x.id)+'"')}).join('')+'<button class="link" data-a="nav" data-t="moi" data-s="taches">Voir toutes mes tâches</button></section>';
+}
+function homeNotesCard(){
+  if(!S.notes.length)return '';
+  var L=S.notes.slice().reverse().slice(0,3);
+  return '<section class="card"><h2>Mes notes à retenir</h2>'+L.map(function(n){var tx=String(n.text||'').trim();return '<div class="ent" style="display:block"><b dir="auto">'+esc(n.title||'Sans titre')+'</b>'+(tx?'<div class="muted" dir="auto" style="white-space:pre-wrap;font-size:14px">'+esc(tx.length>200?tx.slice(0,200)+'…':tx)+'</div>':'')+'</div>'}).join('')+'<button class="link" data-a="nav" data-t="more" data-s="notes">Voir toutes mes notes'+(S.notes.length>3?' ('+S.notes.length+')':'')+'</button></section>';
+}
 function viewToday(){
   var d=view(V.date),s=score(V.date),dc=duaCount(V.date),h='';
   h+=banner()+repCard()+header()+progressCard()+dhBtn()+welcomeCard()+remindCard();
   h+='<section class="card score"><div class="ring-wrap">'+ring(s.pct)+'<div class="ring-num" id="scoreNum">'+s.done+'/'+s.total+'</div></div><div><div class="score-title">Ma journée</div><div class="muted" id="scoreMsg">'+scoreText(s.pct)+'</div></div></section>';
   h+=whiteDaysCard();
   h+=ptCard();
+  h+=homeTasksCard()+homeNotesCard();
   h+=ramCard();
   var yb=(V.date===todayKey()&&peek(addDays(V.date,-1)))?peek(addDays(V.date,-1)).bilan.better.trim():'';
   if(yb)h+='<section class="card"><h2>Mon effort du jour</h2><p class="fr" style="margin:0">'+esc(yb)+'</p></section>';
@@ -1098,7 +1121,7 @@ function viewToday(){
 }
 function intentionCard(d){
   var h='';
-  h+='<section class="card"><h2>Mon intention du jour</h2><input id="niyya" class="field" dir="auto" type="text" maxlength="1000" data-f="niyya" placeholder="Aujourd’hui, j’ai l’intention de…" value="'+esc(d.niyya)+'"><div class="chips">'+INTENT_IDEAS.map(function(t){return '<button class="chip" data-a="intent" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div></section>';
+  h+='<section class="card"><h2>Mon intention du jour</h2><input id="niyya" class="field" dir="auto" type="text" maxlength="1000000" data-f="niyya" placeholder="Aujourd’hui, j’ai l’intention de…" value="'+esc(d.niyya)+'"><div class="chips">'+INTENT_IDEAS.map(function(t){return '<button class="chip" data-a="intent" data-t="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div></section>';
   return h;
 }
 function habitsCard(d){
@@ -1106,7 +1129,7 @@ function habitsCard(d){
   h+='<section class="card"><h2>Mes habitudes</h2><p class="muted" style="margin:0 0 10px">Touchez une habitude pour la cocher. Vous pouvez en ajouter et en retirer comme vous voulez.</p>';
   if(S.habits.length){h+=S.habits.map(function(x){var on=!!d.habits[x.id],sure=V.del===x.id;return '<div class="row-wrap"><button class="row'+(on?' on':'')+'" data-a="habit" data-id="'+esc(x.id)+'" aria-pressed="'+on+'"><span class="box"></span><span>'+esc(x.name)+'</span></button><button class="del'+(sure?' sure':'')+'" data-a="del-habit" data-id="'+esc(x.id)+'" style="min-width:84px">'+(sure?'Confirmer':'Retirer')+'</button></div>'}).join('')}
   else{h+='<p class="muted" style="margin:0 0 8px">Aucune habitude pour le moment. Ajoutez la vôtre ci-dessous.</p>'}
-  h+='<div class="add" style="margin-top:8px"><input id="newhabit" class="field" dir="auto" type="text" maxlength="100" placeholder="Nouvelle habitude" aria-label="Nouvelle habitude"><button class="btn" data-a="add-habit">Ajouter</button></div>';
+  h+='<div class="add" style="margin-top:8px"><input id="newhabit" class="field" dir="auto" type="text" maxlength="1000000" placeholder="Nouvelle habitude" aria-label="Nouvelle habitude"><button class="btn" data-a="add-habit">Ajouter</button></div>';
   var avail=HABIT_IDEAS.filter(function(t){return !S.habits.some(function(x){return x.name===t})});
   if(avail.length)h+='<div class="sub">Idées</div><div class="chips" style="margin-top:0">'+avail.map(function(t){return '<button class="chip" data-a="idea-habit" data-t="'+esc(t)+'">+ '+esc(t)+'</button>'}).join('')+'</div>';
   h+='</section>';
@@ -1145,7 +1168,7 @@ function whyDhikr(){
 }
 function dhikrCard(d){
   var h='';
-  h+='<section class="card"><h2>Dhikr</h2><div class="snd-row"><span><b>Petit bruit à chaque dhikr</b><br><small class="muted">Touchez l’interrupteur pour choisir : avec ou sans bruit.</small></span><button class="tgl'+(S.dhSound===false?'':' on')+'" role="switch" aria-checked="'+(S.dhSound!==false)+'" aria-label="Petit bruit à chaque dhikr" data-a="dh-snd"><i></i></button></div><div class="dhikr">'+dhList().map(function(p,pi){var n=d.dhikr[p.id]||0;return '<div class="dhw"><button class="tasbih'+(n>=p.goal?' full':'')+'" data-a="dhikr" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name)+' : '+n+' sur '+p.goal+'"><span class="tring" aria-hidden="true"><span class="tsp"><svg viewBox="0 0 64 64"><circle class="tr-bg" cx="32" cy="32" r="27"/><circle class="tr-p" cx="32" cy="32" r="27" style="stroke-dashoffset:'+(169.65*(1-Math.min(1,n/p.goal))).toFixed(1)+'"/><g class="tr-g" style="transform:rotate('+(360*Math.min(1,n/p.goal)).toFixed(1)+'deg)"><circle class="tr-d" cx="59" cy="32" r="4.2"/></g></svg></span><span class="t-n" id="dh-'+esc(p.id)+'">'+n+'</span></span><span class="t-name" dir="auto">'+esc(p.name)+'</span><span class="t-goal">sur '+p.goal+'</span></button>'+(pi>0?'<button class="dh-top" data-a="dh-top" data-id="'+esc(p.id)+'" aria-label="Mettre '+esc(p.name)+' en haut">↑</button>':'')+'</div>'}).join('')+'</div><div class="dh-rst"><button class="btn ghost" data-a="dhikr-reset">'+(V.del==='dhrst'?'Confirmer : tout remettre à 0':'↺ Remettre tous les compteurs à 0')+'</button><small class="muted">Touchez ce bouton pour tout recommencer à zéro. Il vous demandera de confirmer.</small></div>'+mgrHtml('dhikr',true,'Ce que je veux dire (ex. : Astaghfirullah)')+'</section>';
+  h+='<section class="card"><h2>Dhikr</h2><div class="snd-row"><span><b>Petit bruit à chaque dhikr</b><br><small class="muted">Touchez l’interrupteur pour choisir : avec ou sans bruit.</small></span><button class="tgl'+(S.dhSound===false?'':' on')+'" role="switch" aria-checked="'+(S.dhSound!==false)+'" aria-label="Petit bruit à chaque dhikr" data-a="dh-snd"><i></i></button></div><div class="dhikr">'+dhList().map(function(p,pi){var n=d.dhikr[p.id]||0;return '<div class="dhw"><button class="tasbih'+(n>=p.goal?' full':'')+'" data-a="dhikr" data-id="'+esc(p.id)+'" aria-label="'+esc(p.name)+' : '+n+' sur '+p.goal+'"><span class="tring" aria-hidden="true"><span class="tsp"><svg viewBox="0 0 64 64"><circle class="tr-bg" cx="32" cy="32" r="27"/><circle class="tr-p" cx="32" cy="32" r="27" style="stroke-dashoffset:'+(169.65*(1-Math.min(1,n/p.goal))).toFixed(1)+'"/><g class="tr-g" style="transform:rotate('+(360*Math.min(1,n/p.goal)).toFixed(1)+'deg)"><circle class="tr-d" cx="59" cy="32" r="4.2"/></g></svg></span><span class="t-n" id="dh-'+esc(p.id)+'">'+n+'</span></span><span class="t-name" dir="auto">'+esc(p.name)+'</span><span class="t-goal">sur '+p.goal+'</span></button>'+(n>0?'<button class="dh-rz'+(V.del==='dz'+p.id?' sure':'')+'" data-a="dh-one" data-id="'+esc(p.id)+'" aria-label="Remettre '+esc(p.name)+' à 0">'+(V.del==='dz'+p.id?'0 ?':'↺')+'</button>':'')+(pi>0?'<button class="dh-top" data-a="dh-top" data-id="'+esc(p.id)+'" aria-label="Mettre '+esc(p.name)+' en haut">↑</button>':'')+'</div>'}).join('')+'</div><div class="dh-rst"><button class="btn ghost" data-a="dhikr-reset">'+(V.del==='dhrst'?'Confirmer : tout remettre à 0':'↺ Remettre tous les compteurs à 0')+'</button><small class="muted">Touchez ce bouton pour tout recommencer à zéro. Il vous demandera de confirmer.</small></div>'+mgrHtml('dhikr',true,'Ce que je veux dire (ex. : Astaghfirullah)')+'</section>';
   return h;
 }
 function gratitudeCard(d){
@@ -1362,7 +1385,7 @@ function viewDuas(){
     h+='</section>';
     var ok=S.carnet.filter(function(c){return c.answered}).length;
     h+='<section class="card"><h2>Mes demandes à Allah</h2><p class="muted" style="margin:0 0 12px">Écrivez ce que vous demandez. Quand c’est exaucé, marquez-le : vous garderez la trace de chaque réponse.</p>'+
-      '<div class="add"><input id="n-text" class="field" dir="auto" type="text" maxlength="2000" placeholder="Ma demande" aria-label="Ma demande"><button class="btn" data-a="add-carnet">Ajouter</button></div>';
+      '<div class="add"><input id="n-text" class="field" dir="auto" type="text" maxlength="1000000" placeholder="Ma demande" aria-label="Ma demande"><button class="btn" data-a="add-carnet">Ajouter</button></div>';
     if(S.carnet.length){
       h+='<p class="muted" style="margin:12px 0 4px">'+ok+' exaucée'+(ok>1?'s':'')+' sur '+S.carnet.length+'</p>';
       h+=S.carnet.slice().reverse().map(function(c){var sure=V.del===c.id;return '<div class="row-wrap" style="margin-top:8px"><button class="row'+(c.answered?' on':'')+'" data-a="carnet-ok" data-id="'+esc(c.id)+'" aria-pressed="'+c.answered+'"><span class="box"></span><span>'+esc(c.text)+'<br><span class="muted">'+esc(frShort(c.date))+(c.answered?' · exaucée, Alhamdulillah':'')+'</span></span></button><button class="del'+(sure?' sure':'')+'" data-a="del-carnet" data-id="'+esc(c.id)+'">'+(sure?'Confirmer':'Supprimer')+'</button></div>'}).join('');
@@ -1470,7 +1493,7 @@ function qnList(n,withName){
   var e=qsEntry(n);if(!e.n.length)return '';
   return e.n.map(function(x){var sure=V.del===x.id;
     return '<div class="acc" style="margin-bottom:8px"><div class="acc-b" style="padding-top:12px"><div class="stack">'+(x.d?'<div class="muted" style="font-size:13px">'+esc(qnDate(x.d))+'</div>':'')+
-      '<textarea dir="auto" class="field" style="min-height:84px" data-f="qnedit" data-s="'+n+'" data-id="'+esc(x.id)+'" maxlength="20000" aria-label="Modifier cette note">'+esc(x.t)+'</textarea>'+
+      '<textarea dir="auto" class="field" style="min-height:84px" data-f="qnedit" data-s="'+n+'" data-id="'+esc(x.id)+'" maxlength="1000000" aria-label="Modifier cette note">'+esc(x.t)+'</textarea>'+
       '<div style="display:flex;gap:8px;justify-content:flex-end"><button class="del'+(sure?' sure':'')+'" style="min-height:40px" data-a="'+(sure?'qn-del2':'qn-del')+'" data-s="'+n+'" data-id="'+esc(x.id)+'">'+(sure?'Confirmer':'Supprimer')+'</button>'+(sure?'<button class="del" style="min-height:40px" data-a="qn-cancel">Garder</button>':'')+'</div>'+
       '</div></div></div>'}).join('');
 }
@@ -1488,7 +1511,7 @@ function viewTrack(){
   h+='</section>';
   if(sel){
     var cnt=qsEntry(sel[0]).n.length;
-    h+='<section class="card"><h2>Mes notes sur '+esc(sel[1])+'</h2><textarea id="qc-n" dir="auto" class="field" style="min-height:110px" data-f="qcdraft" maxlength="20000" placeholder="Écrivez une note : ce que je retiens, une question, un verset qui m’a touchée…">'+esc(V.qdraft||'')+'</textarea>'+
+    h+='<section class="card"><h2>Mes notes sur '+esc(sel[1])+'</h2><textarea id="qc-n" dir="auto" class="field" style="min-height:110px" data-f="qcdraft" maxlength="1000000" placeholder="Écrivez une note : ce que je retiens, une question, un verset qui m’a touchée…">'+esc(V.qdraft||'')+'</textarea>'+
       '<button class="btn" style="margin-top:10px" data-a="qn-add">Ajouter la note</button>'+
       (cnt?'<div class="sub">'+cnt+' note'+(cnt>1?'s':'')+' · la plus récente en haut</div>'+qnList(sel[0]):'<p class="muted" style="margin:10px 0 0">Pas encore de note pour cette sourate.</p>')+'</section>';
   }
@@ -1567,7 +1590,7 @@ function viewReader(){
   h+='<p class="qcr">Touchez un verset pour y poser votre marque-page. Votre place est enregistrée automatiquement.<br>Texte arabe : <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer">Tanzil Project (tanzil.net)</a>, version Uthmani, licence Creative Commons BY 3.0. Texte reproduit sans modification.'+(QF?'<br>Traduction française : Muhammad Hamidullah, éditeur et source : <a href="https://quranenc.com" target="_blank" rel="noopener noreferrer">QuranEnc.com</a> (texte et notes reproduits sans modification, récupérés le 8 décembre 2026).':'')+'<br>Récitation (écoute en ligne) : <a href="https://quran.com" target="_blank" rel="noopener noreferrer">Quran Foundation (Quran.com)</a> et récitant choisi dans Aa.<span id="q-acr"></span></p>';
   return h;
 }
-function qVnEditor(i,v){return '<div class="qvn"><textarea dir="auto" class="field" data-f="qvn" data-v="'+i+'" maxlength="5000" placeholder="Ma note sur ce verset…" aria-label="Ma note sur le verset '+i+'">'+esc(v||'')+'</textarea></div>'}
+function qVnEditor(i,v){return '<div class="qvn"><textarea dir="auto" class="field" data-f="qvn" data-v="'+i+'" maxlength="1000000" placeholder="Ma note sur ce verset…" aria-label="Ma note sur le verset '+i+'">'+esc(v||'')+'</textarea></div>'}
 function qGrow(el){el.style.height='auto';el.style.height=Math.max(76,el.scrollHeight+2)+'px'}
 function qAfterRender(){qAudioGuard();
   if(V.tab==='quran'&&V.qsub==='read')Array.prototype.forEach.call(document.querySelectorAll('.qvn textarea'),qGrow);
@@ -1757,7 +1780,7 @@ function viewSadaqaMine(){
   h+='<section class="card"><h2>Le bien de la sadaqa</h2><div class="ar" lang="ar" dir="rtl" style="font-size:22px">'+esc(tx.ar)+'</div><div class="fr">'+esc(tx.fr)+'</div><div class="src">Source : '+esc(tx.src)+'</div><p class="muted" style="margin:10px 0 0">Traductions simplifiées à partir de sources reconnues.</p><button class="link" data-a="sx">Un autre rappel</button></section>';
   h+='<section class="card"><h2>Ajouter une sadaqa</h2><div class="chips" style="margin:0 0 10px">'+SKINDS.map(function(x){var on=V.skind===x[0];return '<button class="chip'+(on?' on':'')+'" data-a="skind" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join('')+'</div>';
   if(V.skind==='jariya')h+='<div class="note" style="margin-top:0">Une sadaqa jariya est une aumône dont le bienfait continue dans le temps.</div>';
-  h+='<div class="stack"><input id="s-amt" class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" placeholder="Montant en euros (facultatif hors argent)" aria-label="Montant en euros"><input id="s-note" class="field" dir="auto" type="text" maxlength="80" placeholder="Note (facultatif)" aria-label="Note" value="'+esc(jn)+'"><button class="btn" data-a="add-sad">Ajouter</button></div><p class="msg" role="status" aria-live="polite">'+esc(V.smsg)+'</p></section>';
+  h+='<div class="stack"><input id="s-amt" class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" placeholder="Montant en euros (facultatif hors argent)" aria-label="Montant en euros"><input id="s-note" class="field" dir="auto" type="text" maxlength="1000000" placeholder="Note (facultatif)" aria-label="Note" value="'+esc(jn)+'"><button class="btn" data-a="add-sad">Ajouter</button></div><p class="msg" role="status" aria-live="polite">'+esc(V.smsg)+'</p></section>';
   h+='<section class="card"><h2>Mon objectif du mois</h2><div class="add"><input id="s-goal" class="field" dir="auto" type="text" inputmode="decimal" maxlength="7" placeholder="Montant en euros" aria-label="Objectif du mois" value="'+(goal>0?goal:'')+'"><button class="btn ghost" data-a="save-goal">Enregistrer</button></div></section>';
   h+='<section class="card"><h2>Ce mois-ci</h2>';
   if(!mon.length)h+='<p class="muted" style="margin:0">Aucune sadaqa notée ce mois-ci.</p>';
@@ -1837,7 +1860,7 @@ function viewProjets(){
   var h=banner()+plain('Mes projets','Ce que vous préparez : Omra, Hajj, vacances, loisirs, et tout ce que vous mettez de côté.');
   h+='<div class="seg w3">'+[['proj','En cours'],['dep','Dépenses'],['liv','Livres lus']].map(function(x){return '<button class="'+(sub===x[0]?'on':'')+'" data-a="psub" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
   if(sub==='proj'){
-    h+='<section class="card"><h2>Nouveau projet</h2><div class="chips" style="margin:0 0 10px">'+PTYPES.map(function(x){var on=(V.ptype||'omra')===x[0];return '<button class="chip'+(on?' on':'')+'" data-a="pj-type" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join('')+'</div><div class="stack"><input id="pj-name" class="field" dir="auto" type="text" maxlength="60" placeholder="Nom du projet (par exemple : Omra avec ma famille)" aria-label="Nom du projet"><input id="pj-target" class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" placeholder="Il me faut… (somme à réunir, en euros)" aria-label="Il me faut, somme à réunir en euros"><button class="btn" data-a="pj-add">Ajouter le projet</button></div>'+(V.pmsg?'<p class="msg" role="status" aria-live="polite">'+esc(V.pmsg)+'</p>':'')+'</section>';
+    h+='<section class="card"><h2>Nouveau projet</h2><div class="chips" style="margin:0 0 10px">'+PTYPES.map(function(x){var on=(V.ptype||'omra')===x[0];return '<button class="chip'+(on?' on':'')+'" data-a="pj-type" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join('')+'</div><div class="stack"><input id="pj-name" class="field" dir="auto" type="text" maxlength="1000000" placeholder="Nom du projet (par exemple : Omra avec ma famille)" aria-label="Nom du projet"><input id="pj-target" class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" placeholder="Il me faut… (somme à réunir, en euros)" aria-label="Il me faut, somme à réunir en euros"><button class="btn" data-a="pj-add">Ajouter le projet</button></div>'+(V.pmsg?'<p class="msg" role="status" aria-live="polite">'+esc(V.pmsg)+'</p>':'')+'</section>';
     if(!S.projets.length)h+='<p class="muted" style="margin:12px 0">Aucun projet pour l’instant. Pour l’Omra ou le Hajj, des étapes toutes prêtes seront ajoutées : vous pouvez les modifier.</p>';
     S.projets.forEach(function(e){
       var pct=e.target>0?Math.min(100,Math.round(e.saved/e.target*100)):0,left=Math.max(0,Math.round((e.target-e.saved)*100)/100),dn=e.steps.filter(function(x){return x.done}).length;
@@ -1855,14 +1878,14 @@ function viewProjets(){
       }
       if(e.type==='vacances'){
         h+='<div class="sub">À prévoir · total <b id="pj-tot-'+esc(e.id)+'">'+esc(eur(pjTot(e)))+'</b> <span id="pj-rep-'+esc(e.id)+'"></span></div><p class="muted" style="margin:0 0 8px;font-size:13px">Ces lignes sont une idée pour vous aider : changez les noms et les sommes, ajoutez-en ou retirez-en. Le total devient automatiquement « il me faut » en haut.</p>';
-        h+=(e.lines||[]).map(function(l){return '<div class="stack" style="border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:var(--bg)"><input class="field" dir="auto" type="text" maxlength="60" data-f="pjlname" data-id="'+esc(e.id)+'" data-k="'+esc(l.id)+'" value="'+esc(l.t)+'" aria-label="Nom de la ligne" style="width:100%"><div class="add"><input class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" data-f="pjlamt" data-id="'+esc(e.id)+'" data-k="'+esc(l.id)+'" value="'+(l.amt>0?esc(String(l.amt).replace('.',',')):'')+'" placeholder="Somme prévue en euros" aria-label="Somme prévue en euros" style="flex:1"><button class="lire" data-a="pj-ldel" data-id="'+esc(e.id)+'" data-k="'+esc(l.id)+'" aria-label="Retirer cette ligne">×</button></div></div>'}).join('');
-        h+='<div class="add" style="margin-top:8px"><input id="pj-ln-'+esc(e.id)+'" class="field" dir="auto" type="text" maxlength="60" placeholder="Ajouter une ligne (par exemple : cadeaux)" aria-label="Ajouter une ligne"><button class="btn ghost" data-a="pj-ladd" data-id="'+esc(e.id)+'">Ajouter</button></div>';
+        h+=(e.lines||[]).map(function(l){return '<div class="stack" style="border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:var(--bg)"><input class="field" dir="auto" type="text" maxlength="1000000" data-f="pjlname" data-id="'+esc(e.id)+'" data-k="'+esc(l.id)+'" value="'+esc(l.t)+'" aria-label="Nom de la ligne" style="width:100%"><div class="add"><input class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" data-f="pjlamt" data-id="'+esc(e.id)+'" data-k="'+esc(l.id)+'" value="'+(l.amt>0?esc(String(l.amt).replace('.',',')):'')+'" placeholder="Somme prévue en euros" aria-label="Somme prévue en euros" style="flex:1"><button class="lire" data-a="pj-ldel" data-id="'+esc(e.id)+'" data-k="'+esc(l.id)+'" aria-label="Retirer cette ligne">×</button></div></div>'}).join('');
+        h+='<div class="add" style="margin-top:8px"><input id="pj-ln-'+esc(e.id)+'" class="field" dir="auto" type="text" maxlength="1000000" placeholder="Ajouter une ligne (par exemple : cadeaux)" aria-label="Ajouter une ligne"><button class="btn ghost" data-a="pj-ladd" data-id="'+esc(e.id)+'">Ajouter</button></div>';
       }else{
       h+='<div class="sub">Étapes'+(e.steps.length?' · '+dn+'/'+e.steps.length:'')+'</div>';
       h+=e.steps.map(function(x){var stk=e.id+'|'+x.id,stop=V.stn===stk;var nb='<div style="margin:-2px 0 12px 4px"><button class="btn ghost" style="min-height:36px;font-size:13px;padding:0 12px" data-a="pj-stn" data-id="'+esc(e.id)+'" data-k="'+esc(x.id)+'" aria-expanded="'+stop+'">'+(x.n?'Ma note ✎':'+ Ajouter une note')+'</button>'+(x.n&&!stop?'<p class="muted" dir="auto" style="margin:6px 0 0;font-size:14px;white-space:pre-wrap">'+esc(x.n)+'</p>':'')+(stop?'<textarea dir="auto" class="field" style="min-height:110px;margin-top:6px;width:100%" data-f="stnote" data-id="'+esc(e.id)+'" data-k="'+esc(x.id)+'" placeholder="Vos notes : papiers déjà prêts, ce qu\u2019il reste à faire…" aria-label="Note pour cette étape">'+esc(x.n||'')+'</textarea>':'')+'</div>';
-        if(V.ste===stk)return '<div class="stack" style="margin-bottom:12px"><label class="sub" for="pj-sn-'+esc(x.id)+'" style="margin:0">Nom de l’étape</label><input id="pj-sn-'+esc(x.id)+'" class="field" dir="auto" type="text" maxlength="80" value="'+esc(x.t)+'" aria-label="Nom de l’étape" style="width:100%"><div class="add"><button class="btn" style="flex:1" data-a="pj-ste-ok" data-id="'+esc(e.id)+'" data-k="'+esc(x.id)+'">Enregistrer</button><button class="btn ghost" style="flex:1" data-a="pj-ste-no">Annuler</button></div></div>'+nb;
+        if(V.ste===stk)return '<div class="stack" style="margin-bottom:12px"><label class="sub" for="pj-sn-'+esc(x.id)+'" style="margin:0">Nom de l’étape</label><input id="pj-sn-'+esc(x.id)+'" class="field" dir="auto" type="text" maxlength="1000000" value="'+esc(x.t)+'" aria-label="Nom de l’étape" style="width:100%"><div class="add"><button class="btn" style="flex:1" data-a="pj-ste-ok" data-id="'+esc(e.id)+'" data-k="'+esc(x.id)+'">Enregistrer</button><button class="btn ghost" style="flex:1" data-a="pj-ste-no">Annuler</button></div></div>'+nb;
         return '<div class="drow"><button class="row'+(x.done?' on':'')+'" data-a="pj-step" data-id="'+esc(e.id)+'" data-k="'+esc(x.id)+'" aria-pressed="'+x.done+'"><span class="box"></span><span dir="auto">'+esc(x.t)+'</span></button><button class="lire" data-a="pj-ste" data-id="'+esc(e.id)+'" data-k="'+esc(x.id)+'" aria-label="Modifier le nom de cette étape">✎</button><button class="lire" data-a="pj-stdel" data-id="'+esc(e.id)+'" data-k="'+esc(x.id)+'" aria-label="Retirer cette étape">×</button></div>'+nb}).join('');
-      h+='<div class="add" style="margin-top:8px"><input id="pj-st-'+esc(e.id)+'" class="field" dir="auto" type="text" maxlength="80" placeholder="Ajouter une étape" aria-label="Ajouter une étape"><button class="btn ghost" data-a="pj-addstep" data-id="'+esc(e.id)+'">Ajouter</button></div>';
+      h+='<div class="add" style="margin-top:8px"><input id="pj-st-'+esc(e.id)+'" class="field" dir="auto" type="text" maxlength="1000000" placeholder="Ajouter une étape" aria-label="Ajouter une étape"><button class="btn ghost" data-a="pj-addstep" data-id="'+esc(e.id)+'">Ajouter</button></div>';
       }
       h+='<div style="margin-top:12px">'+delBtn('pj-del',e.id)+'</div></section>';
     });
@@ -1870,13 +1893,13 @@ function viewProjets(){
     var yp=t.slice(0,5),tot=sSum(S.depf),yr=sSum(S.depf.filter(function(e){return e.date.indexOf(yp)===0}));
     h+='<section class="card"><h2>Mes dépenses pour apprendre et pour Allah</h2><div class="kpis" style="margin-bottom:10px"><div class="kpi"><b style="font-size:20px">'+esc(eur(tot))+'</b><span>au total</span></div><div class="kpi"><b style="font-size:20px">'+esc(eur(yr))+'</b><span>cette année</span></div></div>'+
       '<div class="kpis" style="margin-bottom:0">'+DCATS.map(function(c){return '<div class="kpi"><b style="font-size:16px">'+esc(eur(sSum(S.depf.filter(function(e){return e.cat===c[0]}))))+'</b><span>'+esc(c[1])+'</span></div>'}).join('')+'</div></section>';
-    h+='<section class="card"><h2>Ajouter une dépense</h2><div class="chips" style="margin:0 0 10px">'+DCATS.map(function(x){var on=(V.dcat||'livre')===x[0];return '<button class="chip'+(on?' on':'')+'" data-a="dp-cat" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join('')+'</div><div class="stack"><input id="dp-amt" class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" placeholder="Montant en euros" aria-label="Montant en euros"><input id="dp-note" class="field" dir="auto" type="text" maxlength="80" placeholder="Note (par exemple : cours de tajwid, livre …)" aria-label="Note"><button class="btn" data-a="dp-add">Ajouter</button></div>'+(V.pmsg?'<p class="msg" role="status" aria-live="polite">'+esc(V.pmsg)+'</p>':'')+'</section>';
+    h+='<section class="card"><h2>Ajouter une dépense</h2><div class="chips" style="margin:0 0 10px">'+DCATS.map(function(x){var on=(V.dcat||'livre')===x[0];return '<button class="chip'+(on?' on':'')+'" data-a="dp-cat" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join('')+'</div><div class="stack"><input id="dp-amt" class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" placeholder="Montant en euros" aria-label="Montant en euros"><input id="dp-note" class="field" dir="auto" type="text" maxlength="1000000" placeholder="Note (par exemple : cours de tajwid, livre …)" aria-label="Note"><button class="btn" data-a="dp-add">Ajouter</button></div>'+(V.pmsg?'<p class="msg" role="status" aria-live="polite">'+esc(V.pmsg)+'</p>':'')+'</section>';
     h+='<section class="card"><h2>Historique</h2>';
     if(!S.depf.length)h+='<p class="muted" style="margin:0">Aucune dépense notée pour l’instant.</p>';
     else h+=S.depf.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0}).slice(0,60).map(function(e){return '<div class="ent"><div>'+esc(lab2(DCATS,e.cat))+(e.note?' · '+esc(e.note):'')+'<small>'+esc(frShort(e.date))+'</small></div><div style="display:flex;align-items:center;gap:8px"><span class="amt">'+esc(eur(e.amt))+'</span>'+delBtn('dp-del',e.id)+'</div></div>'}).join('');
     h+='</section>';
   }else{
-    h+='<section class="card"><h2>Ajouter un livre lu</h2><div class="stack"><input id="lv-title" class="field" dir="auto" type="text" maxlength="100" placeholder="Titre du livre" aria-label="Titre du livre"><input id="lv-note" class="field" dir="auto" type="text" maxlength="200" placeholder="Un petit mot, ce que vous en retenez (facultatif)" aria-label="Note"><button class="btn" data-a="lv-add">Ajouter</button></div>'+(V.pmsg?'<p class="msg" role="status" aria-live="polite">'+esc(V.pmsg)+'</p>':'')+'</section>';
+    h+='<section class="card"><h2>Ajouter un livre lu</h2><div class="stack"><input id="lv-title" class="field" dir="auto" type="text" maxlength="1000000" placeholder="Titre du livre" aria-label="Titre du livre"><input id="lv-note" class="field" dir="auto" type="text" maxlength="1000000" placeholder="Un petit mot, ce que vous en retenez (facultatif)" aria-label="Note"><button class="btn" data-a="lv-add">Ajouter</button></div>'+(V.pmsg?'<p class="msg" role="status" aria-live="polite">'+esc(V.pmsg)+'</p>':'')+'</section>';
     h+='<section class="card"><h2>Mes livres lus · '+S.livres.length+'</h2>';
     if(!S.livres.length)h+='<p class="muted" style="margin:0">Aucun livre noté pour l’instant.</p>';
     else h+=S.livres.slice().reverse().map(function(e){return '<div class="ent"><div><b>'+esc(e.title)+'</b>'+(e.note?'<br><span class="muted">'+esc(e.note)+'</span>':'')+'<small>'+(e.date?esc(frShort(e.date)):'')+'</small></div>'+delBtn('lv-del',e.id)+'</div>'}).join('');
@@ -1941,7 +1964,7 @@ function pnList(d,pid){
 }
 function ecritsCard(d){
   var h='<section class="card"><h2>Écrire à Allah</h2><p class="muted" style="margin:0 0 10px">Écrivez ce que vous voulez : ce que vous ressentez, ce que vous demandez, ce que vous confiez. Chaque message s’ajoute à la liste, vous pouvez en écrire autant que vous voulez.</p>';
-  h+='<textarea id="ec-new" dir="auto" class="field" style="min-height:90px" maxlength="5000" placeholder="Écrire à Allah…" aria-label="Écrire à Allah"></textarea><button class="btn" style="width:100%;margin-top:8px" data-a="ec-add">Ajouter</button>';
+  h+='<textarea id="ec-new" dir="auto" class="field" style="min-height:90px" maxlength="1000000" placeholder="Écrire à Allah…" aria-label="Écrire à Allah"></textarea><button class="btn" style="width:100%;margin-top:8px" data-a="ec-add">Ajouter</button>';
   if(d.ecrits.length)h+='<div class="stack" style="margin-top:12px">'+d.ecrits.map(ecRow).join('')+'</div>';
   var days=Object.keys(S.days).filter(function(k){return k!==V.date&&S.days[k].ecrits&&S.days[k].ecrits.length}).sort().reverse().slice(0,30);
   if(days.length){h+='<button class="link" data-a="dtog" data-k="ecold" aria-expanded="'+(!!V.dets.ecold)+'">'+(V.dets.ecold?'Masquer mes messages précédents':'Voir mes messages précédents ('+days.length+' jour'+(days.length>1?'s':'')+')')+'</button>';
@@ -1965,14 +1988,14 @@ function feelTip(f){var x=FEELTIP[f];return x?'<div class="howto" style="margin:
 function pmemoCard(home){
   var L=S.pmemo||[];
   if(home){if(!L.length)return '';return '<section class="card"><h2>À dire à Allah pendant ma prière</h2><div class="stack">'+L.map(function(x){return '<div class="fr" dir="auto" style="white-space:pre-wrap">'+esc(x.name)+'</div>'}).join('')+'</div><button class="link" data-a="nav" data-t="pri">Modifier ma liste</button></section>'}
-  return '<section class="card"><h2>Ce que je dois dire à Allah pendant ma prière</h2><p class="muted" style="margin:0 0 10px">Écrivez ici ce que vous ne voulez pas oublier de Lui dire. Cette liste s’affiche aussi sur l’Accueil, jusqu’à ce que vous la retiriez.</p>'+(L.length?'<div class="stack">'+L.map(function(x){return '<div class="ent" style="align-items:flex-start"><span dir="auto" style="white-space:pre-wrap;flex:1">'+esc(x.name)+'</span><button class="del" data-a="pm-del" data-id="'+esc(x.id)+'" aria-label="Retirer cette ligne">×</button></div>'}).join('')+'</div>':'')+'<textarea id="pm-new" dir="auto" class="field" style="margin-top:10px;min-height:70px" maxlength="400" placeholder="Par exemple : demander pardon, remercier pour…, demander de l’aide pour…" aria-label="Ce que je veux dire à Allah"></textarea><button class="btn" style="width:100%;margin-top:8px" data-a="pm-add">Ajouter</button></section>';
+  return '<section class="card"><h2>Ce que je dois dire à Allah pendant ma prière</h2><p class="muted" style="margin:0 0 10px">Écrivez ici ce que vous ne voulez pas oublier de Lui dire. Cette liste s’affiche aussi sur l’Accueil, jusqu’à ce que vous la retiriez.</p>'+(L.length?'<div class="stack">'+L.map(function(x){return '<div class="ent" style="align-items:flex-start"><span dir="auto" style="white-space:pre-wrap;flex:1">'+esc(x.name)+'</span><button class="del" data-a="pm-del" data-id="'+esc(x.id)+'" aria-label="Retirer cette ligne">×</button></div>'}).join('')+'</div>':'')+'<textarea id="pm-new" dir="auto" class="field" style="margin-top:10px;min-height:70px" maxlength="1000000" placeholder="Par exemple : demander pardon, remercier pour…, demander de l’aide pour…" aria-label="Ce que je veux dire à Allah"></textarea><button class="btn" style="width:100%;margin-top:8px" data-a="pm-add">Ajouter</button></section>';
 }
 function ressentiCard(d){
   var sel=pnSel(d),nm='';PRAYERS.forEach(function(p){if(p[0]===sel)nm=p[1]});
   return '<section class="card"><h2>Ce que je ressens après ma prière</h2><p class="muted" style="margin:0 0 10px">Choisissez votre prière, puis écrivez ce que vous ressentez et ce que vous confiez à Allah.</p>'+pnChips(d,sel)+
     '<div class="sub">Après '+esc(nm)+'</div><div class="chips" style="margin-top:0">'+
     FEELS.map(function(x){var on=d.pfeel[sel]===x;return '<button class="chip'+(on?' on':'')+'" data-a="pfeel" data-p="'+sel+'" data-v="'+esc(x)+'" aria-pressed="'+on+'">'+x+'</button>'}).join('')+'</div>'+feelTip(d.pfeel[sel])+
-    pnList(d,sel)+'<textarea id="pn-new" dir="auto" class="field" style="margin-top:10px;min-height:80px" maxlength="3000" placeholder="Ce que je ressens, ce que je dis à Allah…" aria-label="Ce que je confie à Allah"></textarea><button class="btn" style="width:100%;margin-top:8px" data-a="pn-add" data-p="'+sel+'">Ajouter</button><p class="muted" style="margin:6px 0 0;font-size:13px">Vous pouvez ajouter autant de lignes que vous voulez, une par une.</p></section>';
+    pnList(d,sel)+'<textarea id="pn-new" dir="auto" class="field" style="margin-top:10px;min-height:80px" maxlength="1000000" placeholder="Ce que je ressens, ce que je dis à Allah…" aria-label="Ce que je confie à Allah"></textarea><button class="btn" style="width:100%;margin-top:8px" data-a="pn-add" data-p="'+sel+'">Ajouter</button><p class="muted" style="margin:6px 0 0;font-size:13px">Vous pouvez ajouter autant de lignes que vous voulez, une par une.</p></section>';
 }
 function dueList(){
   var k=todayKey(),d=view(k),hr=new Date().getHours(),out=[];
@@ -2012,20 +2035,20 @@ function taskCard(){
   var list=S.tasks.filter(function(x){return x.date===k||(k===t&&x.date<k&&!x.done)});
   var h='<section class="card"><h2>Mon planning</h2>';
   if(!list.length)h+='<p class="muted" style="margin:0 0 10px">Rien de prévu. Ajoutez ce que vous ne voulez pas oublier.</p>';
-  h+=list.map(function(x){var sure=V.del===x.id;return '<div class="row-wrap">'+tick(esc(x.text)+(x.date<k?'<br><span class="muted">prévu le '+esc(frShort(x.date))+'</span>':''),x.done,'data-a="task" data-id="'+esc(x.id)+'"')+'<button class="del'+(sure?' sure':'')+'" data-a="del-task" data-id="'+esc(x.id)+'" style="min-width:84px">'+(sure?'Confirmer':'Retirer')+'</button></div>'}).join('');
+  h+=list.map(function(x){var sure=V.del===x.id;return '<div class="row-wrap">'+tick((x.time?'<b>'+esc(x.time)+'</b> · ':'')+esc(x.text)+(x.date<k?'<br><span class="muted">prévu le '+esc(frShort(x.date))+'</span>':''),x.done,'data-a="task" data-id="'+esc(x.id)+'"')+'<button class="del'+(sure?' sure':'')+'" data-a="del-task" data-id="'+esc(x.id)+'" style="min-width:84px">'+(sure?'Confirmer':'Retirer')+'</button></div>'}).join('');
   return h+'<div class="add" style="margin-top:6px"><input id="t-text" class="field" dir="auto" type="text" placeholder="Nouvelle tâche" aria-label="Nouvelle tâche"><button class="btn" data-a="add-task">Ajouter</button></div></section>';
 }
 function viewPlan(){
   var t=todayKey(),from=addDays(t,-14);
   var list=S.tasks.filter(function(x){return x.date>=t||(!x.done&&x.date>=from)}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
-  var h='<section class="card"><h2>Mon planificateur</h2><p class="muted" style="margin:0 0 12px">Planifiez ce que vous voulez faire, aujourd’hui ou un autre jour. Ce qui est prévu pour aujourd’hui apparaît sur l’accueil, et ce que vous n’avez pas fait reste visible jusqu’à ce que vous le cochiez.</p><div class="stack"><input id="t-date" class="field" type="date" value="'+t+'" aria-label="Date"><input id="t-text" class="field" dir="auto" type="text" placeholder="Que voulez-vous prévoir ?" aria-label="Tâche"><button class="btn" data-a="add-task">Ajouter</button></div><div class="chips">'+['Appeler un proche','Réviser une sourate','Donner une sadaqa','Préparer mes affaires pour demain'].map(function(x){return '<button class="chip" data-a="task-idea" data-t="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div></section>';
+  var h='<section class="card"><h2>Mon planificateur</h2><p class="muted" style="margin:0 0 12px">Planifiez ce que vous voulez faire, aujourd’hui ou un autre jour. Ce qui est prévu pour aujourd’hui apparaît sur l’accueil, et ce que vous n’avez pas fait reste visible jusqu’à ce que vous le cochiez.</p><div class="stack"><input id="t-date" class="field" type="date" value="'+t+'" aria-label="Date"><input id="t-text" class="field" dir="auto" type="text" placeholder="Que voulez-vous prévoir ?" aria-label="Tâche"><label class="sub" for="t-time" style="margin:0">Heure (facultatif)</label><input id="t-time" class="field" type="time" aria-label="Heure"><button class="btn" data-a="add-task">Ajouter</button></div><div class="chips">'+['Appeler un proche','Réviser une sourate','Donner une sadaqa','Préparer mes affaires pour demain'].map(function(x){return '<button class="chip" data-a="task-idea" data-t="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div></section>';
   h+='<section class="card"><h2>À venir</h2>';
   if(!list.length)h+='<p class="muted" style="margin:0">Rien de prévu pour le moment.</p>';
   var last='';
   list.forEach(function(x){
     if(x.date!==last){last=x.date;h+='<div class="sub" style="margin:'+(h.slice(-6)==='<h2>À venir</h2>'?'0':'12px')+' 0 6px">'+(x.date===t?'Aujourd’hui':x.date<t?'En retard · '+esc(frShort(x.date)):esc(frDate(x.date)))+'</div>'}
     var sure=V.del===x.id;
-    h+='<div class="row-wrap">'+tick(esc(x.text),x.done,'data-a="task" data-id="'+esc(x.id)+'"')+'<button class="del'+(sure?' sure':'')+'" data-a="del-task" data-id="'+esc(x.id)+'">'+(sure?'Confirmer':'Supprimer')+'</button></div>';
+    h+='<div class="row-wrap">'+tick((x.time?'<b>'+esc(x.time)+'</b> · ':'')+esc(x.text),x.done,'data-a="task" data-id="'+esc(x.id)+'"')+'<button class="del'+(sure?' sure':'')+'" data-a="del-task" data-id="'+esc(x.id)+'">'+(sure?'Confirmer':'Supprimer')+'</button></div><button class="link" style="margin:-4px 0 8px" data-a="task-ics" data-id="'+esc(x.id)+'">Mettre un rappel sur mon téléphone</button>';
   });
   return h+'</section>';
 }
@@ -2046,7 +2069,7 @@ var PALS=[['creme','Crème, vert forêt et or','lumineux',['#1E3A2F','#FBF8F1']]
 
 function viewHabits(){
   var h='<header class="top"><div><div class="hello">Mes habitudes</div><div class="date" style="text-transform:none">Choisissez peu d’habitudes, tenez-les chaque jour.</div></div></header>';
-  h+='<section class="card"><h2>Ajouter</h2><div class="add"><input id="newhabit" class="field" dir="auto" type="text" maxlength="100" placeholder="Nouvelle habitude" aria-label="Nouvelle habitude"><button class="btn" data-a="add-habit">Ajouter</button></div>';
+  h+='<section class="card"><h2>Ajouter</h2><div class="add"><input id="newhabit" class="field" dir="auto" type="text" maxlength="1000000" placeholder="Nouvelle habitude" aria-label="Nouvelle habitude"><button class="btn" data-a="add-habit">Ajouter</button></div>';
   var avail=HABIT_IDEAS.filter(function(t){return !S.habits.some(function(x){return x.name===t})});
   if(avail.length){h+='<div class="sub">Idées</div><div class="chips" style="margin-top:0">'+avail.map(function(t){return '<button class="chip" data-a="idea-habit" data-t="'+esc(t)+'">+ '+esc(t)+'</button>'}).join('')+'</div>'}
   h+='</section><section class="card"><h2>Ma liste ('+S.habits.length+')</h2>';
@@ -2061,7 +2084,7 @@ function blBlock(b,f,label,ph,first){
   var L=blLines(b[f]);
   return '<div class="sub" style="display:block;margin-top:'+(first?'0':'14px')+'">'+label+'</div>'+
     (L.length?'<div class="stack">'+L.map(function(l,i){return '<div class="ent" style="align-items:flex-start"><span dir="auto" style="white-space:pre-wrap;flex:1">'+esc(l)+'</span><button class="del" data-a="bl-del" data-k="'+f+'" data-i="'+i+'" aria-label="Retirer cette ligne">×</button></div>'}).join('')+'</div>':'')+
-    '<div class="add" style="margin-top:8px"><input id="bl-in-'+f+'" class="field" dir="auto" type="text" maxlength="300" placeholder="'+ph+'" aria-label="'+label+'"><button class="btn" data-a="bl-add" data-k="'+f+'">Ajouter</button></div>';
+    '<div class="add" style="margin-top:8px"><input id="bl-in-'+f+'" class="field" dir="auto" type="text" maxlength="1000000" placeholder="'+ph+'" aria-label="'+label+'"><button class="btn" data-a="bl-add" data-k="'+f+'">Ajouter</button></div>';
 }
 function viewEvening(){
   var d=view(V.date),b=d.bilan,pr=PRAYERS.filter(function(p){return d.prayers[p[0]]}).length,hb=S.habits.filter(function(x){return d.habits[x.id]}).length,dc=duaCount(V.date);
@@ -2074,7 +2097,7 @@ function viewEvening(){
     blBlock(b,'better','L’effort que je veux faire demain','Une seule chose, simple et précise')+
     '<button class="link" data-a="read-dua" data-id="istighfar">Demander pardon : lire le Sayyid al-Istighfar</button></section>';
   h+='<section class="card"><h2>Comment je me sens</h2><div class="moods">'+MOODS.map(function(m,i){var on=b.mood===i+1;return '<button class="mood'+(on?' on':'')+'" data-a="bmood" data-n="'+(i+1)+'" aria-pressed="'+on+'">'+esc(m[1])+'</button>'}).join('')+'</div>'+
-    (b.mood?'<label class="sub" for="mood-why" style="display:block;margin-top:12px">Pourquoi je ressens cela ?</label><input id="mood-why" class="field" dir="auto" type="text" maxlength="500" data-f="moodwhy" value="'+esc(b.moodWhy||'')+'" placeholder="Ce qui s’est passé, ce qui m’a fait ressentir ça…">':'')+
+    (b.mood?'<label class="sub" for="mood-why" style="display:block;margin-top:12px">Pourquoi je ressens cela ?</label><input id="mood-why" class="field" dir="auto" type="text" maxlength="1000000" data-f="moodwhy" value="'+esc(b.moodWhy||'')+'" placeholder="Ce qui s’est passé, ce qui m’a fait ressentir ça…">':'')+
     '<p class="muted" style="margin:12px 0 0">Ce qui compte, c’est de reprendre demain, doucement.</p></section>';
   var past=[],i2,kk,dd2,bb;
   for(i2=1;i2<=14;i2++){
@@ -2253,8 +2276,8 @@ function calDetail(k){
   if(bl.better.trim())h+='<p class="dl"><b>Mon effort pour demain :</b> <span dir="auto" style="white-space:pre-wrap">'+esc(bl.better)+'</span></p>';
   if(!o.any&&!o.tasks.length)h+='<p class="muted" style="margin:6px 0">'+(k>t?'Jour à venir. Tu peux y prévoir une tâche.':'Rien de noté ce jour-là.')+'</p>';
   h+='<div class="sub">Tâches de ce jour</div>';
-  if(o.tasks.length)h+=o.tasks.map(function(x){return tick(esc(x.text),x.done,'data-a="task" data-id="'+esc(x.id)+'"')}).join('');
-  h+='<div class="add" style="margin-top:8px"><input id="t-date" type="hidden" value="'+k+'"><input id="t-text" class="field" dir="auto" type="text" placeholder="Prévoir quelque chose ce jour-là" aria-label="Nouvelle tâche"><button class="btn" data-a="add-task">Ajouter</button></div>';
+  if(o.tasks.length)h+=o.tasks.slice().sort(function(a,b){return (a.time||'99')<(b.time||'99')?-1:1}).map(function(x){return taskRow(x,k)}).join('');
+  h+='<div class="stack" style="margin-top:8px"><input id="t-date" type="hidden" value="'+k+'"><input id="t-text" class="field" dir="auto" type="text" placeholder="Prévoir quelque chose ce jour-là" aria-label="Nouvelle tâche"><label class="sub" for="t-time" style="margin:0">Heure (facultatif)</label><input id="t-time" class="field" type="time" aria-label="Heure"><button class="btn" data-a="add-task">Ajouter</button></div><p class="muted" style="margin:6px 0 0;font-size:13px">Ce que vous prévoyez ici apparaît sur l’Accueil le jour même. « Mettre un rappel sur mon téléphone » l’ajoute à l’agenda de votre téléphone, qui vous prévient à l’heure.</p>';
   if(k<=t)h+='<div style="margin-top:12px"><button class="btn ghost" data-a="cal-open" data-k="'+k+'">Ouvrir ce jour pour le compléter</button></div>';
   return h+'</section>';
 }
@@ -2449,7 +2472,7 @@ function lsPut(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeI
 function newKey(){var a=new Uint32Array(2),i,o='';try{crypto.getRandomValues(a)}catch(e){a[0]=Math.random()*4294967295;a[1]=Math.random()*4294967295}for(i=0;i<8;i++)o+=String((i<4?a[0]:a[1])%10);return o}
 function moiCode(){try{return localStorage.getItem(MOILK)||''}catch(e){return ''}}
 function codeHash(c){var h=5381,t='ldj|'+c,i;for(i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return String(h)}
-function moodTa(d,k,lab){return '<label class="sub" style="display:block;margin:12px 0 4px">'+lab+'</label><textarea dir="auto" class="field" style="min-height:70px" maxlength="3000" data-f="mnote" data-k="'+k+'" aria-label="'+esc(lab)+'">'+esc(d.mnote[k]||'')+'</textarea>'}
+function moodTa(d,k,lab){return '<label class="sub" style="display:block;margin:12px 0 4px">'+lab+'</label><textarea dir="auto" class="field" style="min-height:70px" maxlength="1000000" data-f="mnote" data-k="'+k+'" aria-label="'+esc(lab)+'">'+esc(d.mnote[k]||'')+'</textarea>'}
 function moodCard(d){
   var h='<section class="card"><h2>Comment allez-vous aujourd’hui ?</h2><p class="muted" style="margin:0 0 10px">Il n’y a pas de bonne ou de mauvaise réponse. Ce que vous ressentez est à vous, sans jugement.</p><div class="chips" style="margin:0">'+MOODS.map(function(m){var on=d.mood===m[0];return '<button class="chip'+(on?' on':'')+'" data-a="mood" data-v="'+m[0]+'" aria-pressed="'+on+'">'+m[1]+'</button>'}).join('')+'</div>';
   if(d.mood){
@@ -2491,14 +2514,14 @@ function lockSetCard(){
 function moiTile(t,s,l,sub,ic){return '<button class="moit" data-a="nav" data-t="'+t+'" data-s="'+s+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+MIC[ic]+'</svg><b>'+l+'</b><span>'+sub+'</span></button>'}
 function ecRow(e,i){
   var key='ec'+i,sure=V.del===key,tm=e.at?new Date(e.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';
-  if(V.ecedit===i)return '<div class="ent" style="display:block"><textarea id="ec-ed" dir="auto" class="field" style="min-height:90px" maxlength="5000" aria-label="Modifier ce message">'+esc(e.t)+'</textarea><div class="btnrow" style="margin-top:8px"><button class="btn" data-a="ec-save" data-i="'+i+'">Enregistrer</button><button class="btn ghost" data-a="ec-cancel">Annuler</button></div></div>';
+  if(V.ecedit===i)return '<div class="ent" style="display:block"><textarea id="ec-ed" dir="auto" class="field" style="min-height:90px" maxlength="1000000" aria-label="Modifier ce message">'+esc(e.t)+'</textarea><div class="btnrow" style="margin-top:8px"><button class="btn" data-a="ec-save" data-i="'+i+'">Enregistrer</button><button class="btn ghost" data-a="ec-cancel">Annuler</button></div></div>';
   return '<div class="ent" style="align-items:flex-start;gap:8px"><span dir="auto" style="white-space:pre-wrap;flex:1">'+esc(e.t)+(tm?'<br><small class="muted">'+tm+'</small>':'')+'</span><span style="display:flex;flex-direction:column;gap:6px"><button class="btn ghost" style="min-height:40px;min-width:84px" data-a="ec-edit" data-i="'+i+'">Modifier</button><button class="del'+(sure?' sure':'')+'" style="min-height:40px;min-width:84px" data-a="ec-del" data-i="'+i+'">'+(sure?'Confirmer':'Supprimer')+'</button></span></div>';
 }
 function reformCard(d){
   var r=d.reform||{};
   return '<section class="card"><h2>Ma réforme positive</h2><p class="muted" style="margin:0 0 10px">On avance doucement, sans se juger. Chaque jour compte, même un tout petit pas.</p>'+
-   '<label class="sub" style="display:block;margin:0 0 4px">Une chose que j’ai bien faite aujourd’hui</label><textarea dir="auto" class="field" style="min-height:70px" maxlength="3000" data-f="reform" data-k="good" aria-label="Une chose que j’ai bien faite aujourd’hui">'+esc(r.good||'')+'</textarea>'+
-   '<label class="sub" style="display:block;margin:12px 0 4px">Un petit pas que je veux faire demain</label><textarea dir="auto" class="field" style="min-height:70px" maxlength="3000" data-f="reform" data-k="step" aria-label="Un petit pas que je veux faire demain">'+esc(r.step||'')+'</textarea></section>';
+   '<label class="sub" style="display:block;margin:0 0 4px">Une chose que j’ai bien faite aujourd’hui</label><textarea dir="auto" class="field" style="min-height:70px" maxlength="1000000" data-f="reform" data-k="good" aria-label="Une chose que j’ai bien faite aujourd’hui">'+esc(r.good||'')+'</textarea>'+
+   '<label class="sub" style="display:block;margin:12px 0 4px">Un petit pas que je veux faire demain</label><textarea dir="auto" class="field" style="min-height:70px" maxlength="1000000" data-f="reform" data-k="step" aria-label="Un petit pas que je veux faire demain">'+esc(r.step||'')+'</textarea></section>';
 }
 function pfAny(x){return PRAYERS.some(function(p){return (x.pfeel&&x.pfeel[p[0]])||(x.pentries&&x.pentries[p[0]]&&x.pentries[p[0]].length)||(x.pnote&&(x.pnote[p[0]]||'').trim())})}
 function pfText(x){var o=[];PRAYERS.forEach(function(p){var a=[];if(x.pfeel&&x.pfeel[p[0]])a.push(x.pfeel[p[0]]);if(x.pnote&&(x.pnote[p[0]]||'').trim())a.push(x.pnote[p[0]]);((x.pentries&&x.pentries[p[0]])||[]).forEach(function(e){a.push(e.t)});if(a.length)o.push([p[1],a])});return o}
@@ -2557,7 +2580,7 @@ var HOWTO={
  'moi.hub':['À quoi ça sert ?','Un espace rien que pour vous, comme un journal : vous dites comment vous allez, vous vous confiez à Allah, et vous avancez doucement.','Comment faire : choisissez un mot pour votre journée, répondez aux questions si vous en avez envie, ou ouvrez une case.'],
  'moi.journal':['À quoi ça sert ?','Relire ce que vous avez écrit, jour après jour, et voir comment vous avancez.','Comment faire : touchez « Modifier ce jour » pour reprendre ce que vous avez écrit ce jour-là.'],
  'moi.ecrire':['À quoi ça sert ?','Un endroit rien que pour écrire : votre intention du jour, ce que vous confiez à Allah, ce que vous ressentez après la prière, et ce pour quoi vous Le remerciez.','Comment faire : écrivez, puis touchez Ajouter. Chaque message reste dans la liste.'],
- 'moi.dhikr':['À quoi ça sert ?','Compter vos dhikr : SubhanAllah, Alhamdulillah, Allahu akbar, ou les vôtres.','Comment faire : touchez le grand bouton pour compter, l’anneau se remplit et un petit bruit se fait entendre. Le bouton ↑ sur le côté envoie un dhikr tout en haut. Plus bas, vous pouvez ajouter votre propre dhikr (écrivez ce que vous voulez dire et combien de fois), retirer ceux de base ou couper le son.'],
+ 'moi.dhikr':['À quoi ça sert ?','Compter vos dhikr : SubhanAllah, Alhamdulillah, Allahu akbar, ou les vôtres.','Comment faire : touchez le grand bouton pour compter, l’anneau se remplit et un petit bruit se fait entendre. Le bouton ↑ sur le côté envoie un dhikr tout en haut. Le bouton ↺ remet seulement ce compteur à 0 (touchez-le deux fois pour confirmer). Plus bas, vous pouvez ajouter votre propre dhikr (écrivez ce que vous voulez dire et combien de fois), retirer ceux de base ou couper le son.'],
  'moi.habits':['À quoi ça sert ?','Suivre les bonnes habitudes que vous voulez installer.','Comment faire : choisissez vos habitudes, puis cochez-les chaque jour.'],
  'moi.taches':['À quoi ça sert ?','Ne rien oublier de ce que vous avez à faire.','Comment faire : ajoutez une tâche, puis cochez-la quand c’est fait.']
 };
@@ -2729,9 +2752,10 @@ app.addEventListener('click',function(e){
   else if(a==='dhikr'){
     d=W(V.date);d.dhikr[id]=(d.dhikr[id]||0)+1;persist();dhSnd(d.dhikr[id]===dhGoal(id));
     var rg=t.querySelector('.tr-g');if(rg)rg.style.transform='rotate('+(360*Math.min(1,d.dhikr[id]/dhGoal(id))).toFixed(1)+'deg)';var sp=t.querySelector('.tsp');if(sp){sp.classList.remove('go');void sp.offsetWidth;sp.classList.add('go')}var rp=t.querySelector('.tr-p');if(rp)rp.style.strokeDashoffset=(169.65*(1-Math.min(1,d.dhikr[id]/dhGoal(id)))).toFixed(1);t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop')
-    var el=document.getElementById('dh-'+id);if(el){el.textContent=d.dhikr[id];t.classList.toggle('full',d.dhikr[id]>=dhGoal(id))}
+    var el=document.getElementById('dh-'+id);if(el){el.textContent=d.dhikr[id];t.classList.toggle('full',d.dhikr[id]>=dhGoal(id))}var wr=t.parentNode;if(wr&&!wr.querySelector('.dh-rz')){var rb=document.createElement('button');rb.className='dh-rz';rb.setAttribute('data-a','dh-one');rb.setAttribute('data-id',id);rb.setAttribute('aria-label','Remettre à 0');rb.textContent='↺';wr.appendChild(rb)}
   }
   else if(a==='dh-snd'){S.dhSound=(S.dhSound===false);persist();render()}
+  else if(a==='dh-one'){if(V.del==='dz'+id){d=W(V.date);d.dhikr[id]=0;V.del=null;persist()}else V.del='dz'+id;render()}
   else if(a==='dhikr-reset'){if(V.del==='dhrst'){d=W(V.date);Object.keys(d.dhikr).forEach(function(k){d.dhikr[k]=0});V.del=null;persist()}else V.del='dhrst';render()}
   else if(a==='intent'){
     d=W(V.date);d.niyya=t.dataset.t;persist();
@@ -2750,7 +2774,7 @@ app.addEventListener('click',function(e){
   else if(a==='offset'){S.hijriOffset=Number(t.dataset.n);persist();render()}
   else if(a==='add-habit'){
     inp=document.getElementById('newhabit');var name=inp.value.trim();
-    if(name&&!S.habits.some(function(x){return x.name.toLowerCase()===name.toLowerCase()})){S.habits.push({id:uid('h'),name:name.slice(0,100)});persist();render()}
+    if(name&&!S.habits.some(function(x){return x.name.toLowerCase()===name.toLowerCase()})){S.habits.push({id:uid('h'),name:name.slice(0,1e6)});persist();render()}
   }
   else if(a==='idea-habit'){
     var nm=t.dataset.t;
@@ -2763,7 +2787,7 @@ app.addEventListener('click',function(e){
   }
   else if(a==='add-cdua'){
     var ti=document.getElementById('cd-title').value.trim(),tx=document.getElementById('cd-text').value.trim();
-    if(ti){S.customDuas.push({id:uid('c'),title:ti.slice(0,200),text:tx.slice(0,20000),when:V.cwhen});persist();render()}
+    if(ti){S.customDuas.push({id:uid('c'),title:ti.slice(0,1e6),text:tx.slice(0,1e6),when:V.cwhen});persist();render()}
   }
   else if(a==='del-cdua'){
     if(V.del===id){S.customDuas=S.customDuas.filter(function(x){return x.id!==id});V.del=null;persist()}
@@ -2772,7 +2796,7 @@ app.addEventListener('click',function(e){
   }
   else if(a==='add-carnet'){
     var ct=document.getElementById('n-text').value.trim();
-    if(ct){S.carnet.push({id:uid('n'),text:ct.slice(0,2000),date:todayKey(),answered:false});persist();render()}
+    if(ct){S.carnet.push({id:uid('n'),text:ct.slice(0,1e6),date:todayKey(),answered:false});persist();render()}
   }
   else if(a==='carnet-ok'){
     S.carnet.forEach(function(c){if(c.id===id)c.answered=!c.answered});persist();render();
@@ -2783,7 +2807,7 @@ app.addEventListener('click',function(e){
     render();
   }
   else if(a==='bmood'){d=W(V.date);var bn=Number(t.dataset.n);d.bilan.mood=(d.bilan.mood===bn?0:bn);if(!d.bilan.mood)d.bilan.moodWhy='';persist();render()}
-  else if(a==='bl-add'){var bk=t.dataset.k,bi=document.getElementById('bl-in-'+bk),bv=bi?bi.value.replace(/\s+/g,' ').trim():'';if(bv&&['done','good','wrong','better'].indexOf(bk)>=0){d=W(V.date);var bL=blLines(d.bilan[bk]);if(bL.length<60){bL.push(bv.slice(0,300));d.bilan[bk]=bL.join('\n');persist()}}render()}
+  else if(a==='bl-add'){var bk=t.dataset.k,bi=document.getElementById('bl-in-'+bk),bv=bi?bi.value.replace(/\s+/g,' ').trim():'';if(bv&&['done','good','wrong','better'].indexOf(bk)>=0){d=W(V.date);var bL=blLines(d.bilan[bk]);if(bL.length<1000){bL.push(bv.slice(0,1e6));d.bilan[bk]=bL.join('\n');persist()}}render()}
   else if(a==='bl-del'){var bk2=t.dataset.k;if(['done','good','wrong','better'].indexOf(bk2)>=0){d=W(V.date);var bL2=blLines(d.bilan[bk2]);bL2.splice(Number(t.dataset.i),1);d.bilan[bk2]=bL2.join('\n');persist()}render()}
   else if(a==='pper'){V.pper=t.dataset.v==='m'?'m':'w';render()}
   else if(a==='mood'){d=W(V.date);d.mood=(d.mood===t.dataset.v?'':t.dataset.v);persist();render()}
@@ -2794,24 +2818,24 @@ app.addEventListener('click',function(e){
   else if(a==='lk-rec'){V.lkrec=!V.lkrec;V.lkmsg='';V.del=null;render()}
   else if(a==='lk-recover'){var ky=(document.getElementById('lk-key')||{value:''}).value,nc=(document.getElementById('lk-nc')||{value:''}).value;if(!/^\d{4}$/.test(nc))V.lkmsg='Le nouveau code doit avoir 4 chiffres.';else if(codeHash(ky)!==lsGet(MOIKK))V.lkmsg='Cette clé de secours n’est pas la bonne.';else{var nk=newKey();lsPut(MOILK,codeHash(nc));lsPut(MOIKK,codeHash(nk));V.lkmsg='';V.lkrec=false;V.moiOK=true;V.lkkey=nk}render()}
   else if(a==='lk-off'){if(V.del==='lkoff'){lsPut(MOILK,'');lsPut(MOIKK,'');lsPut(MOIHK,'');V.del=null}else V.del='lkoff';render()}
-  else if(a==='ec-add'){var ev=(document.getElementById('ec-new')||{value:''}).value.trim();if(ev){d=W(V.date);if(d.ecrits.length<100){d.ecrits.push({t:ev.slice(0,5000),at:Date.now()});persist()}render()}}
+  else if(a==='ec-add'){var ev=(document.getElementById('ec-new')||{value:''}).value.trim();if(ev){d=W(V.date);if(d.ecrits.length<10000){d.ecrits.push({t:ev.slice(0,1e6),at:Date.now()});persist()}render()}}
   else if(a==='ec-edit'){V.ecedit=Number(t.dataset.i);V.del=null;render()}
   else if(a==='ec-cancel'){V.ecedit=undefined;render()}
-  else if(a==='ec-save'){var si=Number(t.dataset.i),sv=(document.getElementById('ec-ed')||{value:''}).value.trim();d=W(V.date);if(sv&&d.ecrits[si]){d.ecrits[si].t=sv.slice(0,5000);persist()}V.ecedit=undefined;render()}
+  else if(a==='ec-save'){var si=Number(t.dataset.i),sv=(document.getElementById('ec-ed')||{value:''}).value.trim();d=W(V.date);if(sv&&d.ecrits[si]){d.ecrits[si].t=sv.slice(0,1e6);persist()}V.ecedit=undefined;render()}
   else if(a==='jr-open'){var jk=t.dataset.d;if(KEYRE.test(jk)){V.date=jk;V.moi='ecrire';V.tab='moi';V.ecedit=undefined;V.del=null;render();window.scrollTo(0,0)}}
   else if(a==='ec-del'){var ei=Number(t.dataset.i),ek='ec'+ei;if(V.del===ek){d=W(V.date);d.ecrits.splice(ei,1);V.del=null;persist()}else V.del=ek;render()}
-  else if(a==='pm-add'){var pmv=(document.getElementById('pm-new')||{value:''}).value.trim();if(pmv&&S.pmemo.length<40){S.pmemo.push({id:uid('m'),name:pmv.slice(0,400)});persist()}render()}
+  else if(a==='pm-add'){var pmv=(document.getElementById('pm-new')||{value:''}).value.trim();if(pmv&&S.pmemo.length<1000){S.pmemo.push({id:uid('m'),name:pmv.slice(0,1e6)});persist()}render()}
   else if(a==='pm-del'){S.pmemo=S.pmemo.filter(function(x){return x.id!==t.dataset.id});persist();render()}
-  else if(a==='pn-add'){var pi=t.dataset.p,pv=(document.getElementById('pn-new')||{value:''}).value.trim();if(pv){d=W(V.date);if(!d.pentries[pi])d.pentries[pi]=[];if(d.pentries[pi].length<60){d.pentries[pi].push({t:pv.slice(0,3000),at:Date.now()});persist()}render()}}
+  else if(a==='pn-add'){var pi=t.dataset.p,pv=(document.getElementById('pn-new')||{value:''}).value.trim();if(pv){d=W(V.date);if(!d.pentries[pi])d.pentries[pi]=[];if(d.pentries[pi].length<1000){d.pentries[pi].push({t:pv.slice(0,1e6),at:Date.now()});persist()}render()}}
   else if(a==='pn-del'){var dp=t.dataset.p,di=t.dataset.i,dk2='pe'+dp+di;if(V.del===dk2){d=W(V.date);if(di==='o')d.pnote[dp]='';else if(d.pentries[dp])d.pentries[dp].splice(Number(di),1);V.del=null;persist()}else V.del=dk2;render()}
   else if(a==='grat-add'){d=W(V.date);if(d.gratitude.length<20){d.gratitude.push('');persist();render()}}
   else if(a==='mg-open'){V.mg=(V.mg===t.dataset.v)?null:t.dataset.v;V.del=null;render()}
   else if(a==='mg-add'){
     var mk=t.dataset.v,mn=document.getElementById('mg-name').value.trim();
     if(mn){
-      if(mk==='dhikr'){var gl=parseInt((document.getElementById('mg-goal')||{value:''}).value,10);if(!(gl>=1))gl=33;if(gl>100000)gl=100000;S.dhikrs.push({id:uid('d'),name:mn.slice(0,60),goal:gl})}
-      else if(mk==='prayer')S.extraPrayers.push({id:uid('p'),name:mn.slice(0,60)});
-      else S.ramItems.push({id:uid('r'),name:mn.slice(0,100)});
+      if(mk==='dhikr'){var gl=parseInt((document.getElementById('mg-goal')||{value:''}).value,10);if(!(gl>=1))gl=33;if(gl>100000)gl=100000;S.dhikrs.push({id:uid('d'),name:mn.slice(0,1e6),goal:gl})}
+      else if(mk==='prayer')S.extraPrayers.push({id:uid('p'),name:mn.slice(0,1e6)});
+      else S.ramItems.push({id:uid('r'),name:mn.slice(0,1e6)});
       persist();render();
     }
   }
@@ -2832,7 +2856,7 @@ app.addEventListener('click',function(e){
   else if(a==='toggle-note'){V.nopen=(V.nopen===id)?null:id;V.del=null;render()}
   else if(a==='add-note'){
     var nt1=document.getElementById('nt-title').value.trim(),nt2=document.getElementById('nt-text').value.trim();
-    if(nt1||nt2){var nid=uid('t');S.notes.push({id:nid,title:nt1.slice(0,200),text:nt2.slice(0,20000),date:todayKey()});V.nopen=nid;persist();render()}
+    if(nt1||nt2){var nid=uid('t');S.notes.push({id:nid,title:nt1.slice(0,1e6),text:nt2.slice(0,1e6),date:todayKey()});V.nopen=nid;persist();render()}
   }
   else if(a==='del-note'){
     if(V.del===id){S.notes=S.notes.filter(function(x){return x.id!==id});V.del=null;V.nopen=null;persist()}
@@ -2844,12 +2868,13 @@ app.addEventListener('click',function(e){
   else if(a==='rem-later'){V.remHide=true;render()}
   else if(a==='adhan-sel'){try{var sid=t.dataset.id,sv=t.dataset.v==='2'?2:1,mm={};try{mm=JSON.parse(localStorage.getItem('ldj_adhan_voices')||'{}')||{}}catch(e){mm={}}mm[sid]=sv;localStorage.setItem('ldj_adhan_voices',JSON.stringify(mm));if(window.__ad){window.__ad.pause();window.__ad=null}var rowb=t.parentNode.querySelectorAll('[data-a="adhan-sel"]');for(var q=0;q<rowb.length;q++){var on=Number(rowb[q].dataset.v)===sv;rowb[q].className='btn'+(on?'':' ghost');rowb[q].setAttribute('aria-pressed',on?'true':'false');rowb[q].textContent=(on?'✓ ':'')+'Voix '+rowb[q].dataset.v}var pb=document.querySelectorAll('[data-a="adhan-play"]');for(var r=0;r<pb.length;r++){pb[r].textContent='▶ Écouter'}}catch(e){}}
   else if(a==='adhan-play'){try{var pb2=document.querySelectorAll('[data-a="adhan-play"]'),was=t.textContent.indexOf('⏸')===0;for(var r2=0;r2<pb2.length;r2++){pb2[r2].textContent='▶ Écouter'}if(window.__ad){window.__ad.pause();window.__ad=null}if(!was){var au=new Audio('audio/adhan-'+adhanVoice(t.dataset.id)+'.mp3');window.__ad=au;au.onended=function(){for(var k=0;k<pb2.length;k++){pb2[k].textContent='▶ Écouter'}};var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});t.textContent='⏸ Arrêter'}}catch(e){}}
+  else if(a==='task-ics'){S.tasks.forEach(function(x){if(x.id===id){try{var b2=new Blob([taskIcs(x)],{type:'text/calendar'}),u2=URL.createObjectURL(b2),an2=document.createElement('a');an2.href=u2;an2.download='rappel.ics';document.body.appendChild(an2);an2.click();setTimeout(function(){document.body.removeChild(an2);URL.revokeObjectURL(u2)},1500)}catch(e){}}})}
   else if(a==='pt-ics'){try{var b=new Blob([ptIcs()],{type:'text/calendar'}),u=URL.createObjectURL(b),an=document.createElement('a');an.href=u;an.download='rappels-priere.ics';document.body.appendChild(an);an.click();setTimeout(function(){document.body.removeChild(an);URL.revokeObjectURL(u)},1500)}catch(e){}}
   else if(a==='welcome-hide'){try{localStorage.setItem('ldj_welcome_hide','1')}catch(e){}render()}
   else if(a==='qsub'){V.qsub=t.dataset.v==='idx'?'idx':t.dataset.v==='track'?'track':t.dataset.v==='notes'?'notes':'plan';render();window.scrollTo(0,0)}
   else if(a==='qs-read'){var qn=Number(t.dataset.id);if(qn>=1&&qn<=114){qsSet(qn,'r',!qsEntry(qn).r);persist();var sy=window.scrollY;render();window.scrollTo(0,sy)}}
   else if(a==='qs-go'){var gn=Number(t.dataset.id);if(gn>=1&&gn<=114){if(S.quran.cur.s!==gn){qsLoad(gn);V.qdraft=''}persist();render();window.scrollTo(0,0)}}
-  else if(a==='qn-add'){var cs2=S.quran.cur.s,tx=(V.qdraft||'').trim();if(cs2&&tx){var en=S.quran.sr[cs2]||(S.quran.sr[cs2]={r:false,n:[],v:'',p:''});en.n.unshift({id:uid('q'),t:tx.slice(0,20000),d:todayKey()});V.qdraft='';persist();render()}}
+  else if(a==='qn-add'){var cs2=S.quran.cur.s,tx=(V.qdraft||'').trim();if(cs2&&tx){var en=S.quran.sr[cs2]||(S.quran.sr[cs2]={r:false,n:[],v:'',p:''});en.n.unshift({id:uid('q'),t:tx.slice(0,1e6),d:todayKey()});V.qdraft='';persist();render()}}
   else if(a==='qn-del'){V.del=t.dataset.id;render()}
   else if(a==='qn-cancel'){V.del=null;render()}
   else if(a==='qn-del2'){var ds=Number(t.dataset.s),de=S.quran.sr[ds];if(de){de.n=de.n.filter(function(y){return y.id!==t.dataset.id});qsSet(ds,'n',de.n)}V.del=null;persist();render()}
@@ -2889,7 +2914,7 @@ app.addEventListener('click',function(e){
     var ctl=(typeof AbortController!=='undefined')?new AbortController():null,tmo=setTimeout(function(){if(ctl)ctl.abort()},10000);
     fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(qv)+'&count=6&language=fr&format=json',ctl?{signal:ctl.signal}:{}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
       clearTimeout(tmo);var rs=(j&&Array.isArray(j.results)?j.results:[]).filter(function(r){return typeof r.latitude==='number'&&typeof r.longitude==='number'&&r.name}).slice(0,6);
-      V.ptres=rs.map(function(r){return {name:String(r.name).slice(0,60),lat:Math.round(r.latitude*10000)/10000,lon:Math.round(r.longitude*10000)/10000,tz:String(r.timezone||''),label:[r.name,r.admin1,r.country].filter(Boolean).join(', ')}});
+      V.ptres=rs.map(function(r){return {name:String(r.name).slice(0,1e6),lat:Math.round(r.latitude*10000)/10000,lon:Math.round(r.longitude*10000)/10000,tz:String(r.timezone||''),label:[r.name,r.admin1,r.country].filter(Boolean).join(', ')}});
       V.ptmsg=V.ptres.length?'Touchez votre ville dans la liste.':'Aucune ville trouvée. Vérifiez l’orthographe.';render();
     }).catch(function(){clearTimeout(tmo);V.ptmsg='Impossible de chercher pour le moment (connexion ?). Choisissez dans la liste ou utilisez votre position.';V.ptres=[];render()});
   }
@@ -2917,7 +2942,7 @@ app.addEventListener('click',function(e){
   else if(a==='task-idea'){var ti2=document.getElementById('t-text');if(ti2)ti2.value=t.dataset.t}
   else if(a==='add-task'){
     var tt=document.getElementById('t-text').value.trim(),de=document.getElementById('t-date'),dk=(de&&KEYRE.test(de.value))?de.value:V.date;
-    if(tt){S.tasks.push({id:uid('k'),date:dk,text:tt.slice(0,1000),done:false});persist();render()}
+    var tme=document.getElementById('t-time'),tv=(tme&&/^([01]\d|2[0-3]):[0-5]\d$/.test(tme.value))?tme.value:'';if(tt){S.tasks.push({id:uid('k'),date:dk,text:tt.slice(0,1e6),done:false,time:tv});persist();render()}
   }
   else if(a==='del-task'){
     if(V.del===id){S.tasks=S.tasks.filter(function(x){return x.id!==id});V.del=null;persist()}
@@ -2981,7 +3006,7 @@ app.addEventListener('click',function(e){
     var pn=document.getElementById('pj-name').value.trim(),pt=parseFloat(String(document.getElementById('pj-target').value).replace(',','.'));
     if(!pn){V.pmsg='Donnez un nom à votre projet.';render();return}
     if(!(pt>=0))pt=0;var ty=V.ptype||'omra';
-    S.projets.push({id:uid('p'),name:pn.slice(0,60),type:ty,target:Math.min(10000000,Math.round(pt*100)/100),saved:0,lines:(ty==='vacances'?VLINES.map(function(x,i){return {id:uid('l')+i,t:x,amt:0}}):[]),steps:(ty==='autre'||ty==='vacances'?[]:PSTEPS).map(function(x,i){return {id:uid('t')+i,t:x,done:false}})});
+    S.projets.push({id:uid('p'),name:pn.slice(0,1e6),type:ty,target:Math.min(10000000,Math.round(pt*100)/100),saved:0,lines:(ty==='vacances'?VLINES.map(function(x,i){return {id:uid('l')+i,t:x,amt:0}}):[]),steps:(ty==='autre'||ty==='vacances'?[]:PSTEPS).map(function(x,i){return {id:uid('t')+i,t:x,done:false}})});
     V.pmsg='Projet ajouté. Qu’Allah vous facilite.';persist();render()
   }
   else if(a==='pj-money'||a==='pj-less'){
@@ -2989,16 +3014,16 @@ app.addEventListener('click',function(e){
     if(pe&&inp){var pa=parseFloat(String(inp.value).replace(',','.'));if(pa>0){var old0=pe.saved;pe.saved=Math.max(0,Math.min(10000000,Math.round((pe.saved+(a==='pj-money'?pa:-pa))*100)/100));var dl=Math.round((pe.saved-old0)*100)/100;if(!pe.log)pe.log=[];if(dl!==0){pe.log.push({id:uid('m'),date:todayKey(),amt:dl});if(pe.log.length>300)pe.log=pe.log.slice(-300)}persist();render()}}
   }
   else if(a==='pj-step'){S.projets.forEach(function(x){if(x.id===id)x.steps.forEach(function(st){if(st.id===t.dataset.k)st.done=!st.done})});persist();render()}
-  else if(a==='pj-ladd'){var pl=null;S.projets.forEach(function(x){if(x.id===id)pl=x});var lin=document.getElementById('pj-ln-'+id),lt=lin?lin.value.trim().slice(0,60):'';
+  else if(a==='pj-ladd'){var pl=null;S.projets.forEach(function(x){if(x.id===id)pl=x});var lin=document.getElementById('pj-ln-'+id),lt=lin?lin.value.trim().slice(0,1e6):'';
     if(pl&&lt){if(!pl.lines)pl.lines=[];if(pl.lines.length<40){pl.lines.push({id:uid('l'),t:lt,amt:0});persist();render()}}}
   else if(a==='pj-ldel'){S.projets.forEach(function(x){if(x.id===id&&x.lines){x.lines=x.lines.filter(function(l){return l.id!==t.dataset.k});if(x.type==='vacances'&&pjTot(x)>0)x.target=pjTot(x)}});persist();render()}
   else if(a==='pj-ste'){V.ste=id+'|'+t.dataset.k;render();var sni=document.getElementById('pj-sn-'+t.dataset.k);if(sni){sni.focus();try{sni.select()}catch(e){}}}
   else if(a==='pj-ste-no'){V.ste='';render()}
-  else if(a==='pj-ste-ok'){var sk=t.dataset.k,sinp=document.getElementById('pj-sn-'+sk),snv=sinp?sinp.value.trim().slice(0,80):'';
+  else if(a==='pj-ste-ok'){var sk=t.dataset.k,sinp=document.getElementById('pj-sn-'+sk),snv=sinp?sinp.value.trim().slice(0,1e6):'';
     if(snv){S.projets.forEach(function(p){if(p.id===id)p.steps.forEach(function(st){if(st.id===sk)st.t=snv})});V.ste='';persist();render()}}
   else if(a==='pj-stn'){var stk2=id+'|'+t.dataset.k;V.stn=V.stn===stk2?'':stk2;render();var sta=document.querySelector('textarea[data-f="stnote"]');if(sta)sta.focus()}
   else if(a==='pj-stdel'){S.projets.forEach(function(x){if(x.id===id)x.steps=x.steps.filter(function(st){return st.id!==t.dataset.k})});persist();render()}
-  else if(a==='pj-addstep'){var si=document.getElementById('pj-st-'+id),sv=si?si.value.trim():'';if(sv){S.projets.forEach(function(x){if(x.id===id&&x.steps.length<30)x.steps.push({id:uid('t'),t:sv.slice(0,80),done:false})});persist();render()}}
+  else if(a==='pj-addstep'){var si=document.getElementById('pj-st-'+id),sv=si?si.value.trim():'';if(sv){S.projets.forEach(function(x){if(x.id===id&&x.steps.length<30)x.steps.push({id:uid('t'),t:sv.slice(0,1e6),done:false})});persist();render()}}
   else if(a==='pj-tgt'){V.ptg=V.ptg===id?'':id;render();var tgi=document.getElementById('pj-tg-'+id);if(tgi){tgi.focus();try{tgi.select()}catch(e){}}}
   else if(a==='pj-tgt-no'){V.ptg='';render()}
   else if(a==='pj-tgt-ok'){var pe3=null;S.projets.forEach(function(x){if(x.id===id)pe3=x});var tgv=document.getElementById('pj-tg-'+id);
@@ -3018,14 +3043,14 @@ app.addEventListener('click',function(e){
   else if(a==='dp-add'){
     var da=parseFloat(String(document.getElementById('dp-amt').value).replace(',','.')),dn2=document.getElementById('dp-note').value.trim();
     if(!(da>0)){V.pmsg='Indiquez un montant en euros.';render();return}
-    S.depf.push({id:uid('d'),date:todayKey(),amt:Math.min(10000000,Math.round(da*100)/100),cat:V.dcat||'livre',note:dn2.slice(0,80)});
+    S.depf.push({id:uid('d'),date:todayKey(),amt:Math.min(10000000,Math.round(da*100)/100),cat:V.dcat||'livre',note:dn2.slice(0,1e6)});
     V.pmsg='C’est noté. Qu’Allah l’accepte de vous.';persist();render()
   }
   else if(a==='dp-del'){if(V.del===id){S.depf=S.depf.filter(function(x){return x.id!==id});V.del=null;persist()}else{V.del=id}render()}
   else if(a==='lv-add'){
     var lt=document.getElementById('lv-title').value.trim(),ln=document.getElementById('lv-note').value.trim();
     if(!lt){V.pmsg='Écrivez le titre du livre.';render();return}
-    S.livres.push({id:uid('l'),title:lt.slice(0,100),date:todayKey(),note:ln.slice(0,200)});
+    S.livres.push({id:uid('l'),title:lt.slice(0,1e6),date:todayKey(),note:ln.slice(0,1e6)});
     V.pmsg='Livre ajouté. Qu’Allah mette de la baraka dans ce que vous lisez.';persist();render()
   }
   else if(a==='lv-del'){if(V.del===id){S.livres=S.livres.filter(function(x){return x.id!==id});V.del=null;persist()}else{V.del=id}render()}
@@ -3038,7 +3063,7 @@ app.addEventListener('click',function(e){
     var amt=parseFloat(String(document.getElementById('s-amt').value).replace(',','.')),nt=document.getElementById('s-note').value.trim();
     if(!(amt>0))amt=0;
     if(V.skind==='argent'&&!(amt>0)){V.smsg='Indiquez un montant en euros.';render();return}
-    S.sadaqa.push({id:uid('s'),date:todayKey(),amt:Math.min(1000000,Math.round(amt*100)/100),kind:V.skind,note:nt.slice(0,80)});
+    S.sadaqa.push({id:uid('s'),date:todayKey(),amt:Math.min(1000000,Math.round(amt*100)/100),kind:V.skind,note:nt.slice(0,1e6)});
     V.smsg='C’est noté. Qu’Allah l’accepte de vous.';persist();render();
   }
   else if(a==='save-goal'){
@@ -3069,7 +3094,7 @@ app.addEventListener('click',function(e){
 app.addEventListener('input',function(e){
   var t=e.target,f=t.dataset.f;if(!f)return;
   var d;
-  if(f==='moodwhy'){d=W(V.date);d.bilan.moodWhy=t.value.slice(0,500);persist();return}
+  if(f==='moodwhy'){d=W(V.date);d.bilan.moodWhy=t.value.slice(0,1e6);persist();return}
   if(f==='pjlamt'){S.projets.forEach(function(p){if(p.id===t.dataset.id&&p.lines){p.lines.forEach(function(l){if(l.id===t.dataset.k)l.amt=nAmt2(t.value)});pjRefresh(p)}});persist();return}
   if(f==='niyya'){d=W(V.date);d.niyya=t.value;persist();refreshScore()}
   else if(f==='grat'){d=W(V.date);d.gratitude[Number(t.dataset.i)]=t.value;persist();refreshScore()}
@@ -3081,29 +3106,29 @@ app.addEventListener('input',function(e){
   else if(f==='imp'){V.imp=t.value}
   else if(f==='qcv'){var vv=parseInt(t.value,10),cs=S.quran.cur.s;S.quran.cur.v=(vv>=1&&cs&&vv<=SURAHS[cs-1][4])?vv:'';if(cs)qsSet(cs,'v',S.quran.cur.v);persist()}
   else if(f==='qcp'){var pp=parseInt(t.value,10);S.quran.cur.p=(pp>=1&&pp<=604)?pp:'';if(S.quran.cur.s)qsSet(S.quran.cur.s,'p',S.quran.cur.p);persist()}
-  else if(f==='qcdraft'){V.qdraft=t.value.slice(0,20000)}
-  else if(f==='qvn'){qGrow(t);var vk=V.rs+':'+t.dataset.v,vt=t.value.slice(0,5000);if(vt.trim())S.quran.vn[vk]=vt;else delete S.quran.vn[vk];persist()}
-  else if(f==='qnedit'){var es=S.quran.sr[Number(t.dataset.s)];if(es)es.n.forEach(function(y){if(y.id===t.dataset.id)y.t=t.value.slice(0,20000)});persist()}
+  else if(f==='qcdraft'){V.qdraft=t.value.slice(0,1e6)}
+  else if(f==='qvn'){qGrow(t);var vk=V.rs+':'+t.dataset.v,vt=t.value.slice(0,1e6);if(vt.trim())S.quran.vn[vk]=vt;else delete S.quran.vn[vk];persist()}
+  else if(f==='qnedit'){var es=S.quran.sr[Number(t.dataset.s)];if(es)es.n.forEach(function(y){if(y.id===t.dataset.id)y.t=t.value.slice(0,1e6)});persist()}
   else if(f==='jrq'){V.jrq=t.value;var jp=t.selectionStart;render();var jn=document.getElementById('jr-q');if(jn){jn.focus();try{jn.setSelectionRange(jp,jp)}catch(x){}}}
   else if(f==='qnq'){V.qnq=t.value;var pos=t.selectionStart;render();var nq=document.getElementById('qn-q');if(nq){nq.focus();try{nq.setSelectionRange(pos,pos)}catch(x){}}}
   else if(f==='surq'){V.surq=t.value;surFilterDom()}
-  else if(f==='reform'){d=W(V.date);d.reform[t.dataset.k]=t.value.slice(0,3000);persist()}
-  else if(f==='mnote'){d=W(V.date);d.mnote[t.dataset.k]=t.value.slice(0,3000);persist()}
-  else if(f==='pnote'){d=W(V.date);d.pnote[t.dataset.p]=t.value.slice(0,20000);persist()}
-  else if(f==='cdtitle'){S.customDuas.forEach(function(x){if(x.id===t.dataset.id)x.title=t.value.slice(0,200)||'Sans titre'});persist()}
-  else if(f==='cdtext'){S.customDuas.forEach(function(x){if(x.id===t.dataset.id)x.text=t.value.slice(0,20000)});persist()}
-  else if(f==='hname'){S.habits.forEach(function(x){if(x.id===t.dataset.id)x.name=t.value.slice(0,100)||x.name});persist()}
-  else if(f==='ntitle'){S.notes.forEach(function(x){if(x.id===t.dataset.id)x.title=t.value.slice(0,200)});persist()}
-  else if(f==='ptname'){S.pt.name=t.value.slice(0,60);persist()}
-  else if(f==='stnote'){S.projets.forEach(function(p){if(p.id===t.dataset.id)p.steps.forEach(function(st){if(st.id===t.dataset.k)st.n=t.value.slice(0,2000)})});persist()}
-  else if(f==='ntext'){S.notes.forEach(function(x){if(x.id===t.dataset.id)x.text=t.value.slice(0,20000)});persist()}
+  else if(f==='reform'){d=W(V.date);d.reform[t.dataset.k]=t.value.slice(0,1e6);persist()}
+  else if(f==='mnote'){d=W(V.date);d.mnote[t.dataset.k]=t.value.slice(0,1e6);persist()}
+  else if(f==='pnote'){d=W(V.date);d.pnote[t.dataset.p]=t.value.slice(0,1e6);persist()}
+  else if(f==='cdtitle'){S.customDuas.forEach(function(x){if(x.id===t.dataset.id)x.title=t.value.slice(0,1e6)||'Sans titre'});persist()}
+  else if(f==='cdtext'){S.customDuas.forEach(function(x){if(x.id===t.dataset.id)x.text=t.value.slice(0,1e6)});persist()}
+  else if(f==='hname'){S.habits.forEach(function(x){if(x.id===t.dataset.id)x.name=t.value.slice(0,1e6)||x.name});persist()}
+  else if(f==='ntitle'){S.notes.forEach(function(x){if(x.id===t.dataset.id)x.title=t.value.slice(0,1e6)});persist()}
+  else if(f==='ptname'){S.pt.name=t.value.slice(0,1e6);persist()}
+  else if(f==='stnote'){S.projets.forEach(function(p){if(p.id===t.dataset.id)p.steps.forEach(function(st){if(st.id===t.dataset.k)st.n=t.value.slice(0,1e6)})});persist()}
+  else if(f==='ntext'){S.notes.forEach(function(x){if(x.id===t.dataset.id)x.text=t.value.slice(0,1e6)});persist()}
 });
 
 app.addEventListener('change',function(e){
   var t=e.target,f=t.dataset&&t.dataset.f;if(!f)return;
   if(f==='qcs'){var ns=parseInt(t.value,10);V.qdraft='';if(ns>=1&&ns<=114)qsLoad(ns);else S.quran.cur={s:0,v:'',p:''};persist();render()}
   else if(f==='qrec'){qSetRec(t.value)}
-  else if(f==='pjlname'||f==='pjlamt'){S.projets.forEach(function(p){if(p.id===t.dataset.id&&p.lines)p.lines.forEach(function(l){if(l.id===t.dataset.k){if(f==='pjlname'){var nn=t.value.trim().slice(0,60);if(nn)l.t=nn;else t.value=l.t}else{l.amt=nAmt2(t.value)}}});if(p.id===t.dataset.id&&f==='pjlamt')pjRefresh(p)});persist()}
+  else if(f==='pjlname'||f==='pjlamt'){S.projets.forEach(function(p){if(p.id===t.dataset.id&&p.lines)p.lines.forEach(function(l){if(l.id===t.dataset.k){if(f==='pjlname'){var nn=t.value.trim().slice(0,1e6);if(nn)l.t=nn;else t.value=l.t}else{l.amt=nAmt2(t.value)}}});if(p.id===t.dataset.id&&f==='pjlamt')pjRefresh(p)});persist()}
   else if(f==='ptcity'){S.pt.city=t.value;S.pt.set=true;V.ptopen=true;persist();render()}
   else if(f==='ptmeth'){S.pt.method=t.value;V.ptopen=true;persist();render()}
   else if(f==='ptasr'){S.pt.asr=t.value;V.ptopen=true;persist();render()}
