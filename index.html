@@ -1684,6 +1684,7 @@ function qSetRec(v){
 }
 function qErr(m){var el=document.getElementById('q-aerr');if(!el)return;el.textContent=m||'';el.hidden=!m}
 function qPlayUi(){
+  protUi();
   var b=document.getElementById('q-playb');if(!b)return;
   var playing=!!(QPL&&QA&&!QA.paused&&!QA.ended),loading=!!(QPL&&QPL.loading);
   b.className='qpb'+(loading?' ld':(playing?' pl on':''));
@@ -1694,7 +1695,8 @@ function qPlayUi(){
   if(QPL&&QPL.cur){var e=document.getElementById('qv'+QPL.cur);if(e)e.classList.add('playing')}
 }
 function qAudioGuard(){
-  if(QPL&&!(V.tab==='quran'&&V.qsub==='read'&&V.rs===QPL.n&&document.getElementById('q-playb')))qAudioStop();
+  if(QPL&&QPL.prot!==undefined){if(!(V.tab==='quran'&&V.qsub==='prot'))qAudioStop();else protUi()}
+  else if(QPL&&!(V.tab==='quran'&&V.qsub==='read'&&V.rs===QPL.n&&document.getElementById('q-playb')))qAudioStop();
   else qPlayUi();
 }
 function qAudioStop(){
@@ -1755,6 +1757,40 @@ function qPlay(){
 }
 /* ===== Sourates de protection ===== */
 var PROT=[[1,1,0,'Sourate Al-Fatiha','1',['Des compagnons du Prophète ﷺ ont récité Al-Fatiha sur le chef d’une tribu piqué par un scorpion (ou mordu par un serpent). Quand le Prophète ﷺ l’a appris, il a approuvé et demandé comment l’homme avait su que c’était une roqya. Rapporté par Al-Bukhari (n° 5736). Si vous êtes piqué ou mordu, consultez aussi un médecin.']],[2,255,255,'Ayat al-Kursi','Sourate Al-Baqara, 2:255',['Avant de dormir, récitez Ayat al-Kursi en entier : un gardien envoyé par Allah reste auprès de vous pendant la nuit, et Satan ne s’approche pas de vous jusqu’au matin. Rapporté par Al-Bukhari (n° 2311).']],[7,112,115,'Sourate Al-A’raf','7:112-115'],[20,65,69,'Sourate Ta-Ha','20:65-69'],[37,1,10,'Sourate As-Saffat','37:1-10'],[112,1,0,'Sourate Al-Ikhlas','112',['Chaque nuit, en allant au lit, le Prophète ﷺ joignait ses mains, soufflait légèrement dedans en récitant Al-Ikhlas, Al-Falaq et An-Nas, puis les passait sur son corps, en commençant par la tête, le visage et le devant du corps. Il le faisait trois fois. Rapporté par Al-Bukhari (n° 5017).','Dans les deux rak’at de la sunna avant la prière du Fajr, le Prophète ﷺ récitait Al-Kafirun puis Al-Ikhlas. Rapporté par Muslim (n° 726).']],[113,1,0,'Sourate Al-Falaq','113',['Chaque nuit, en allant au lit, le Prophète ﷺ joignait ses mains, soufflait légèrement dedans en récitant Al-Ikhlas, Al-Falaq et An-Nas, puis les passait sur son corps, en commençant par la tête, le visage et le devant du corps. Il le faisait trois fois. Rapporté par Al-Bukhari (n° 5017).']],[114,1,0,'Sourate An-Nas','114',['Chaque nuit, en allant au lit, le Prophète ﷺ joignait ses mains, soufflait légèrement dedans en récitant Al-Ikhlas, Al-Falaq et An-Nas, puis les passait sur son corps, en commençant par la tête, le visage et le devant du corps. Il le faisait trois fois. Rapporté par Al-Bukhari (n° 5017).']],[109,1,0,'Sourate Al-Kafirun','109',['Dans les deux rak’at de la sunna avant la prière du Fajr, le Prophète ﷺ récitait Al-Kafirun puis Al-Ikhlas. Rapporté par Muslim (n° 726).']],[93,1,0,'Sourate Ad-Duha','93'],[36,1,0,'Sourate Ya-Sin','36']];
+function protState(k){if(!(QPL&&QPL.prot===k))return '';if(QPL.loading)return 'ld';return (QA&&!QA.paused&&!QA.ended)?'pl':'pa'}
+function protUi(){
+  var bs=document.querySelectorAll('[data-a="prot-play"]'),i,st,k;
+  for(i=0;i<bs.length;i++){k=Number(bs[i].dataset.k);st=protState(k);bs[i].textContent=st==='ld'?'Chargement…':(st==='pl'?'⏸ Pause':'▶ Écouter');bs[i].setAttribute('aria-pressed',st==='pl')}
+  var er=document.getElementById('prot-err');if(er){var m=QPL&&QPL.prot!==undefined&&QPL.err?QPL.err:(window.PROTERR||'');er.textContent=m;er.hidden=!m}
+}
+function protPlay(k){
+  var x=PROT[k],n=x[0],a0=x[1],b0=x[2]||(QV[n].length-1);
+  window.PROTERR='';
+  if(QPL&&QPL.prot===k&&QA){if(QA.paused)QA.play().catch(function(){});else QA.pause();protUi();return}
+  if(QPL&&QPL.loading)return;
+  if(navigator.onLine===false){window.PROTERR='La récitation demande une connexion internet.';protUi();return}
+  qAudioStop();
+  var rid=qRecId();
+  QPL={n:n,prot:k,rid:rid,loading:true,err:'',ts:null,cur:0,rname:qRecName(rid)};
+  protUi();
+  qRelay('/content/api/v4/chapter_recitations/'+rid+'/'+n,'segments=true',function(e,j){
+    if(!QPL||QPL.prot!==k||QPL.rid!==rid||!QPL.loading)return;
+    var f=j&&j.audio_file,ts=f&&f.timestamps,ta=null,tb=null,i,v;
+    if(ts)for(i=0;i<ts.length;i++){v=+ts[i].verse_key.split(':')[1];if(v===a0)ta=ts[i];if(v===b0)tb=ts[i]}
+    if(e||!f||!f.audio_url||!ta||!tb||!/^https:\/\//.test(f.audio_url)){qAudioStop();window.PROTERR='La récitation n’est pas disponible pour le moment. Réessayez plus tard.';protUi();return}
+    QPL.loading=false;QPL.ts=ts;
+    var au=QA=new Audio();au.preload='metadata';au.src=f.audio_url;
+    var from=ta.timestamp_from/1000+0.01,to=tb.timestamp_to/1000,started=false;
+    function go(){if(started)return;started=true;try{au.currentTime=from}catch(x){}}
+    au.addEventListener('loadedmetadata',go);
+    au.addEventListener('timeupdate',function(){if(QA!==au)return;if(au.currentTime>=to-0.05){qAudioStop()}});
+    au.addEventListener('play',protUi);au.addEventListener('pause',protUi);
+    au.addEventListener('ended',function(){if(QA===au)qAudioStop()});
+    au.addEventListener('error',function(){if(QA!==au)return;qAudioStop();window.PROTERR='La récitation n’a pas pu être lue. Vérifiez votre connexion.';protUi()});
+    au.play().catch(function(){if(QA===au){window.PROTERR='Touchez « Écouter » pour lancer la récitation.';protUi()}});
+    protUi();
+  });
+}
 var PH=null,PHERR=false;
 function phLoad(){if(PH||PHERR)return;fetch('quran-translit.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j['112'])throw 0;PH=j;if(V.tab==='quran'&&V.qsub==='prot')render()}).catch(function(){PHERR=true})}
 function protPref(k){var key='ldj_p'+k;if(V[key]===undefined){var v='1';try{v=localStorage.getItem(key)||'1'}catch(e){}V[key]=(v!=='0')}return V[key]}
@@ -1786,13 +1822,13 @@ function viewProt(){
     qLoad(function(){if(V.tab==='quran'&&V.qsub==='prot')render()});
     return h+'<section class="card"><p class="muted">Chargement du texte…</p></section>';
   }
-  phLoad();
+  phLoad();qLoadRecs(function(){qFillRecs()});
   var pf=protPref('fr'),pp=protPref('ph');
-  h+='<section class="card"><b style="font-family:var(--serif)">Affichage</b><p class="muted" style="margin:4px 0 8px;font-size:14px">Le texte arabe est toujours affiché. Choisissez ce que vous voulez voir en plus.</p><div class="qpl">Traduction française</div><div class="qseg"><button data-a="prot-opt" data-k="fr" data-v="0" aria-pressed="'+(!pf)+'" class="'+(pf?'':'on')+'">Masquée</button><button data-a="prot-opt" data-k="fr" data-v="1" aria-pressed="'+pf+'" class="'+(pf?'on':'')+'">Affichée</button></div><div class="qpl" style="margin-top:8px">Phonétique (pour lire sans l’alphabet arabe)</div><div class="qseg"><button data-a="prot-opt" data-k="ph" data-v="0" aria-pressed="'+(!pp)+'" class="'+(pp?'':'on')+'">Masquée</button><button data-a="prot-opt" data-k="ph" data-v="1" aria-pressed="'+pp+'" class="'+(pp?'on':'')+'">Affichée</button></div>'+(pp?'<p class="muted" style="margin:8px 0 0;font-size:13px">Le trait sur une voyelle (ā) indique qu’on la prolonge. « ʿ » est une lettre arabe propre (le ʿayn). « sh » se lit « ch », « u » se lit « ou ». Pour bien prononcer, écoutez aussi un récitant.</p>':'')+'</section>';
+  h+='<section class="card"><b style="font-family:var(--serif)">Affichage</b><p class="muted" style="margin:4px 0 8px;font-size:14px">Le texte arabe est toujours affiché. Choisissez ce que vous voulez voir en plus.</p><div class="qpl">Traduction française</div><div class="qseg"><button data-a="prot-opt" data-k="fr" data-v="0" aria-pressed="'+(!pf)+'" class="'+(pf?'':'on')+'">Masquée</button><button data-a="prot-opt" data-k="fr" data-v="1" aria-pressed="'+pf+'" class="'+(pf?'on':'')+'">Affichée</button></div><div class="qpl" style="margin-top:8px">Phonétique (pour lire sans l’alphabet arabe)</div><div class="qseg"><button data-a="prot-opt" data-k="ph" data-v="0" aria-pressed="'+(!pp)+'" class="'+(pp?'':'on')+'">Masquée</button><button data-a="prot-opt" data-k="ph" data-v="1" aria-pressed="'+pp+'" class="'+(pp?'on':'')+'">Affichée</button></div>'+(pp?'<p class="muted" style="margin:8px 0 0;font-size:13px">Le trait sur une voyelle (ā) indique qu’on la prolonge. « ʿ » est une lettre arabe propre (le ʿayn). « sh » se lit « ch », « u » se lit « ou ». Pour bien prononcer, écoutez aussi un récitant.</p>':'')+'<div class="qpl" style="margin-top:10px" id="q-recl">Récitant (pour le bouton « Écouter »)</div><select class="field qrs" id="q-rec" data-f="prec" aria-label="Choisir le récitant">'+qRecOpts()+'</select><p id="prot-err" class="muted" style="margin:6px 0 0;color:#a33" hidden></p></section>';
   h+='<p class="muted" style="margin:0 0 8px">Touchez une sourate pour l’ouvrir. Les références citées viennent de recueils authentiques (Al-Bukhari et Muslim).</p>';
   PROT.forEach(function(x,k){
     var open=V.protOpen===k;
-    h+='<section class="card" id="prot'+k+'" style="padding:0;scroll-margin-top:72px"><button class="qrh" style="width:100%;padding:14px 16px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px" data-a="prot-tog" data-k="'+k+'" aria-expanded="'+open+'"><span><b style="font-family:var(--serif);font-size:18px">'+esc(x[3])+'</b><br><span class="muted" style="font-size:14px">'+esc(x[4])+'</span></span><span aria-hidden="true" style="font-size:22px">'+(open?'−':'+')+'</span></button>'+(open?'<div style="padding:0 16px 14px">'+protBody(x)+'<button class="btn ghost" style="width:100%;margin-top:10px" data-a="q-goto" data-s="'+x[0]+'" data-v="'+x[1]+'">Lire dans le Coran, avec mes favoris et notes</button></div>':'')+'</section>';
+    h+='<section class="card" id="prot'+k+'" style="padding:0;scroll-margin-top:72px"><button class="qrh" style="width:100%;padding:14px 16px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px" data-a="prot-tog" data-k="'+k+'" aria-expanded="'+open+'"><span><b style="font-family:var(--serif);font-size:18px">'+esc(x[3])+'</b><br><span class="muted" style="font-size:14px">'+esc(x[4])+'</span></span><span aria-hidden="true" style="font-size:22px">'+(open?'−':'+')+'</span></button>'+(open?'<div style="padding:0 16px 14px"><button class="btn" style="width:100%;margin:0 0 10px" data-a="prot-play" data-k="'+k+'" aria-pressed="false">'+(protState(k)==='pl'?'⏸ Pause':protState(k)==='ld'?'Chargement…':'▶ Écouter')+'</button>'+protBody(x)+'<button class="btn ghost" style="width:100%;margin-top:10px" data-a="q-goto" data-s="'+x[0]+'" data-v="'+x[1]+'">Lire dans le Coran, avec mes favoris et notes</button></div>':'')+'</section>';
   });
   h+='<p class="qcr">Texte arabe : Tanzil Project (tanzil.net), version Uthmani, licence Creative Commons BY 3.0, reproduit sans modification. Traduction française : Muhammad Hamidullah. Phonétique : Tanzil Project (tanzil.net/trans), usage non commercial, mots reproduits sans modification.</p>';
   return h;
@@ -3146,6 +3182,7 @@ app.addEventListener('click',function(e){
   else if(a==='task-ics'){S.tasks.forEach(function(x){if(x.id===id){try{var b2=new Blob([taskIcs(x)],{type:'text/calendar'}),u2=URL.createObjectURL(b2),an2=document.createElement('a');an2.href=u2;an2.download='rappel.ics';document.body.appendChild(an2);an2.click();setTimeout(function(){document.body.removeChild(an2);URL.revokeObjectURL(u2)},1500)}catch(e){}}})}
   else if(a==='pt-ics'){try{var b=new Blob([ptIcs()],{type:'text/calendar'}),u=URL.createObjectURL(b),an=document.createElement('a');an.href=u;an.download='rappels-priere.ics';document.body.appendChild(an);an.click();setTimeout(function(){document.body.removeChild(an);URL.revokeObjectURL(u)},1500)}catch(e){}}
   else if(a==='welcome-hide'){try{localStorage.setItem('ldj_welcome_hide','1')}catch(e){}render()}
+  else if(a==='prot-play'){protPlay(Number(t.dataset.k))}
   else if(a==='prot-opt'){var ok='ldj_p'+t.dataset.k;V[ok]=(t.dataset.v==='1');try{localStorage.setItem(ok,V[ok]?'1':'0')}catch(e){}render()}
   else if(a==='prot-tog'){var pk=Number(t.dataset.k);V.protOpen=V.protOpen===pk?-1:pk;render();if(V.protOpen===pk){var pe=document.getElementById('prot'+pk);if(pe&&pe.scrollIntoView)pe.scrollIntoView({block:'start'})}}
   else if(a==='qsub'){V.qsub=t.dataset.v==='idx'?'idx':t.dataset.v==='track'?'track':t.dataset.v==='notes'?'notes':'plan';render();window.scrollTo(0,0)}
@@ -3408,6 +3445,7 @@ app.addEventListener('change',function(e){
   var t=e.target,f=t.dataset&&t.dataset.f;if(!f)return;
   if(f==='qcs'){var ns=parseInt(t.value,10);V.qdraft='';if(ns>=1&&ns<=114)qsLoad(ns);else S.quran.cur={s:0,v:'',p:''};persist();render()}
   else if(f==='qrec'){qSetRec(t.value)}
+  else if(f==='prec'){var pid=parseInt(t.value,10);if(pid>0){V.qrec=pid;try{localStorage.setItem('ldj_qrec',String(pid))}catch(e){}if(QPL&&QPL.prot!==undefined){var pk=QPL.prot;qAudioStop();protPlay(pk)}}}
   else if(f==='pjlname'||f==='pjlamt'){S.projets.forEach(function(p){if(p.id===t.dataset.id&&p.lines)p.lines.forEach(function(l){if(l.id===t.dataset.k){if(f==='pjlname'){var nn=t.value.trim().slice(0,1e6);if(nn)l.t=nn;else t.value=l.t}else{l.amt=nAmt2(t.value)}}});if(p.id===t.dataset.id&&f==='pjlamt')pjRefresh(p)});persist()}
   else if(f==='ptcity'){S.pt.city=t.value;S.pt.set=true;V.ptopen=true;persist();render()}
   else if(f==='ptmeth'){S.pt.method=t.value;V.ptopen=true;persist();render()}
