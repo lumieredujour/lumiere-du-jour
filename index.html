@@ -1628,6 +1628,7 @@ function viewReader(){
 function qVnEditor(i,v){return '<div class="qvn"><textarea dir="auto" class="field" data-f="qvn" data-v="'+i+'" maxlength="1000000" placeholder="Ma note sur ce verset…" aria-label="Ma note sur le verset '+i+'">'+esc(v||'')+'</textarea></div>'}
 function qGrow(el){el.style.height='auto';el.style.height=Math.max(76,el.scrollHeight+2)+'px'}
 function qAfterRender(){qAudioGuard();
+  if((V.tab==='quran'&&V.qsub==='read'&&V.qlo)||(V.tab==='quran'&&V.qsub==='prot'))qLoadRecs(qFillRecs);
   if(V.tab==='quran'&&V.qsub==='read')Array.prototype.forEach.call(document.querySelectorAll('.qvn textarea'),qGrow);
   if(!(V.tab==='quran'&&V.qsub==='read'&&V.rsPos&&QV))return;
   V.rsPos=false;V.qlock=true;if(V.qpanOpen){V.qpanOpen=false;var pn0=document.getElementById('q-panel');if(pn0)pn0.hidden=false}
@@ -1761,6 +1762,7 @@ function qPlay(){
   });
 }
 /* ===== Apprendre un passage ===== */
+document.addEventListener('focusin',function(e){var t=e.target;if(t&&(t.id==='ql-rec'||t.id==='q-rec')&&!QRECS){QRLOAD=false;qLoadRecs(qFillRecs)}});
 function qlPrefs(){if(!V.qlp){var p={r:3,m:'v',s:1};try{var j=JSON.parse(localStorage.getItem('ldj_ql')||'null');if(j){if(j.r>=0)p.r=j.r;if(j.m==='v'||j.m==='p')p.m=j.m;if(j.s>0)p.s=j.s}}catch(e){}V.qlp=p}return V.qlp}
 function qKeep(nq){var o=S.quran||{};['sr','fav','vn','hl','mem'].forEach(function(k){nq[k]=o[k]||{}});nq.cur=o.cur||{s:0,v:'',p:''};return nq}
 function memKey(n,f,t){return n+':'+f+'-'+t}
