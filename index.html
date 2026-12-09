@@ -92,6 +92,7 @@ button{cursor:pointer}
 .cal button,.cal .empty{min-height:54px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:2px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 .cal .empty{border-color:transparent;background:transparent}
 .cal button .n{font-size:15px;font-weight:600}
+.cyg{gap:4px 0}.cyg button{border-radius:10px}.cyg button.in{background:rgba(194,80,109,.22);border-color:transparent;border-radius:0}.cyg button.in.rl{border-top-left-radius:12px;border-bottom-left-radius:12px}.cyg button.in.rr{border-top-right-radius:12px;border-bottom-right-radius:12px}.cyg button.st{background:#c2506d;color:#fff}.cyg button.en{background:#7d5aa6;color:#fff}.cyg button.pr{border:1.5px dashed #c2506d;background:transparent}.cyg button.st .hj,.cyg button.en .hj{color:#fff}.cyg button.sel{outline:2px solid var(--accent);outline-offset:-2px}.cal.cyg button.sel{background:var(--bg);color:var(--ink);border-color:var(--accent)}.cal.cyg button.sel.in{background:rgba(194,80,109,.22)}.cal.cyg button.sel.st{background:#c2506d;color:#fff}.cal.cyg button.sel.en{background:#7d5aa6;color:#fff}.cal.cyg button.sel .hj{color:inherit}.cyg .dots i.g{background:#2e7d5b}.cyg .dots i.o{background:#e08a1e}.legend i.cs{background:#c2506d}.legend i.cm{background:rgba(194,80,109,.35)}.legend i.ce{background:#7d5aa6}.legend i.cp{background:transparent;border:1.5px dashed #c2506d}
 .cal button .hj{font-size:10px;color:var(--muted)}
 .cal button.today{border-color:var(--accent);border-width:2px}
 .cal button.sel{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -103,7 +104,7 @@ button{cursor:pointer}
 .dots i.c{border-radius:1px}
 .cal button.sel .dots i{background:var(--accent-ink)}
 .cal button.sel .dots i.b{background:transparent;border-color:var(--accent-ink)}
-.qrep{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:0 0 10px;box-shadow:0 1px 0 var(--line)}.qrep b{display:block;font-size:14px;margin-bottom:6px}.qrep small{display:block;margin-top:6px;color:var(--muted);font-size:12px}.qrc{display:flex;flex-wrap:wrap;gap:6px}.qrb{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.qrep{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:0 0 10px;box-shadow:0 1px 0 var(--line)}.qrep b{display:block;font-size:14px;margin-bottom:6px}.qrep small{display:block;margin-top:6px;color:var(--muted);font-size:12px}.qrc{display:flex;flex-wrap:wrap;gap:6px}.qrh{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;border:0;padding:4px 0;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;text-align:left;min-height:40px}.qrl{display:flex;flex-direction:column;gap:6px;margin-top:6px}.qrr{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;color:var(--ink);cursor:pointer}.qrt{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}.qra{font-size:20px;font-family:var(--serif);text-align:right}.qrn{font-size:13px;color:var(--muted)}.qrb{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .cal button.lv0{background:rgba(196,72,72,.16)}.cal button.lv1{background:rgba(230,160,40,.24)}.cal button.lv2{background:rgba(90,170,120,.26)}.cal button.lv3{background:rgba(212,175,55,.5);border-color:var(--gold)}
 .cal button .fc{position:absolute;top:1px;right:3px;font-size:11px;line-height:1}.cal button{position:relative}
 .lvrow{display:flex;gap:10px;align-items:center;padding:6px 0}.lvsw{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:15px}
@@ -1102,6 +1103,12 @@ function homeTasksCard(){
   if(!L.length)return '';
   return '<section class="card"><h2>Mes tâches du jour</h2>'+L.map(function(x){return tick(tdot(x)+(x.time?'<b>'+esc(x.time)+'</b> · ':'')+esc(x.text)+(x.date<t?'<br><span class="muted">prévu le '+esc(frShort(x.date))+'</span>':''),x.done,'data-a="task" data-id="'+esc(x.id)+'"')}).join('')+'<button class="link" data-a="nav" data-t="moi" data-s="taches">Voir toutes mes tâches</button></section>';
 }
+function homeSoonCard(){
+  var t=todayKey();if(V.date!==t)return '';
+  var L=S.tasks.filter(function(x){return x.date>t&&x.date<=addDays(t,7)&&!x.done}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:((a.time||'99')<(b.time||'99')?-1:1)});
+  if(!L.length)return '';
+  return '<section class="card"><h2>Bientôt</h2><p class="muted" style="margin:0 0 6px;font-size:13px">Ce que vous avez prévu dans les 7 prochains jours.</p>'+L.map(function(x){return '<div class="ent" style="display:block"><span class="muted" style="font-size:13px">'+esc(frShort(x.date))+(x.time?' · '+esc(x.time):'')+'</span><div dir="auto">'+tdot(x)+esc(x.text)+'</div></div>'}).join('')+'<button class="link" data-a="nav" data-t="more" data-s="cal">Ouvrir l’agenda</button></section>';
+}
 function homeNotesCard(){
   if(!S.notes.length)return '';
   var L=S.notes.slice().reverse().slice(0,3);
@@ -1113,7 +1120,7 @@ function viewToday(){
   h+='<section class="card score"><div class="ring-wrap">'+ring(s.pct)+'<div class="ring-num" id="scoreNum">'+s.done+'/'+s.total+'</div></div><div><div class="score-title">Ma journée</div><div class="muted" id="scoreMsg">'+scoreText(s.pct)+'</div></div></section>';
   h+=whiteDaysCard();
   h+=ptCard();
-  h+=homeTasksCard()+homeNotesCard();
+  h+=homeTasksCard()+homeSoonCard()+homeNotesCard();
   h+=ramCard();
   var yb=(V.date===todayKey()&&peek(addDays(V.date,-1)))?peek(addDays(V.date,-1)).bilan.better.trim():'';
   if(yb)h+='<section class="card"><h2>Mon effort du jour</h2><p class="fr" style="margin:0">'+esc(yb)+'</p></section>';
@@ -1570,6 +1577,19 @@ function qShowFr(){if(V.qfr===undefined){var v='1';try{v=localStorage.getItem('l
 function qShowNotes(){if(V.qnt===undefined){var v='0';try{v=localStorage.getItem('ldj_qnt')||'0'}catch(e){}V.qnt=(v==='1')}return V.qnt}
 function qFs(){if(!V.qfs){var n=28;try{n=parseInt(localStorage.getItem('ldj_qfs'),10)||28}catch(e){}V.qfs=n}return Math.max(20,Math.min(44,V.qfs))}
 function qStart(n){if(V.rsGo&&n===V.rs){var g=parseInt(V.rsGo,10);return Math.max(1,Math.min(SURAHS[n-1][4],g||1))}var e=qsEntry(n),c=S.quran.cur,v=parseInt(e.v,10)||((c.s===n&&parseInt(c.v,10))||1),max=SURAHS[n-1][4];return Math.max(1,Math.min(max,v))}
+function qRepInner(n){
+  var vs=QV&&QV[n]?QV[n]:null;if(!vs)return '';
+  var mkv=[],mi;for(mi=1;mi<vs.length;mi++){var mky=n+':'+mi;if(S.quran.fav[mky]||S.quran.hl[mky]||S.quran.vn[mky])mkv.push(mi)}
+  if(!mkv.length)return '';
+  var op=!!V.qrop;
+  var h='<div class="qrep" role="note"><button class="qrh" data-a="q-rep" aria-expanded="'+op+'"><span><b>★ Mes versets gardés</b> · '+mkv.length+' verset'+(mkv.length>1?'s':'')+'</span><span aria-hidden="true">'+(op?'−':'+')+'</span></button>';
+  if(op){
+    h+='<div class="qrl">'+mkv.map(function(mi){var mky=n+':'+mi,t=String(vs[mi]||''),w=t.split(' ').slice(0,6).join(' ')+(t.split(' ').length>6?' …':''),nt=S.quran.vn[mky]||'';
+      return '<button class="qrr" data-a="q-jump" data-v="'+mi+'" aria-label="Aller au verset '+mi+'"><span class="qrt">'+(S.quran.hl[mky]?'<span class="qsw '+S.quran.hl[mky]+'"></span>':'')+(S.quran.fav[mky]?'★ ':'')+(nt?'✎ ':'')+'verset '+mi+'</span><span class="qra" lang="ar" dir="rtl">'+esc(w)+'</span>'+(nt?'<span class="qrn" dir="auto">'+esc(nt.length>120?nt.slice(0,120)+'…':nt)+'</span>':'')+'</button>'}).join('')+'</div><small>★ favori · ✎ note · pastille = couleur choisie. Touchez un verset pour y aller.</small>';
+  }
+  return h+'</div>';
+}
+function qRepRefresh(){var w=document.getElementById('qrep-wrap');if(w&&V.tab==='quran'&&V.qsub==='read')w.innerHTML=qRepInner(V.rs)}
 function viewReader(){
   var n=V.rs,x=SURAHS[n-1],fr0=qShowFr(),h='<div class="qbar"><button data-a="q-back" aria-label="Retour aux sourates">←</button><div class="qt">'+esc(x[1])+'<small id="q-pos">'+x[4]+' versets</small></div><button class="qpb" id="q-playb" data-a="q-play" aria-label="Écouter la récitation"><i></i></button><button data-a="q-aa" aria-label="Réglages de lecture" aria-expanded="false">Aa</button></div><div id="q-aerr" class="qerr" role="status" hidden></div>'+
     '<div id="q-panel" class="qpan" hidden><div class="qpl">Affichage</div><div class="qseg"><button data-a="q-mode" data-v="ar" aria-pressed="'+(!fr0)+'" class="'+(fr0?'':'on')+'">Arabe</button><button data-a="q-mode" data-v="arfr" aria-pressed="'+fr0+'" class="'+(fr0?'on':'')+'">Arabe + français</button></div><div class="qpl">Notes du traducteur (explications sous le français)</div><div class="qseg"><button data-a="q-nt" data-v="0" aria-pressed="'+(!qShowNotes())+'" class="'+(qShowNotes()?'':'on')+'">Masquées</button><button data-a="q-nt" data-v="1" aria-pressed="'+qShowNotes()+'" class="'+(qShowNotes()?'on':'')+'">Affichées</button></div><div class="qpl" id="q-recl">Récitant (écoute avec le bouton ▶ en haut)</div><select class="field qrs" id="q-rec" data-f="qrec" aria-label="Choisir le récitant">'+qRecOpts()+'</select><div class="qpl">Taille du texte</div><div class="qseg"><button data-a="q-fs" data-v="-2" aria-label="Plus petit">A−</button><button data-a="q-fs" data-v="2" aria-label="Plus grand">A+</button></div><p class="qpl" style="margin:8px 0 2px">Sous chaque verset : Favori, Couleur, Note. Votre place est enregistrée toute seule. La récitation demande une connexion internet.</p></div>';
@@ -1581,8 +1601,7 @@ function viewReader(){
   var vs=QV[n],cur=qStart(n),fs=qFs(),mk=qsEntry(n).v||(S.quran.cur.s===n?S.quran.cur.v:'');
   var bis=(QV[1]&&QV[1][1])||'';
   h+='<div style="--qfs:'+fs+'px">';
-  var mkv=[];for(var mi=1;mi<vs.length;mi++){var mky=n+':'+mi;if(S.quran.fav[mky]||S.quran.hl[mky]||S.quran.vn[mky])mkv.push(mi)}
-  if(mkv.length)h+='<div class="qrep" role="note"><b>Mes repères dans cette sourate</b><div class="qrc">'+mkv.map(function(mi){var mky=n+':'+mi;return '<button class="qrb" data-a="q-jump" data-v="'+mi+'" aria-label="Aller au verset '+mi+'">'+(S.quran.hl[mky]?'<span class="qsw '+S.quran.hl[mky]+'"></span>':'')+(S.quran.fav[mky]?'★ ':'')+(S.quran.vn[mky]?'✎ ':'')+'verset '+mi+'</button>'}).join('')+'</div><small>★ favori · ✎ note · pastille = couleur choisie. Touchez pour y aller.</small></div>';
+  h+='<div id="qrep-wrap">'+qRepInner(n)+'</div>';
   if(n!==1&&n!==9)h+='<p class="qbis" lang="ar" style="font-size:'+(fs+2)+'px">'+esc(bis)+'</p>';
   for(var i=1;i<vs.length;i++){
     var t=vs[i];
@@ -2518,11 +2537,155 @@ function lockSetCard(){
   }
   h+='<p class="muted" style="margin:0 0 10px">'+(has?'Votre espace est protégé par un code.':'Mettez un code à 4 chiffres pour que personne ne lise vos écrits.')+' Le code protège des regards. Vos écrits restent enregistrés dans l’appli sur cet appareil, et si vous avez un compte, ils sont aussi sauvegardés en ligne pour la synchronisation.</p>';
   if(V.dets.lkset){
-    h+='<input id="lk-new" class="field num" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Nouveau code (4 chiffres)" aria-label="Nouveau code"><input id="lk-new2" class="field num" style="margin-top:8px" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Répétez le code" aria-label="Répétez le code"><input id="lk-hint" class="field" style="margin-top:8px" type="text" maxlength="60" placeholder="Un indice, facultatif (ex. une date qui compte)" aria-label="Indice facultatif" value="'+esc(lsGet(MOIHK))+'"><p class="muted" style="margin:6px 0 0;color:#c0392b" aria-live="polite">'+esc(V.lkmsg||'')+'</p><button class="btn" style="width:100%;margin-top:8px" data-a="lk-save">Enregistrer le code</button><button class="link" data-a="dtog" data-k="lkset">Annuler</button>';
+    h+='<input id="lk-new" class="field num" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Nouveau code (4 chiffres)" aria-label="Nouveau code"><input id="lk-new2" class="field num" style="margin-top:8px" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Répétez le code" aria-label="Répétez le code"><input id="lk-hint" class="field" style="margin-top:8px" type="text" maxlength="60" placeholder="Un indice, facultatif (ex. une date qui compte)" aria-label="Indice facultatif" value="'+esc(lsGet(MOIHK)||'')+'"><p class="muted" style="margin:6px 0 0;color:#c0392b" aria-live="polite">'+esc(V.lkmsg||'')+'</p><button class="btn" style="width:100%;margin-top:8px" data-a="lk-save">Enregistrer le code</button><button class="link" data-a="dtog" data-k="lkset">Annuler</button>';
   }else{
     h+='<button class="btn ghost" style="width:100%" data-a="dtog" data-k="lkset">'+(has?'Changer le code':'🔒 Mettre un code')+'</button>'+(has?'<button class="link" data-a="lk-off">'+(V.del==='lkoff'?'Confirmer : retirer le code':'Retirer le code')+'</button>':'');
   }
   return h+'</section>';
+}
+/* ===== Mon cycle : suivi des règles, gardé sur cet appareil et protégé par un code ===== */
+var CYK='ldj_cycle',CYC='ldj_cy_code',CYKEY='ldj_cy_key',CYH='ldj_cy_hint',CYQ='ldj_cy_q',CYA='ldj_cy_a',CYD=null;
+var CYQS=['Le prénom de ma grand-mère','La ville où je suis née','Mon plat préféré','Le prénom de mon premier enfant','Le nom de ma première école'];
+function cyG(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+function cyP(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}}
+function cyLoad(){
+  if(CYD)return CYD;
+  var o=null;try{o=JSON.parse(cyG(CYK)||'null')}catch(e){o=null}
+  o=o&&typeof o==='object'?o:{};
+  var p=(Array.isArray(o.p)?o.p:[]).filter(function(x){return x&&KEYRE.test(x.s)&&(!x.e||KEYRE.test(x.e))}).map(function(x){return {id:String(x.id||('c'+x.s)),s:x.s,e:x.e||''}});
+  var d={};if(o.d&&typeof o.d==='object'){Object.keys(o.d).forEach(function(k){var v=o.d[k];if(KEYRE.test(k)&&v&&typeof v==='object'){var f=v.f==='bien'||v.f==='pasbien'?v.f:'',n=String(v.n||'').slice(0,1e6);if(f||n)d[k]={f:f,n:n}}})}
+  p.sort(function(a,b){return a.s<b.s?-1:1});
+  var se=o.set&&typeof o.set==='object'?o.set:{},sl=parseInt(se.len,10),sd=parseInt(se.dur,10);
+  CYD={p:p,d:d,set:{len:(sl>=15&&sl<=60)?sl:0,dur:(sd>=1&&sd<=15)?sd:0}};return CYD;
+}
+function cySave(){cyLoad().p.sort(function(a,b){return a.s<b.s?-1:1});cyP(CYK,JSON.stringify(CYD))}
+function cyEndOf(p){return p.e||todayKey()}
+function cyAt(k){var ps=cyLoad().p,i;for(i=0;i<ps.length;i++){if(ps[i].s<=k&&k<=cyEndOf(ps[i]))return ps[i]}return null}
+function cyOpen(){var ps=cyLoad().p,i;for(i=0;i<ps.length;i++){if(!ps[i].e)return ps[i]}return null}
+function cyId(){return 'c'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36)}
+function cyDays(p){return Math.round((fromKey(cyEndOf(p))-fromKey(p.s))/864e5)+1}
+function cyStats(){
+  var ps=cyLoad().p,st=ps.map(function(p){return p.s}),gaps=[],i,sum=0,dur=[];
+  for(i=1;i<st.length;i++){var g=Math.round((fromKey(st[i])-fromKey(st[i-1]))/864e5);if(g>=15&&g<=60)gaps.push(g)}
+  gaps=gaps.slice(-6);gaps.forEach(function(g){sum+=g});
+  ps.forEach(function(p){if(p.e)dur.push(cyDays(p))});
+  var ds=0;dur.slice(-6).forEach(function(x){ds+=x});
+  var se=cyLoad().set,hl=gaps.length?Math.round(sum/gaps.length):0,hd=dur.length?Math.round(ds/Math.min(6,dur.length)):0;
+  var len=se.len||hl,dl=se.dur||hd;
+  return {len:len,dur:dl,mine:!!se.len,next:(len&&ps.length)?addDays(ps[ps.length-1].s,len):''};
+}
+function cyMsg(m){V.cymsg=m||''}
+function cyStart(k){
+  if(k>todayKey()){cyMsg('Cette date n’est pas encore arrivée.');return}
+  var p=cyAt(k),o=cyOpen();
+  if(p){p.s=k<p.s?k:p.s;if(k!==p.s)p.s=k}
+  else if(o&&o.s!==k){cyMsg('Des règles sont déjà en cours depuis le '+frDate(o.s)+'. Marquez d’abord leur fin.');return}
+  else cyLoad().p.push({id:cyId(),s:k,e:''});
+  cyMsg('');cySave();
+}
+function cyEnd(k){
+  if(k>todayKey()){cyMsg('Cette date n’est pas encore arrivée.');return}
+  var p=cyAt(k)||cyOpen();
+  if(!p||p.s>k){cyMsg('Marquez d’abord le début des règles.');return}
+  p.e=k;cyMsg('');cySave();
+}
+function cyFace(k){var v=cyLoad().d[k];return v?v.f:''}
+function cyCell(k,n,sel,today,stats){
+  var p=cyAt(k),cl='',lab=frDate(k),fc=cyFace(k),dots='';
+  if(p){
+    cl+='in ';var isS=p.s===k,isE=(p.e===k);
+    if(isS){cl+='st ';lab+=', début des règles'}
+    else if(isE){cl+='en ';lab+=', fin des règles'}
+    else lab+=', pendant les règles';
+    var dow=(fromKey(k).getDay()+6)%7;
+    if(isS||dow===0)cl+='rl ';
+    if(isE||dow===6||(!p.e&&k===todayKey()))cl+='rr ';
+  }else if(stats.next&&k>todayKey()&&k>=stats.next&&k<addDays(stats.next,Math.max(stats.dur,4))){cl+='pr ';lab+=', règles estimées'}
+  if(fc==='bien'){dots+='<i class="g"></i>';lab+=', je me sentais bien'}else if(fc==='pasbien'){dots+='<i class="o"></i>';lab+=', je ne me sentais pas bien'}
+  return '<button class="'+cl+(sel?'sel ':'')+(today?'today ':'')+'" data-a="cy-sel" data-k="'+k+'" aria-label="'+esc(lab)+'" aria-pressed="'+sel+'"><span class="n">'+n+'</span><span class="dots">'+dots+'</span></button>';
+}
+function cyInit(){var t=fromKey(todayKey());if(V.cym===undefined){V.cym=t.getMonth();V.cyy=t.getFullYear()}}
+function cyHome(){
+  var t=todayKey(),o=cyOpen(),h='<section class="card"><h2>Où j’en suis</h2>';
+  if(o){h+='<p style="margin:0 0 10px">Vos règles ont commencé le <b>'+esc(frDate(o.s))+'</b> (jour '+cyDays(o)+').</p><button class="btn" style="width:100%" data-a="cy-end-today">Mes règles sont terminées aujourd’hui</button>'}
+  else{h+='<p class="muted" style="margin:0 0 10px">Pas de règles en cours.</p><button class="btn" style="width:100%" data-a="cy-start-today">Mes règles ont commencé aujourd’hui</button>'}
+  h+='<p class="muted" style="margin:8px 0 0;color:#c0392b" aria-live="polite">'+esc(V.cymsg||'')+'</p></section>';
+  return h;
+}
+function cyCal(){
+  cyInit();var y=V.cyy,m=V.cym,first=new Date(y,m,1),off=(first.getDay()+6)%7,nd=new Date(y,m+1,0).getDate(),t=todayKey(),st=cyStats();
+  var title=new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric'}).format(first);
+  var h='<section class="card"><div class="calh"><button class="icon-btn" data-a="cy-m" data-n="-1" aria-label="Mois précédent">‹</button><div class="t">'+esc(title)+'</div><button class="icon-btn" data-a="cy-m" data-n="1" aria-label="Mois suivant">›</button></div><div class="cal cyg">';
+  ['L','M','M','J','V','S','D'].forEach(function(w){h+='<div class="wd" aria-hidden="true">'+w+'</div>'});
+  var i;for(i=0;i<off;i++)h+='<div class="empty"></div>';
+  for(i=1;i<=nd;i++){var k=y+'-'+pad(m+1)+'-'+pad(i);h+=cyCell(k,i,k===V.cysel,k===t,st)}
+  h+='</div><div class="legend"><span><i class="cs"></i>Début</span><span><i class="cm"></i>Pendant</span><span><i class="ce"></i>Fin</span><span><i class="cp"></i>Estimé</span></div><p class="muted" style="margin:8px 0 0;font-size:13px">Touchez un jour pour dire comment vous alliez et écrire ce qui s’est passé.</p></section>';
+  return h;
+}
+function cyDetail(){
+  var k=V.cysel||todayKey(),v=cyLoad().d[k]||{f:'',n:''},p=cyAt(k);
+  var h='<section class="card" id="cy-detail"><h2>'+esc(frDate(k))+'</h2>';
+  if(p)h+='<p class="muted" style="margin:0 0 8px">'+(p.s===k?'Premier jour des règles.':p.e===k?'Dernier jour des règles.':'Jour de règles (du '+esc(frDate(p.s))+(p.e?' au '+esc(frDate(p.e)):' à aujourd’hui')+').')+'</p>';
+  h+='<div class="chips" style="margin:0 0 10px"><button class="chip'+(v.f==='bien'?' on':'')+'" data-a="cy-feel" data-v="bien" aria-pressed="'+(v.f==='bien')+'">Je me sentais bien</button><button class="chip'+(v.f==='pasbien'?' on':'')+'" data-a="cy-feel" data-v="pasbien" aria-pressed="'+(v.f==='pasbien')+'">Je ne me sentais pas bien</button></div>';
+  h+='<label class="sub" style="display:block;margin:0 0 4px">Ce qui s’est passé, ce que je ressentais</label><textarea dir="auto" class="field" style="min-height:90px" maxlength="1000000" data-f="cynote" aria-label="Note du jour">'+esc(v.n)+'</textarea>';
+  h+='<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn ghost" style="flex:1" data-a="cy-ds" data-k="'+k+'">Début des règles ce jour</button><button class="btn ghost" style="flex:1" data-a="cy-de" data-k="'+k+'">Fin des règles ce jour</button></div></section>';
+  return h;
+}
+function cyInfo(){
+  var st=cyStats(),ps=cyLoad().p,h='<section class="card"><h2>Mon cycle en un coup d’œil</h2>';
+  if(!ps.length)return h+'<p class="muted" style="margin:0">Notez le début de vos règles : la date des prochaines apparaîtra ici.</p></section>';
+  if(st.len){
+    h+='<p style="margin:0 0 6px">'+(st.mine?'Votre cycle':'Cycle moyen')+' : <b>'+st.len+' jours</b>'+(st.dur?' · règles de <b>'+st.dur+' jours</b>'+(st.mine?'':' en moyenne'):'')+'.</p>';
+    h+='<p style="margin:0 0 6px">Prochaines règles estimées vers le <b>'+esc(frDate(st.next))+'</b>.</p><p class="muted" style="margin:0;font-size:13px">C’est une estimation faite avec vos dates, pas une certitude. Si vos cycles sont très irréguliers ou si quelque chose vous inquiète, parlez-en à un médecin ou à une sage-femme.</p>';
+  }else h+='<p class="muted" style="margin:0">Indiquez la durée de votre cycle ci-dessous, ou notez un deuxième début de règles : l’estimation apparaîtra.</p>';
+  var cnt=0,seen={};ps.forEach(function(p){var k=p.s,e=cyEndOf(p),n=0;while(k<=e&&n<45){var hj=hijri(k);if(hj&&hj.m===9){cnt++}k=addDays(k,1);n++}});
+  if(cnt)h+='<p style="margin:10px 0 0">Jours de Ramadan tombés pendant vos règles : <b>'+cnt+'</b>. Ils sont à rattraper plus tard, in cha Allah (voir « Mes jours à rattraper »).</p>';
+  return h+'</section>';
+}
+function cySet(){
+  var se=cyLoad().set;
+  return '<section class="card"><h2>Mon cycle habituel</h2><p class="muted" style="margin:0 0 10px">Vous connaissez votre cycle ? Indiquez-le : c’est avec ces chiffres que sont calculées vos prochaines règles. Sinon, l’appli utilise la moyenne de vos dates notées.</p><label class="sub" style="display:block;margin:0 0 4px">Mon cycle dure (du 1er jour des règles au 1er jour des suivantes)</label><input id="cy-len" class="field num" type="number" inputmode="numeric" min="15" max="60" placeholder="ex. 28, 31, 35" aria-label="Durée du cycle en jours" value="'+(se.len||'')+'"><label class="sub" style="display:block;margin:10px 0 4px">Mes règles durent</label><input id="cy-dur" class="field num" type="number" inputmode="numeric" min="1" max="15" placeholder="ex. 5, 7" aria-label="Durée des règles en jours" value="'+(se.dur||'')+'"><p class="muted" style="margin:6px 0 0;color:#c0392b" aria-live="polite">'+esc(V.cymsg2||'')+'</p><button class="btn" style="width:100%;margin-top:8px" data-a="cy-setlen">Enregistrer</button></section>';
+}
+function cyList(){
+  var ps=cyLoad().p.slice().reverse(),h='<section class="card"><h2>Mes règles notées</h2>';
+  if(!ps.length)h+='<p class="muted" style="margin:0 0 10px">Rien pour l’instant.</p>';
+  ps.forEach(function(p){h+='<div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span>Du '+esc(frDate(p.s))+(p.e?' au '+esc(frDate(p.e))+' · '+cyDays(p)+' j':' · en cours')+'</span><button class="link" data-a="cy-del" data-id="'+esc(p.id)+'">'+(V.del==='cy'+p.id?'Confirmer : retirer':'Retirer')+'</button></div>'});
+  h+='<p class="sub" style="margin:12px 0 4px">Ajouter une fois passée</p><div style="display:flex;gap:8px"><input id="cy-as" type="date" class="field" aria-label="Premier jour" max="'+todayKey()+'"><input id="cy-ae" type="date" class="field" aria-label="Dernier jour (facultatif)" max="'+todayKey()+'"></div><p class="muted" style="margin:4px 0 8px;font-size:13px">Premier jour, puis dernier jour si les règles sont finies.</p><button class="btn ghost" style="width:100%" data-a="cy-add">Ajouter</button></section>';
+  return h;
+}
+function cySetup(){
+  var sv=V.cysv||{},has=!!cyG(CYC),h='<section class="card"><h2>'+(has?'Changer mon code':'Mon code pour « Mon cycle »')+'</h2>';
+  h+='<p class="muted" style="margin:0 0 10px">Ce suivi est très personnel. Il reste <b>uniquement sur cet appareil</b> : il n’est pas envoyé en ligne, même si vous avez un compte. Un code à 4 chiffres le protège des regards.</p>';
+  h+='<input id="cy-new" class="field num" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Code (4 chiffres)" aria-label="Code" value="'+esc(sv.c1||'')+'"><input id="cy-new2" class="field num" style="margin-top:8px" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Répétez le code" aria-label="Répétez le code" value="'+esc(sv.c2||'')+'">';
+  h+='<label class="sub" style="display:block;margin:12px 0 4px">Une question secrète, pour le cas où vous oubliez le code</label><select id="cy-q" class="field" aria-label="Question secrète">'+CYQS.map(function(q){return '<option'+((sv.qs||cyG(CYQ))===q?' selected':'')+'>'+esc(q)+'</option>'}).join('')+'</select><input id="cy-qc" class="field" style="margin-top:8px" type="text" maxlength="80" placeholder="Ou écrivez votre propre question (facultatif)" aria-label="Votre propre question" value="'+esc(sv.qc!==undefined?sv.qc:(CYQS.indexOf(cyG(CYQ))<0?cyG(CYQ):''))+'"><input id="cy-a" class="field" style="margin-top:8px" type="text" maxlength="80" autocomplete="off" placeholder="Votre réponse" aria-label="Votre réponse" value="'+esc(sv.an||'')+'"><input id="cy-hint" class="field" style="margin-top:8px" type="text" maxlength="60" placeholder="Un indice pour le code, facultatif" aria-label="Indice facultatif" value="'+esc(sv.hn!==undefined?sv.hn:cyG(CYH))+'">';
+  h+='<p class="muted" style="margin:6px 0 0;color:#c0392b" aria-live="polite">'+esc(V.cymsg||'')+'</p><button class="btn" style="width:100%;margin-top:8px" data-a="cy-save">Enregistrer</button>'+(has?'<button class="link" data-a="cy-cancel">Annuler</button>':'')+'</section>';
+  return h;
+}
+function cyLock(){
+  var h='<section class="card"><h2>Cet espace est protégé</h2>';
+  if(!V.cyrec){
+    return h+'<p class="muted" style="margin:0 0 10px">Entrez votre code à 4 chiffres.</p><input id="cy-in" class="field num" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Code" aria-label="Code à 4 chiffres"><p class="muted" style="margin:6px 0 0;color:#c0392b" aria-live="polite">'+esc(V.cymsg||'')+'</p><button class="btn" style="width:100%;margin-top:8px" data-a="cy-go">Ouvrir</button><button class="link" data-a="cy-rec">Code oublié ?</button></section>';
+  }
+  var hint=cyG(CYH),q=cyG(CYQ);
+  h+='<p class="muted" style="margin:0 0 10px">Pas de souci. Choisissez une façon de prouver que c’est bien vous, puis un nouveau code. Vos dates et vos notes sont gardées.</p>';
+  if(hint)h+='<p style="margin:0 0 10px"><b>Votre indice :</b> '+esc(hint)+'</p>';
+  h+='<label class="sub" style="display:block;margin:0 0 4px">Un nouveau code (4 chiffres)</label><input id="cy-nc" class="field num" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Nouveau code" aria-label="Nouveau code" value="'+esc(V.cync||'')+'">';
+  if(q)h+='<p style="margin:14px 0 4px"><b>1. Ma question secrète</b></p><p class="muted" style="margin:0 0 4px">'+esc(q)+'</p><input id="cy-ra" class="field" type="text" maxlength="80" autocomplete="off" placeholder="Ma réponse" aria-label="Ma réponse"><button class="btn" style="width:100%;margin-top:8px" data-a="cy-rq">Valider avec ma réponse</button>';
+  if(cyG(CYKEY))h+='<p style="margin:14px 0 4px"><b>2. Ma clé de secours (8 chiffres)</b></p><input id="cy-rk" class="field num" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Clé de secours" aria-label="Clé de secours"><button class="btn ghost" style="width:100%;margin-top:8px" data-a="cy-rkk">Valider avec ma clé</button>';
+  if(AU&&AU.user&&AU.user.email)h+='<p style="margin:14px 0 4px"><b>3. Mon compte</b></p><p class="muted" style="margin:0 0 4px">Un e-mail ne peut pas ouvrir un code gardé sur votre appareil. En revanche, le mot de passe de votre compte ('+esc(AU.user.email)+') prouve que c’est vous.</p><input id="cy-rp" class="field" type="password" autocomplete="current-password" placeholder="Mot de passe du compte" aria-label="Mot de passe du compte"><button class="btn ghost" style="width:100%;margin-top:8px" data-a="cy-ra2">Valider avec mon compte</button>';
+  h+='<p class="muted" style="margin:10px 0 0;color:#c0392b" aria-live="polite">'+esc(V.cymsg||'')+'</p>';
+  h+='<button class="link" data-a="cy-forget">'+(V.del==='cyforget'?'Confirmer : tout effacer (code et suivi)':'Je ne peux rien de tout ça : tout effacer')+'</button>'+(V.del==='cyforget'?'<p class="muted" style="margin:6px 0 0;font-size:13px">Cela efface le code et tout le suivi de cycle de cet appareil. Le reste de l’appli n’est pas touché.</p>':'')+'<button class="link" data-a="cy-rec">← Retour au code</button></section>';
+  return h;
+}
+function cyKeyCard(){return '<section class="card"><h2>Votre clé de secours</h2><p style="font-size:28px;letter-spacing:3px;margin:0 0 8px;font-family:var(--serif)" dir="ltr">'+V.cykey.slice(0,4)+' '+V.cykey.slice(4)+'</p><p class="muted" style="margin:0 0 10px">Notez-la sur un papier, dans un endroit sûr. Si vous oubliez votre code, elle vous permet d’en choisir un nouveau sans rien perdre. Elle ne s’affiche qu’une seule fois.</p><button class="btn" style="width:100%" data-a="cy-keyok">Je l’ai notée</button></section>'}
+function viewCycle(){
+  var h='';
+  if(cyG(CYC)&&!V.cyOK)return cyLock();
+  if(V.cykey)return cyKeyCard();
+  if(!cyG(CYC)||V.cyset)return cySetup();
+  h+='<p class="muted" style="margin:0 0 4px;font-size:13px">🔒 Gardé uniquement sur cet appareil, protégé par votre code.</p>';
+  h+=cyHome()+cyCal()+cyDetail()+cyInfo()+cySet()+cyList()+'<section class="card"><button class="btn ghost" style="width:100%" data-a="cy-chg">Changer mon code ou ma question</button><button class="link" data-a="nav" data-t="guide" data-s="women">Lire « Quand je suis indisposée »</button></section>';
+  return h;
 }
 function moiTile(t,s,l,sub,ic){return '<button class="moit" data-a="nav" data-t="'+t+'" data-s="'+s+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+MIC[ic]+'</svg><b>'+l+'</b><span>'+sub+'</span></button>'}
 function ecRow(e,i){
@@ -2559,17 +2722,18 @@ function viewJournal(){
   }).join('');
 }
 function viewMoi(){
-  var sub=V.moi||'hub',d=view(V.date),h=banner();
+  var sub=V.moi||'hub',d=view(V.date),h=banner();if(sub!=='cycle'&&V.cyOK){V.cyOK=false;V.cyset=false;V.cyrec=false}
   if((sub==='hub'||sub==='ecrire'||sub==='journal')&&moiCode()&&!V.moiOK)return h+plain('Moi','Cet espace est protégé.')+lockHtml();
-  var T={ecrire:'Écrire à Allah',journal:'Mon journal',dhikr:'Dhikr',habits:'Mes habitudes',taches:'Mes tâches'};
+  var T={cycle:'Mon cycle',ecrire:'Écrire à Allah',journal:'Mon journal',dhikr:'Dhikr',habits:'Mes habitudes',taches:'Mes tâches'};
   if(sub==='hub'){
     h+=plain('Moi','Votre espace à vous : écrire, comprendre, garder.')+moodCard(d);
-    h+='<div class="moig">'+moiTile('moi','ecrire','Écrire à Allah','Mon espace pour écrire','ecrire')+moiTile('moi','journal','Mon journal','Relire, modifier','notes')+moiTile('guide','women','Quand je suis indisposée','Ce que je peux faire','femme')+moiTile('duas','mine','Mes invocations','Ajouter les miennes','ecrire')+moiTile('fast','','Mes jours à rattraper','Jeûne et rattrapage','fast')+moiTile('more','notes','Mes notes','Tout ce que je garde','notes')+'</div>'+lockSetCard();
+    h+='<div class="moig">'+moiTile('moi','ecrire','Écrire à Allah','Mon espace pour écrire','ecrire')+moiTile('moi','journal','Mon journal','Relire, modifier','notes')+moiTile('moi','cycle','Mon cycle','Suivi privé, avec code','femme')+moiTile('guide','women','Quand je suis indisposée','Ce que je peux faire','femme')+moiTile('duas','mine','Mes invocations','Ajouter les miennes','ecrire')+moiTile('fast','','Mes jours à rattraper','Jeûne et rattrapage','fast')+moiTile('more','notes','Mes notes','Tout ce que je garde','notes')+'</div>'+lockSetCard();
     return h;
   }
-  h+=((sub==='ecrire'||sub==='journal')?'<div class="gd-top"><button class="btn ghost gd-back" data-a="nav" data-t="moi" data-s="hub">← Moi</button></div>':'<div class="gd-top"><button class="btn ghost gd-back" data-a="nav" data-t="today" data-s="">← Accueil</button></div>')+plain(T[sub]||'Moi','');
+  h+=((sub==='ecrire'||sub==='journal'||sub==='cycle')?'<div class="gd-top"><button class="btn ghost gd-back" data-a="nav" data-t="moi" data-s="hub">← Moi</button></div>':'<div class="gd-top"><button class="btn ghost gd-back" data-a="nav" data-t="today" data-s="">← Accueil</button></div>')+plain(T[sub]||'Moi','');
   if(sub==='ecrire')h+=intentionCard(d)+ecritsCard(d)+ressentiCard(d)+gratitudeCard(d)+reformCard(d);
   else if(sub==='journal')h+=viewJournal();
+  else if(sub==='cycle')h+=viewCycle();
   else if(sub==='dhikr')h+=dhikrCard(d)+dhMeanCard()+whyDhikr();
   else if(sub==='habits')h+=habitsCard(d);
   else if(sub==='taches')h+=taskCard();
@@ -2658,7 +2822,7 @@ function celCheck(){
   if(now.streak>p.streak&&[3,7,14,30,60,100].indexOf(now.streak)>=0)return celebrate(now.streak+' jours de suite !','Votre régularité est une vraie force. Bravo.');
   if(now.day&&!p.day)return celebrate('Journée complète !','Félicitations, vous avez tout accompli aujourd’hui.');
 }
-function render(){
+function render(){if(V.cyOK&&!(V.tab==='moi'&&V.moi==='cycle')){V.cyOK=false;V.cyset=false;V.cyrec=false;V.cykey=''}
   var v={today:viewToday,quran:viewQuran,duas:viewDuas,fast:viewFast,sadaqa:viewSadaqa,proj:viewProjets,pri:viewPriere,more:viewMore,guide:viewGuide,moi:viewMoi}[V.tab]();
   var ht=(V.tab==='quran'&&V.qsub==='read')?'':howtoHtml();
   if(ht){var i=v.indexOf('</header>');v=i>=0?v.slice(0,i+9)+ht+v.slice(i+9):ht+v}
@@ -2682,7 +2846,7 @@ var MENU=[
  ['Principal'],
  ['Accueil','sun','today'],['Coran','book','quran','plan'],['Invocations','star2','duas','lib'],['Noms d’Allah','star','duas','noms'],['Jeûne','clock','fast'],['Jours blancs','moon','fast','','jb'],['Sadaqa','heart','sadaqa','mine'],['Mes projets','star','proj'],['Dhikr','beads','moi','dhikr'],
  ['Moi'],
- ['Moi (mon espace)','user','moi','hub'],['Écrire à Allah','pen','moi','ecrire'],['Quand je suis indisposée','flower','guide','women'],['Mes invocations','star2','duas','mine'],
+ ['Moi (mon espace)','user','moi','hub'],['Écrire à Allah','pen','moi','ecrire'],['Mon cycle','flower','moi','cycle'],['Quand je suis indisposée','flower','guide','women'],['Mes invocations','star2','duas','mine'],
  ['Prière'],
  ['Mes prières et horaires','clock','pri'],['Guide de la prière','compass','guide','five'],
  ['Autrice'],
@@ -2730,7 +2894,7 @@ document.getElementById('mdrawer').addEventListener('click',function(e){
     closeDrawer();doLogout('Déconnexion faite. Vos données restent sur ce téléphone.');
   }
 });
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();if(e.key==='Enter'&&e.target&&e.target.id==='lk-in'){var g=document.querySelector('[data-a="lk-go"]');if(g)g.click()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();if(e.key==='Enter'&&e.target&&(e.target.id==='lk-in'||e.target.id==='cy-in')){var g=document.querySelector('[data-a="'+(e.target.id==='cy-in'?'cy-go':'lk-go')+'"]');if(g)g.click()}});
 document.addEventListener('visibilitychange',function(){if(document.hidden)V.moiOK=false});
 
 document.querySelector('.tabbar').addEventListener('click',function(e){
@@ -2830,6 +2994,49 @@ app.addEventListener('click',function(e){
   else if(a==='lk-keyok'){V.lkkey='';render()}
   else if(a==='lk-rec'){V.lkrec=!V.lkrec;V.lkmsg='';V.del=null;render()}
   else if(a==='lk-recover'){var ky=(document.getElementById('lk-key')||{value:''}).value,nc=(document.getElementById('lk-nc')||{value:''}).value;if(!/^\d{4}$/.test(nc))V.lkmsg='Le nouveau code doit avoir 4 chiffres.';else if(codeHash(ky)!==lsGet(MOIKK))V.lkmsg='Cette clé de secours n’est pas la bonne.';else{var nk=newKey();lsPut(MOILK,codeHash(nc));lsPut(MOIKK,codeHash(nk));V.lkmsg='';V.lkrec=false;V.moiOK=true;V.lkkey=nk}render()}
+  else if(a==='cy-setlen'){var ln=parseInt((document.getElementById('cy-len')||{value:''}).value,10),du=parseInt((document.getElementById('cy-dur')||{value:''}).value,10),sx=cyLoad().set;
+    if(ln&&!(ln>=15&&ln<=60))V.cymsg2='Le cycle doit être entre 15 et 60 jours.';
+    else if(du&&!(du>=1&&du<=15))V.cymsg2='Les règles doivent durer entre 1 et 15 jours.';
+    else{sx.len=ln||0;sx.dur=du||0;cySave();V.cymsg2='Enregistré.'}
+    render()}
+  else if(a==='cy-go'){var ci=(document.getElementById('cy-in')||{value:''}).value;if(codeHash('cy|'+ci)===cyG(CYC)){V.cyOK=true;V.cymsg='';V.del=null}else V.cymsg='Code incorrect.';render()}
+  else if(a==='cy-rec'){V.cyrec=!V.cyrec;V.cymsg='';V.del=null;render()}
+  else if(a==='cy-save'){var c1=(document.getElementById('cy-new')||{value:''}).value,c2=(document.getElementById('cy-new2')||{value:''}).value,qc=(document.getElementById('cy-qc')||{value:''}).value.trim(),qs=(document.getElementById('cy-q')||{value:''}).value,an=(document.getElementById('cy-a')||{value:''}).value,hn=(document.getElementById('cy-hint')||{value:''}).value.trim().slice(0,60),qq=qc||qs;V.cysv={c1:c1,c2:c2,qc:qc,qs:qs,an:an,hn:hn};
+    if(!/^\d{4}$/.test(c1))V.cymsg='Le code doit avoir exactement 4 chiffres.';
+    else if(c1!==c2)V.cymsg='Les deux codes ne sont pas pareils.';
+    else if(nrm(an).length<2)V.cymsg='Écrivez la réponse à votre question secrète.';
+    else{cyP(CYC,codeHash('cy|'+c1));cyP(CYQ,qq);cyP(CYA,codeHash('a|'+nrm(an)));cyP(CYH,hn);V.cymsg='';V.cysv=null;V.cyOK=true;V.cyset=false;if(!cyG(CYKEY)){var nk=newKey();cyP(CYKEY,codeHash('k|'+nk));V.cykey=nk}}
+    render()}
+  else if(a==='cy-cancel'){V.cyset=false;V.cymsg='';render()}
+  else if(a==='cy-chg'){V.cyset=true;V.cymsg='';render()}
+  else if(a==='cy-keyok'){V.cykey='';render()}
+  else if(a==='cy-rq'||a==='cy-rkk'){var nc2=(document.getElementById('cy-nc')||{value:''}).value,okk=false;V.cync=nc2;
+    if(!/^\d{4}$/.test(nc2))V.cymsg='Choisissez d’abord un nouveau code à 4 chiffres.';
+    else if(a==='cy-rq'){okk=codeHash('a|'+nrm((document.getElementById('cy-ra')||{value:''}).value))===cyG(CYA);if(!okk)V.cymsg='Ce n’est pas la bonne réponse.'}
+    else{okk=codeHash('k|'+(document.getElementById('cy-rk')||{value:''}).value.trim())===cyG(CYKEY);if(!okk)V.cymsg='Cette clé n’est pas la bonne.'}
+    if(okk){cyP(CYC,codeHash('cy|'+nc2));V.cyOK=true;V.cyrec=false;V.cymsg='';V.cync=''}
+    render()}
+  else if(a==='cy-ra2'){var nc3=(document.getElementById('cy-nc')||{value:''}).value;V.cync=nc3;var pw3=(document.getElementById('cy-rp')||{value:''}).value;
+    if(!/^\d{4}$/.test(nc3)){V.cymsg='Choisissez d’abord un nouveau code à 4 chiffres.';render()}
+    else if(!pw3){V.cymsg='Écrivez le mot de passe de votre compte.';render()}
+    else{V.cymsg='Vérification…';render();cloudFetch('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:AU.user.email,password:pw3})}).then(function(r){if(r.ok&&r.j&&r.j.access_token){cyP(CYC,codeHash('cy|'+nc3));V.cyOK=true;V.cyrec=false;V.cymsg='';V.cync=''}else V.cymsg=authMsg(r);render()})}}
+  else if(a==='cy-forget'){if(V.del==='cyforget'){[CYC,CYKEY,CYH,CYQ,CYA,CYK].forEach(function(k){cyP(k,'')});CYD=null;V.cyrec=false;V.cyOK=false;V.cyset=false;V.cykey='';V.del=null;V.cymsg=''}else V.del='cyforget';render()}
+  else if(a==='cy-m'){cyInit();var cn=Number(t.dataset.n)||0,cd=new Date(V.cyy,V.cym+cn,1);V.cym=cd.getMonth();V.cyy=cd.getFullYear();render()}
+  else if(a==='cy-sel'){if(KEYRE.test(t.dataset.k)){V.cysel=t.dataset.k;render();var cde=document.getElementById('cy-detail');if(cde&&cde.scrollIntoView)cde.scrollIntoView({block:'nearest'})}}
+  else if(a==='cy-start-today'){cyStart(todayKey());render()}
+  else if(a==='cy-end-today'){cyEnd(todayKey());render()}
+  else if(a==='cy-ds'){cyStart(t.dataset.k);render()}
+  else if(a==='cy-de'){cyEnd(t.dataset.k);render()}
+  else if(a==='cy-feel'){var fk=V.cysel||todayKey(),fv=t.dataset.v,cdd=cyLoad().d;cdd[fk]=cdd[fk]||{f:'',n:''};cdd[fk].f=cdd[fk].f===fv?'':fv;if(!cdd[fk].f&&!cdd[fk].n)delete cdd[fk];cySave();render()}
+  else if(a==='cy-del'){var did=t.dataset.id;if(V.del==='cy'+did){CYD.p=CYD.p.filter(function(x){return x.id!==did});cySave();V.del=null}else V.del='cy'+did;render()}
+  else if(a==='cy-add'){var as=(document.getElementById('cy-as')||{value:''}).value,ae=(document.getElementById('cy-ae')||{value:''}).value;
+    if(!KEYRE.test(as))V.cymsg='Choisissez le premier jour.';
+    else if(as>todayKey()||(ae&&ae>todayKey()))V.cymsg='Cette date n’est pas encore arrivée.';
+    else if(ae&&ae<as)V.cymsg='Le dernier jour doit venir après le premier.';
+    else if(cyAt(as)||(ae&&cyAt(ae)))V.cymsg='Ces jours sont déjà dans des règles notées.';
+    else if(!ae&&cyOpen())V.cymsg='Des règles sont déjà en cours : marquez d’abord leur fin.';
+    else{cyLoad().p.push({id:cyId(),s:as,e:ae||''});cySave();V.cymsg='';V.cym=fromKey(as).getMonth();V.cyy=fromKey(as).getFullYear()}
+    render()}
   else if(a==='lk-off'){if(V.del==='lkoff'){lsPut(MOILK,'');lsPut(MOIKK,'');lsPut(MOIHK,'');V.del=null}else V.del='lkoff';render()}
   else if(a==='ec-add'){var ev=(document.getElementById('ec-new')||{value:''}).value.trim();if(ev){d=W(V.date);if(d.ecrits.length<10000){d.ecrits.push({t:ev.slice(0,1e6),at:Date.now()});persist()}render()}}
   else if(a==='ec-edit'){V.ecedit=Number(t.dataset.i);V.del=null;render()}
@@ -2894,10 +3101,10 @@ app.addEventListener('click',function(e){
   else if(a==='qn-del2'){var ds=Number(t.dataset.s),de=S.quran.sr[ds];if(de){de.n=de.n.filter(function(y){return y.id!==t.dataset.id});qsSet(ds,'n',de.n)}V.del=null;persist();render()}
   else if(a==='qs-resume'){V.tab='quran';V.qdraft='';if(S.quran.cur.s){V.qsub='read';V.rs=S.quran.cur.s;V.rsPos=true}else V.qsub='track';persist();render();window.scrollTo(0,0)}
   else if(a==='q-read'){var rn=Number(t.dataset.id);if(rn>=1&&rn<=114){V.tab='quran';V.qsub='read';V.rs=rn;V.rsGo=0;V.rsPos=true;V.del=null;render();if(!V.rsPos)return;window.scrollTo(0,0)}}
-  else if(a==='q-fav'){var fv=Number(t.dataset.v),fk=V.rs+':'+fv;if(fv>=1){if(S.quran.fav[fk])delete S.quran.fav[fk];else S.quran.fav[fk]=todayKey();persist();var on=!!S.quran.fav[fk];t.classList.toggle('on',on);t.setAttribute('aria-pressed',String(on));t.innerHTML=(on?'★':'☆')+' <span>Favori</span>'}}
+  else if(a==='q-fav'){var fv=Number(t.dataset.v),fk=V.rs+':'+fv;if(fv>=1){if(S.quran.fav[fk])delete S.quran.fav[fk];else S.quran.fav[fk]=todayKey();persist();var on=!!S.quran.fav[fk];t.classList.toggle('on',on);t.setAttribute('aria-pressed',String(on));t.innerHTML=(on?'★':'☆')+' <span>Favori</span>';qRepRefresh()}}
   else if(a==='q-vn'){var nv=Number(t.dataset.v),box=t.closest('.qw');if(box&&nv>=1){var ed=box.querySelector('.qvn');if(!ed){box.insertAdjacentHTML('beforeend',qVnEditor(nv,S.quran.vn[V.rs+':'+nv]||''));ed=box.querySelector('.qvn')}var ta=ed.querySelector('textarea');if(ta){qGrow(ta);ta.focus()}}}
   else if(a==='q-hl'){var hb=t.closest('.qw');if(hb){var pal=hb.querySelector('.qhl');if(pal)pal.remove();else{var qa=hb.querySelector('.qa');if(qa)qa.insertAdjacentHTML('afterend','<div class="qhl" role="group" aria-label="Couleur du verset"><button data-a="q-hlset" data-c="o"><span class="qsw o"></span>Or</button><button data-a="q-hlset" data-c="v"><span class="qsw v"></span>Vert</button><button data-a="q-hlset" data-c="r"><span class="qsw r"></span>Rose</button><button data-a="q-hlset" data-c="">Aucune</button></div>')}}}
-  else if(a==='q-hlset'){var hb2=t.closest('.qw'),hv=hb2?Number(hb2.dataset.v):0,hc=t.dataset.c;if(hb2&&hv>=1){var hk=V.rs+':'+hv;if(hc)S.quran.hl[hk]=hc;else delete S.quran.hl[hk];persist();hb2.classList.remove('hl-o','hl-v','hl-r');if(hc)hb2.classList.add('hl-'+hc);var cb=hb2.querySelector('[data-a="q-hl"]');if(cb)cb.innerHTML=(hc?'<span class="qsw '+hc+'"></span> ':'<span class="qsw n"></span> ')+'<span>Couleur</span>';var pl=hb2.querySelector('.qhl');if(pl)pl.remove()}}
+  else if(a==='q-hlset'){var hb2=t.closest('.qw'),hv=hb2?Number(hb2.dataset.v):0,hc=t.dataset.c;if(hb2&&hv>=1){var hk=V.rs+':'+hv;if(hc)S.quran.hl[hk]=hc;else delete S.quran.hl[hk];persist();hb2.classList.remove('hl-o','hl-v','hl-r');if(hc)hb2.classList.add('hl-'+hc);var cb=hb2.querySelector('[data-a="q-hl"]');if(cb)cb.innerHTML=(hc?'<span class="qsw '+hc+'"></span> ':'<span class="qsw n"></span> ')+'<span>Couleur</span>';var pl=hb2.querySelector('.qhl');if(pl)pl.remove();qRepRefresh()}}
   else if(a==='q-nt'){V.qnt=(t.dataset.v==='1');try{localStorage.setItem('ldj_qnt',V.qnt?'1':'0')}catch(e){}var cv3=qCurVerse()||qStart(V.rs);qSave(V.rs,cv3);V.rsPos=true;V.qpanOpen=true;render()}
   else if(a==='q-goto'){var gs=Number(t.dataset.s),gv=Number(t.dataset.v);if(gs>=1&&gs<=114){V.tab='quran';V.qsub='read';V.rs=gs;V.rsGo=gv>=1?gv:1;V.rsPos=true;V.del=null;render()}}
   else if(a==='q-play'){qPlay()}
@@ -2948,6 +3155,7 @@ app.addEventListener('click',function(e){
   }
   else if(a==='open-cal'){calInit();V.csel=V.date;var cd=fromKey(V.date);V.cy=cd.getFullYear();V.cm=cd.getMonth();V.tab='more';V.msub='cal';V.del=null;render();window.scrollTo(0,0)}
   else if(a==='cal-m'){calInit();var nm=V.cm+Number(t.dataset.n),ny=V.cy;if(nm<0){nm=11;ny--}else if(nm>11){nm=0;ny++}V.cm=nm;V.cy=ny;render()}
+  else if(a==='q-rep'){V.qrop=!V.qrop;qRepRefresh()}
   else if(a==='q-jump'){var je=document.getElementById('qv'+t.dataset.v);if(je&&je.scrollIntoView)je.scrollIntoView({block:'center',behavior:'smooth'})}
   else if(a==='cal-sel'){calInit();V.csel=t.dataset.k;render();var cde=document.getElementById('cal-detail');if(cde&&cde.scrollIntoView)cde.scrollIntoView({block:'start',behavior:'smooth'});if(calLevel(t.dataset.k)===3)confetti()}
   else if(a==='cal-today'){var tt0=fromKey(todayKey());V.cy=tt0.getFullYear();V.cm=tt0.getMonth();V.csel=todayKey();render()}
@@ -3121,12 +3329,13 @@ app.addEventListener('input',function(e){
   else if(f==='qcv'){var vv=parseInt(t.value,10),cs=S.quran.cur.s;S.quran.cur.v=(vv>=1&&cs&&vv<=SURAHS[cs-1][4])?vv:'';if(cs)qsSet(cs,'v',S.quran.cur.v);persist()}
   else if(f==='qcp'){var pp=parseInt(t.value,10);S.quran.cur.p=(pp>=1&&pp<=604)?pp:'';if(S.quran.cur.s)qsSet(S.quran.cur.s,'p',S.quran.cur.p);persist()}
   else if(f==='qcdraft'){V.qdraft=t.value.slice(0,1e6)}
-  else if(f==='qvn'){qGrow(t);var vk=V.rs+':'+t.dataset.v,vt=t.value.slice(0,1e6);if(vt.trim())S.quran.vn[vk]=vt;else delete S.quran.vn[vk];persist()}
+  else if(f==='qvn'){qGrow(t);var vk=V.rs+':'+t.dataset.v,vt=t.value.slice(0,1e6);if(vt.trim())S.quran.vn[vk]=vt;else delete S.quran.vn[vk];persist();qRepRefresh()}
   else if(f==='qnedit'){var es=S.quran.sr[Number(t.dataset.s)];if(es)es.n.forEach(function(y){if(y.id===t.dataset.id)y.t=t.value.slice(0,1e6)});persist()}
   else if(f==='jrq'){V.jrq=t.value;var jp=t.selectionStart;render();var jn=document.getElementById('jr-q');if(jn){jn.focus();try{jn.setSelectionRange(jp,jp)}catch(x){}}}
   else if(f==='qnq'){V.qnq=t.value;var pos=t.selectionStart;render();var nq=document.getElementById('qn-q');if(nq){nq.focus();try{nq.setSelectionRange(pos,pos)}catch(x){}}}
   else if(f==='surq'){V.surq=t.value;surFilterDom()}
   else if(f==='reform'){d=W(V.date);d.reform[t.dataset.k]=t.value.slice(0,1e6);persist()}
+  else if(f==='cynote'){var nk2=V.cysel||todayKey(),cdn=cyLoad().d;cdn[nk2]=cdn[nk2]||{f:'',n:''};cdn[nk2].n=t.value.slice(0,1e6);if(!cdn[nk2].f&&!cdn[nk2].n)delete cdn[nk2];cySave()}
   else if(f==='mnote'){d=W(V.date);d.mnote[t.dataset.k]=t.value.slice(0,1e6);persist()}
   else if(f==='pnote'){d=W(V.date);d.pnote[t.dataset.p]=t.value.slice(0,1e6);persist()}
   else if(f==='cdtitle'){S.customDuas.forEach(function(x){if(x.id===t.dataset.id)x.title=t.value.slice(0,1e6)||'Sans titre'});persist()}
