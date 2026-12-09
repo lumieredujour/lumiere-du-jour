@@ -32,6 +32,10 @@
 :root[data-mode="dark"][data-palette="rose"]{--bg:#1E1217;--surface:#2A1A22;--ink:#F8EAEF;--muted:#BBA0AB;--accent:#F08CAD;--accent-ink:#1E1217;--soft:#3B2230;--line:#43292F}
 :root[data-mode="dark"][data-palette="lilas"]{--bg:#1A1220;--surface:#261A2E;--ink:#F4EAF8;--muted:#B9A6C4;--accent:#D79CE8;--accent-ink:#1A1220;--soft:#3A2646;--line:#42294F;--gold:#E58FB4;--gold-ink:#D79CE8}
 :root[data-mode="light"]{color-scheme:light}
+:root[data-mode="light"][data-palette="noir"]{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1B1B1B;--muted:#5E574A;--accent:#1B1B1B;--accent-ink:#FFFFFF;--soft:#F6EFDD;--line:#E7DEC6;--gold:#B8923A;--gold-ink:#7A5C14;color-scheme:light}
+:root[data-mode="dark"][data-palette="noir"]{--bg:#0C0C0C;--surface:#161616;--ink:#F4EFE4;--muted:#A89F8A;--accent:#C9A24B;--accent-ink:#0C0C0C;--soft:#2A2417;--line:#2C2820;--gold:#C9A24B;--gold-ink:#C9A24B;color-scheme:dark}
+@media (prefers-color-scheme:light){:root[data-mode="auto"][data-palette="noir"]{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1B1B1B;--muted:#5E574A;--accent:#1B1B1B;--accent-ink:#FFFFFF;--soft:#F6EFDD;--line:#E7DEC6;--gold:#B8923A;--gold-ink:#7A5C14;color-scheme:light}}
+@media (prefers-color-scheme:dark){:root[data-mode="auto"][data-palette="noir"]{--bg:#0C0C0C;--surface:#161616;--ink:#F4EFE4;--muted:#A89F8A;--accent:#C9A24B;--accent-ink:#0C0C0C;--soft:#2A2417;--line:#2C2820;--gold:#C9A24B;--gold-ink:#C9A24B;color-scheme:dark}}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -748,7 +752,7 @@ function load(){try{var r=localStorage.getItem(KEY);if(r)return normState(JSON.p
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem('ldj_ts',String(Date.now()))}catch(e){storageOk=false}schedulePush()}
 
 var S=load()||defaults();
-function applyPalette(){try{document.documentElement.setAttribute('data-palette',S.palette||'creme');document.documentElement.setAttribute('data-mode',S.mode||'auto')}catch(e){}}
+function applyPalette(){try{document.documentElement.setAttribute('data-palette',S.palette||'creme');document.documentElement.setAttribute('data-mode',S.mode||'auto');var tm=document.querySelector('meta[name="theme-color"]');if(tm){var bc=getComputedStyle(document.body).backgroundColor;if(bc)tm.setAttribute('content',bc)}}catch(e){}}
 applyPalette();
 var V={dets:{},tab:'today',date:todayKey(),today:todayKey(),del:null,exp:'',msg:'',imp:'',open:null,dsub:'lib',msub:'cal',cwhen:'any',nopen:null,mg:null,pn:null,qdays:0,qpp:0,qram:false,qmsg:'',skind:'argent',smsg:'',sx:0};
 
@@ -1540,10 +1544,12 @@ function viewTrack(){
   if(!rows.length)h+='<p class="muted" style="text-align:center">Rien ici pour le moment.</p>';
   return h;
 }
+function keptN(){var ks={};[S.quran.fav,S.quran.vn,S.quran.hl].forEach(function(o){Object.keys(o||{}).forEach(function(k){if(o[k])ks[k]=1})});return Object.keys(ks).length}
+function keptCard(){var n=keptN();return '<button class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;cursor:pointer;margin:0 0 12px" data-a="q-kept"><span><b style="font-family:var(--serif);font-size:18px">★ Mes versets gardés</b><br><span class="muted" style="font-size:14px">'+(n?n+' verset'+(n>1?'s':'')+' de toutes les sourates, au même endroit':'Tous les versets que vous gardez apparaîtront ici')+'</span></span><span aria-hidden="true" style="font-size:22px">›</span></button>'}
 function viewVerses(){
   var ks={};Object.keys(S.quran.fav).forEach(function(k){ks[k]=1});Object.keys(S.quran.vn).forEach(function(k){ks[k]=1});Object.keys(S.quran.hl).forEach(function(k){ks[k]=1});
   var L=Object.keys(ks).map(function(k){var m=k.split(':');return [+m[0],+m[1],k]}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1]});
-  var h='<section class="card"><h2>Mes versets</h2><p class="muted" style="margin:0 0 6px">Les versets que vous avez mis en favori ★, en couleur, ou sur lesquels vous avez écrit une note. Touchez-en un pour le relire.</p>';
+  var h='<section class="card" id="kept-top"><h2>★ Mes versets gardés</h2><p class="muted" style="margin:0 0 6px">Tous les versets que vous avez mis en favori ★, en couleur, ou sur lesquels vous avez écrit une note, de toutes les sourates. Touchez-en un pour le relire.</p>';
   if(!L.length)return h+'<p class="muted" style="margin:6px 0 0">Rien pour l’instant. Pendant la lecture, touchez ☆ Favori ou ✎ Note sous un verset.</p></section>';
   return h+L.map(function(x){var sr=SURAHS[x[0]-1],nt=S.quran.vn[x[2]];
     return '<button class="qvr" data-a="q-goto" data-s="'+x[0]+'" data-v="'+x[1]+'"><b>'+(S.quran.hl[x[2]]?'<span class="qsw '+S.quran.hl[x[2]]+'"></span> ':'')+(S.quran.fav[x[2]]?'★ ':'')+esc(sr[1])+' · verset '+x[1]+'</b>'+(nt?'<p>'+esc(nt)+'</p>':'')+'</button>'}).join('')+'</section>';
@@ -1578,10 +1584,11 @@ function qShowNotes(){if(V.qnt===undefined){var v='0';try{v=localStorage.getItem
 function qFs(){if(!V.qfs){var n=28;try{n=parseInt(localStorage.getItem('ldj_qfs'),10)||28}catch(e){}V.qfs=n}return Math.max(20,Math.min(44,V.qfs))}
 function qStart(n){if(V.rsGo&&n===V.rs){var g=parseInt(V.rsGo,10);return Math.max(1,Math.min(SURAHS[n-1][4],g||1))}var e=qsEntry(n),c=S.quran.cur,v=parseInt(e.v,10)||((c.s===n&&parseInt(c.v,10))||1),max=SURAHS[n-1][4];return Math.max(1,Math.min(max,v))}
 function qRepInner(n){
-  var vs=QV&&QV[n]?QV[n]:null;if(!vs)return '';
-  var mkv=[],mi;for(mi=1;mi<vs.length;mi++){var mky=n+':'+mi;if(S.quran.fav[mky]||S.quran.hl[mky]||S.quran.vn[mky])mkv.push(mi)}
-  if(!mkv.length)return '';
+  var vs=QV&&QV[n]?QV[n]:[],seen={},mkv=[];
+  [S.quran.fav,S.quran.hl,S.quran.vn].forEach(function(o){Object.keys(o||{}).forEach(function(k){var pr=k.split(':');if(Number(pr[0])===n&&o[k]){var vi=Number(pr[1]);if(vi>=1&&!seen[vi]){seen[vi]=1;mkv.push(vi)}}})});
+  mkv.sort(function(a,b){return a-b});
   var op=!!V.qrop;
+  if(!mkv.length){return '<div class="qrep" role="note"><button class="qrh" data-a="q-rep" aria-expanded="'+op+'"><span><b>★ Mes versets gardés</b> · aucun pour l’instant</span><span aria-hidden="true">'+(op?'−':'+')+'</span></button>'+(op?'<div class="qrl"><p class="muted" style="margin:8px 0;font-size:14px">Touchez un verset, puis l’étoile ☆ : il sera gardé ici. Vous pouvez aussi lui donner une couleur ou écrire une note. En touchant un verset gardé dans cette liste, vous y retournez directement.</p></div>':'')+'</div>'}
   var h='<div class="qrep" role="note"><button class="qrh" data-a="q-rep" aria-expanded="'+op+'"><span><b>★ Mes versets gardés</b> · '+mkv.length+' verset'+(mkv.length>1?'s':'')+'</span><span aria-hidden="true">'+(op?'−':'+')+'</span></button>';
   if(op){
     h+='<div class="qrl">'+mkv.map(function(mi){var mky=n+':'+mi,t=String(vs[mi]||''),w=t.split(' ').slice(0,6).join(' ')+(t.split(' ').length>6?' …':''),nt=S.quran.vn[mky]||'';
@@ -1750,11 +1757,11 @@ function viewQuran(){
   if(V.qsub==='read'&&V.rs>=1&&V.rs<=114)return viewReader();
   var sub=V.qsub==='idx'?'idx':V.qsub==='track'?'track':V.qsub==='notes'?'notes':'plan';
   var seg='<div class="seg" style="grid-template-columns:repeat(4,1fr)"><button class="'+(sub==='plan'?'on':'')+'" data-a="qsub" data-v="plan">Lecture</button><button class="'+(sub==='track'?'on':'')+'" data-a="qsub" data-v="track">Suivi</button><button class="'+(sub==='notes'?'on':'')+'" data-a="qsub" data-v="notes">Notes</button><button class="'+(sub==='idx'?'on':'')+'" data-a="qsub" data-v="idx">Sourates</button></div>';
-  if(sub==='idx')return banner()+plain('Mon Coran','Pour t’orienter dans les sourates.')+seg+viewSurahs();
+  if(sub==='idx')return banner()+plain('Mon Coran','Pour t’orienter dans les sourates.')+seg+keptCard()+viewSurahs();
   if(sub==='notes')return banner()+plain('Mon Coran','Toutes mes notes, sourate par sourate.')+seg+viewAllNotes();
   if(sub==='track')return banner()+plain('Mon Coran','Ma sourate en cours, mes notes et ce que j’ai déjà lu.')+seg+viewTrack();
   var h=viewQuranPlan();
-  return h.replace('</header>','</header>'+seg+resumeBtn());
+  return h.replace('</header>','</header>'+seg+resumeBtn()+keptCard());
 }
 function viewQuranPlan(){
   var h=banner()+plain('Mon Coran','Pages du mushaf de Médine : 604 pages, environ 20 par juz.'),q=S.quran,p=qPlan(todayKey()),i,nr;
@@ -3107,6 +3114,7 @@ app.addEventListener('click',function(e){
   else if(a==='q-hl'){var hb=t.closest('.qw');if(hb){var pal=hb.querySelector('.qhl');if(pal)pal.remove();else{var qa=hb.querySelector('.qa');if(qa)qa.insertAdjacentHTML('afterend','<div class="qhl" role="group" aria-label="Couleur du verset"><button data-a="q-hlset" data-c="o"><span class="qsw o"></span>Or</button><button data-a="q-hlset" data-c="v"><span class="qsw v"></span>Vert</button><button data-a="q-hlset" data-c="r"><span class="qsw r"></span>Rose</button><button data-a="q-hlset" data-c="">Aucune</button></div>')}}}
   else if(a==='q-hlset'){var hb2=t.closest('.qw'),hv=hb2?Number(hb2.dataset.v):0,hc=t.dataset.c;if(hb2&&hv>=1){var hk=V.rs+':'+hv;if(hc)S.quran.hl[hk]=hc;else delete S.quran.hl[hk];persist();hb2.classList.remove('hl-o','hl-v','hl-r');if(hc)hb2.classList.add('hl-'+hc);var cb=hb2.querySelector('[data-a="q-hl"]');if(cb)cb.innerHTML=(hc?'<span class="qsw '+hc+'"></span> ':'<span class="qsw n"></span> ')+'<span>Couleur</span>';var pl=hb2.querySelector('.qhl');if(pl)pl.remove();qRepRefresh()}}
   else if(a==='q-nt'){V.qnt=(t.dataset.v==='1');try{localStorage.setItem('ldj_qnt',V.qnt?'1':'0')}catch(e){}var cv3=qCurVerse()||qStart(V.rs);qSave(V.rs,cv3);V.rsPos=true;V.qpanOpen=true;render()}
+  else if(a==='q-kept'){V.tab='quran';V.qsub='notes';V.del=null;render();var kt=document.getElementById('kept-top');if(kt&&kt.scrollIntoView)kt.scrollIntoView({block:'start'})}
   else if(a==='q-goto'){var gs=Number(t.dataset.s),gv=Number(t.dataset.v);if(gs>=1&&gs<=114){V.tab='quran';V.qsub='read';V.rs=gs;V.rsGo=gv>=1?gv:1;V.rsPos=true;V.del=null;render()}}
   else if(a==='q-play'){qPlay()}
   else if(a==='q-aa'){var pn=document.getElementById('q-panel');if(pn){pn.hidden=!pn.hidden;t.setAttribute('aria-expanded',String(!pn.hidden));if(!pn.hidden)qLoadRecs(qFillRecs)}}
