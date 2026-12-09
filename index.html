@@ -3218,7 +3218,19 @@ render();
 if(cloudOn()&&!RECV&&!AUV.note){if(AU)syncStart();else if(lsGet(SKIPK)!=='1')authOpen('in','start')}
 })();
 
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}})}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  var swHad=!!navigator.serviceWorker.controller,swBusy=false,swReg=null;
+  var swReload=function(){
+    if(swBusy)return;
+    var ae=document.activeElement,typing=ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.tagName==='SELECT');
+    var playing=false;try{playing=!!(QA&&!QA.paused)}catch(e){}
+    if(typing||playing){setTimeout(swReload,4000);return}
+    swBusy=true;location.reload()
+  };
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(swHad)swReload()});
+  window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){swReg=r;try{r.update()}catch(e){}}).catch(function(){})}catch(e){}});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&swReg){try{swReg.update()}catch(e){}}});
+}
 </script>
 </body>
 </html>
