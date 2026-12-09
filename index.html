@@ -1797,7 +1797,7 @@ function viewSadaqaJar(){
 
 var PTYPES=[['omra','Omra'],['hajj','Hajj'],['vacances','Vacances et loisirs'],['autre','Autre projet']];
 var VLINES=['Transport','Logement','Repas','Activités','Imprévus'];
-function nAmt2(v){var a=parseFloat(String(v).replace(',','.'));if(!(a>=0))a=0;if(a>10000000)a=10000000;return Math.round(a*100)/100}
+function nAmt2(v){var a=parseFloat(String(v).replace(/[\s\u00a0\u202f€]/g,'').replace(',','.'));if(!(a>=0))a=0;if(a>10000000)a=10000000;return Math.round(a*100)/100}
 function pjTot(e){var n=0;(e.lines||[]).forEach(function(l){n+=l.amt});return Math.round(n*100)/100}
 function pjRefresh(p){var tot=pjTot(p);if(p.type==='vacances'&&tot>0)p.target=tot;var a=document.getElementById('pj-tot-'+p.id),r=document.getElementById('pj-rep-'+p.id);if(a)a.textContent=eur(tot);if(r)r.textContent='';var ko=document.getElementById('pj-ko-'+p.id),kr=document.getElementById('pj-kr-'+p.id),pb=document.getElementById('pj-pb-'+p.id);var left=Math.max(0,Math.round((p.target-p.saved)*100)/100);if(ko){ko.textContent=p.target>0?eur(p.target):'–';ko.style.fontSize=kfs(ko.textContent)+'px'}if(kr){kr.textContent=p.target>0?eur(left):'–';kr.style.fontSize=kfs(kr.textContent)+'px'}if(pb)pb.style.width=(p.target>0?Math.min(100,Math.round(p.saved/p.target*100)):0)+'%'}
 var PSTEPS=['Inscription','Documents','Billets et hébergement','Préparatifs'];
@@ -2949,6 +2949,7 @@ app.addEventListener('click',function(e){
 app.addEventListener('input',function(e){
   var t=e.target,f=t.dataset.f;if(!f)return;
   var d;
+  if(f==='pjlamt'){S.projets.forEach(function(p){if(p.id===t.dataset.id&&p.lines){p.lines.forEach(function(l){if(l.id===t.dataset.k)l.amt=nAmt2(t.value)});pjRefresh(p)}});persist();return}
   if(f==='niyya'){d=W(V.date);d.niyya=t.value;persist();refreshScore()}
   else if(f==='grat'){d=W(V.date);d.gratitude[Number(t.dataset.i)]=t.value;persist();refreshScore()}
   else if(f==='done'){d=W(V.date);d.bilan.done=t.value;persist()}
