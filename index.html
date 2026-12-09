@@ -1740,7 +1740,7 @@ function wSpeak(c,n,v,w){
   var au=WA,from=sx[1]/1000,to=sx[2]/1000+0.04,rate=qlPrefs().s||1;
   function go(){try{au.currentTime=from;au.playbackRate=rate}catch(x){}au.play().catch(function(){wStop();wMsg('Touchez le mot encore une fois pour l’entendre.')})}
   if(au.readyState>=1)go();else{var h=function(){au.removeEventListener('loadedmetadata',h);go()};au.addEventListener('loadedmetadata',h)}
-  WIV=setInterval(function(){if(WA!==au||au.currentTime>=to||au.ended){wStop()}},30);
+  var t0=Date.now(),pl=false;au.onplaying=function(){pl=true};WIV=setInterval(function(){if(WA!==au){return}if((pl&&au.currentTime>=to)||au.ended||Date.now()-t0>((to-from)/rate)*1000+6000){wStop()}},30);
   au.onerror=function(){wStop();wMsg('Le mot n’a pas pu être lu. Vérifiez votre connexion.')};
 }
 function wTap(n,v,w){
@@ -3420,7 +3420,7 @@ app.addEventListener('click',function(e){
   else if(a==='q-retry'){QVERR=false;V.rsPos=true;render()}
   else if(a==='q-fs'){V.qfs=Math.max(20,Math.min(44,qFs()+Number(t.dataset.v)));try{localStorage.setItem('ldj_qfs',String(V.qfs))}catch(e){}var cv=qCurVerse()||qStart(V.rs);qSave(V.rs,cv);V.rsPos=true;V.qpanOpen=true;render()}
   else if(a==='w-col'){V.wck=t.dataset.v;try{localStorage.setItem('ldj_wc',V.wck)}catch(e){}wColApply();var sw=document.querySelectorAll('.wsw');for(var wi=0;wi<sw.length;wi++){var on=sw[wi].dataset.v===V.wck;sw[wi].classList.toggle('on',on);sw[wi].setAttribute('aria-pressed',on)}}
-  else if(a==='w-tap'){if(V.tab==='quran'&&V.qsub==='read'&&!V.qlo){var pq=t.closest('.qw');if(pq)pq.click()}else wTap(Number(t.dataset.n),Number(t.dataset.v),Number(t.dataset.w))}
+  else if(a==='w-tap'){if(V.tab==='quran'&&V.qsub==='read'){var pq=t.closest('.qw');if(pq)pq.click()}wTap(Number(t.dataset.n),Number(t.dataset.v),Number(t.dataset.w))}
   else if(a==='q-mark'){var mv=Number(t.dataset.v);if(mv>=1){var old=document.querySelector('.qw.mark');if(old)old.classList.remove('mark');t.classList.add('mark');qSave(V.rs,mv);qFlush();qPosText(mv);qSeekVerse(mv)}}
   else if(a==='qs-open-track'){var on=Number(t.dataset.id);if(on>=1&&on<=114){qsLoad(on);V.qsub='track';V.qdraft='';persist();render();window.scrollTo(0,0)}}
   else if(a==='qt-f'){V.qtf=t.dataset.v;render()}
