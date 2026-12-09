@@ -109,6 +109,8 @@ button{cursor:pointer}
 .lvrow{display:flex;gap:10px;align-items:center;padding:6px 0}.lvsw{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:15px}
 .lvsw.lv0{background:rgba(196,72,72,.28)}.lvsw.lv1{background:rgba(230,160,40,.4)}.lvsw.lv2{background:rgba(90,170,120,.42)}.lvsw.lv3{background:rgba(212,175,55,.7)}
 .cfl{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}.cfl i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:cfall 2.4s ease-in forwards}@keyframes cfall{to{transform:translate(var(--dx),105vh) rotate(var(--rt));opacity:.9}}
+.tcp{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 8px}.tcb{width:36px;height:36px;border-radius:50%;border:2px solid transparent;cursor:pointer;color:var(--ink);font:inherit;font-size:16px;line-height:1;padding:0}.tcb.none{background:var(--bg);border-color:var(--line)}.tcb.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--surface) inset}.tcd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.dots i.tc{border:0;width:6px;height:6px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:10px 0 0}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:5px}
 .legend i.b{background:transparent;border:1.5px solid var(--accent);width:7px;height:7px}
@@ -704,7 +706,7 @@ function normState(o){
   var cdu=(Array.isArray(o.customDuas)?o.customDuas:[]).filter(function(c){return c&&c.id&&c.title}).map(function(c){return {id:String(c.id),title:String(c.title).slice(0,1e6),text:String(c.text||'').slice(0,1e6),when:['any','both','friday','prayer'].indexOf(c.when)>=0?c.when:'any'}});
   var duaOff={};if(o.duaOff&&typeof o.duaOff==='object'){Object.keys(o.duaOff).forEach(function(k){if(o.duaOff[k])duaOff[k]=true})}
   var notes=(Array.isArray(o.notes)?o.notes:[]).filter(function(c){return c&&c.id}).map(function(c){return {id:String(c.id),title:String(c.title||'').slice(0,1e6),text:String(c.text||'').slice(0,1e6),date:KEYRE.test(c.date)?c.date:todayKey()}});
-  var tasks=(Array.isArray(o.tasks)?o.tasks:[]).filter(function(t){return t&&t.id&&t.text&&KEYRE.test(t.date)}).map(function(t){return {id:String(t.id),date:t.date,text:String(t.text).slice(0,1e6),done:!!t.done,time:/^([01]\d|2[0-3]):[0-5]\d$/.test(t.time||'')?t.time:''}});
+  var tasks=(Array.isArray(o.tasks)?o.tasks:[]).filter(function(t){return t&&t.id&&t.text&&KEYRE.test(t.date)}).map(function(t){return {id:String(t.id),date:t.date,text:String(t.text).slice(0,1e6),done:!!t.done,time:/^([01]\d|2[0-3]):[0-5]\d$/.test(t.time||'')?t.time:'',c:(t.c>=0&&t.c<=4)?Math.floor(t.c):-1}});
   var mode=['auto','light','dark'].indexOf(o.mode)>=0?o.mode:'auto';
   var palette=(o.paletteSet&&['creme','noir','rose','lilas','marine'].indexOf(o.palette)>=0)?o.palette:'creme';
   var dhOrder=(Array.isArray(o.dhOrder)?o.dhOrder:[]).filter(function(x){return typeof x==='string'&&x.length<=40}).slice(0,100);
@@ -1020,6 +1022,12 @@ function ptIcs(){
   L.push('END:VCALENDAR');
   return L.join('\r\n');
 }
+var TCOL=['#c44848','#e6a028','#5aaa78','#6c8ed6','#9b6bc4'],TCN=['Rouge','Orange','Vert','Bleu','Violet'];
+function tcolPick(){
+  var c=(V.tcol>=0&&V.tcol<=4)?V.tcol:-1;
+  return '<div class="sub" style="margin:4px 0 0">Couleur (facultatif)</div><div class="tcp" role="group" aria-label="Couleur de la tâche">'+TCOL.map(function(x,i){return '<button type="button" class="tcb'+(c===i?' on':'')+'" style="background:'+x+'" data-a="t-col" data-v="'+i+'" aria-label="'+TCN[i]+'" aria-pressed="'+(c===i)+'"></button>'}).join('')+'<button type="button" class="tcb none'+(c===-1?' on':'')+'" data-a="t-col" data-v="-1" aria-label="Sans couleur" aria-pressed="'+(c===-1)+'">∅</button></div>';
+}
+function tdot(x){return x.c>=0?'<span class="tcd" style="background:'+TCOL[x.c]+'" aria-hidden="true"></span>':''}
 function taskIcs(x){
   var pad=function(n){return (n<10?'0':'')+n},now=new Date(),st=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+pad(now.getUTCSeconds())+'Z',ds=x.date.replace(/-/g,''),tx=String(x.text).replace(/[\r\n]+/g,' ').replace(/([,;\\])/g,'\\$1').slice(0,200);
   var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lumiere du jour//FR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+x.id+'@lumieredujour','DTSTAMP:'+st];
@@ -1028,7 +1036,7 @@ function taskIcs(x){
   L.push('END:VEVENT','END:VCALENDAR');return L.join('\r\n');
 }
 function taskRow(x,k){
-  var lab=(x.time?'<b>'+esc(x.time)+'</b> · ':'')+esc(x.text)+(k&&x.date<k?'<br><span class="muted">prévu le '+esc(frShort(x.date))+'</span>':'');
+  var lab=tdot(x)+(x.time?'<b>'+esc(x.time)+'</b> · ':'')+esc(x.text)+(k&&x.date<k?'<br><span class="muted">prévu le '+esc(frShort(x.date))+'</span>':'');
   return '<div class="stack" style="margin-bottom:8px">'+tick(lab,x.done,'data-a="task" data-id="'+esc(x.id)+'"')+'<button class="link" style="margin:0" data-a="task-ics" data-id="'+esc(x.id)+'">Mettre un rappel sur mon téléphone</button></div>';
 }
 function adhanVoice(id){var m={};try{m=JSON.parse(localStorage.getItem('ldj_adhan_voices')||'{}')||{}}catch(e){m={}}return m[id]===2?2:1}
@@ -1092,7 +1100,7 @@ function homeTasksCard(){
   var t=todayKey();if(V.date!==t)return '';
   var L=S.tasks.filter(function(x){return x.date===t||(x.date<t&&!x.done)}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:((a.time||'99')<(b.time||'99')?-1:1)});
   if(!L.length)return '';
-  return '<section class="card"><h2>Mes tâches du jour</h2>'+L.map(function(x){return tick((x.time?'<b>'+esc(x.time)+'</b> · ':'')+esc(x.text)+(x.date<t?'<br><span class="muted">prévu le '+esc(frShort(x.date))+'</span>':''),x.done,'data-a="task" data-id="'+esc(x.id)+'"')}).join('')+'<button class="link" data-a="nav" data-t="moi" data-s="taches">Voir toutes mes tâches</button></section>';
+  return '<section class="card"><h2>Mes tâches du jour</h2>'+L.map(function(x){return tick(tdot(x)+(x.time?'<b>'+esc(x.time)+'</b> · ':'')+esc(x.text)+(x.date<t?'<br><span class="muted">prévu le '+esc(frShort(x.date))+'</span>':''),x.done,'data-a="task" data-id="'+esc(x.id)+'"')}).join('')+'<button class="link" data-a="nav" data-t="moi" data-s="taches">Voir toutes mes tâches</button></section>';
 }
 function homeNotesCard(){
   if(!S.notes.length)return '';
@@ -2035,20 +2043,20 @@ function taskCard(){
   var list=S.tasks.filter(function(x){return x.date===k||(k===t&&x.date<k&&!x.done)});
   var h='<section class="card"><h2>Mon planning</h2>';
   if(!list.length)h+='<p class="muted" style="margin:0 0 10px">Rien de prévu. Ajoutez ce que vous ne voulez pas oublier.</p>';
-  h+=list.map(function(x){var sure=V.del===x.id;return '<div class="row-wrap">'+tick((x.time?'<b>'+esc(x.time)+'</b> · ':'')+esc(x.text)+(x.date<k?'<br><span class="muted">prévu le '+esc(frShort(x.date))+'</span>':''),x.done,'data-a="task" data-id="'+esc(x.id)+'"')+'<button class="del'+(sure?' sure':'')+'" data-a="del-task" data-id="'+esc(x.id)+'" style="min-width:84px">'+(sure?'Confirmer':'Retirer')+'</button></div>'}).join('');
+  h+=list.map(function(x){var sure=V.del===x.id;return '<div class="row-wrap">'+tick(tdot(x)+(x.time?'<b>'+esc(x.time)+'</b> · ':'')+esc(x.text)+(x.date<k?'<br><span class="muted">prévu le '+esc(frShort(x.date))+'</span>':''),x.done,'data-a="task" data-id="'+esc(x.id)+'"')+'<button class="del'+(sure?' sure':'')+'" data-a="del-task" data-id="'+esc(x.id)+'" style="min-width:84px">'+(sure?'Confirmer':'Retirer')+'</button></div>'}).join('');
   return h+'<div class="add" style="margin-top:6px"><input id="t-text" class="field" dir="auto" type="text" placeholder="Nouvelle tâche" aria-label="Nouvelle tâche"><button class="btn" data-a="add-task">Ajouter</button></div></section>';
 }
 function viewPlan(){
   var t=todayKey(),from=addDays(t,-14);
   var list=S.tasks.filter(function(x){return x.date>=t||(!x.done&&x.date>=from)}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
-  var h='<section class="card"><h2>Mon planificateur</h2><p class="muted" style="margin:0 0 12px">Planifiez ce que vous voulez faire, aujourd’hui ou un autre jour. Ce qui est prévu pour aujourd’hui apparaît sur l’accueil, et ce que vous n’avez pas fait reste visible jusqu’à ce que vous le cochiez.</p><div class="stack"><input id="t-date" class="field" type="date" value="'+t+'" aria-label="Date"><input id="t-text" class="field" dir="auto" type="text" placeholder="Que voulez-vous prévoir ?" aria-label="Tâche"><label class="sub" for="t-time" style="margin:0">Heure (facultatif)</label><input id="t-time" class="field" type="time" aria-label="Heure"><button class="btn" data-a="add-task">Ajouter</button></div><div class="chips">'+['Appeler un proche','Réviser une sourate','Donner une sadaqa','Préparer mes affaires pour demain'].map(function(x){return '<button class="chip" data-a="task-idea" data-t="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div></section>';
+  var h='<section class="card"><h2>Mon planificateur</h2><p class="muted" style="margin:0 0 12px">Planifiez ce que vous voulez faire, aujourd’hui ou un autre jour. Ce qui est prévu pour aujourd’hui apparaît sur l’accueil, et ce que vous n’avez pas fait reste visible jusqu’à ce que vous le cochiez.</p><div class="stack"><input id="t-date" class="field" type="date" value="'+t+'" aria-label="Date"><input id="t-text" class="field" dir="auto" type="text" placeholder="Que voulez-vous prévoir ?" aria-label="Tâche"><label class="sub" for="t-time" style="margin:0">Heure (facultatif)</label><input id="t-time" class="field" type="time" aria-label="Heure">'+tcolPick()+'<button class="btn" data-a="add-task">Ajouter</button></div><div class="chips">'+['Appeler un proche','Réviser une sourate','Donner une sadaqa','Préparer mes affaires pour demain'].map(function(x){return '<button class="chip" data-a="task-idea" data-t="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div></section>';
   h+='<section class="card"><h2>À venir</h2>';
   if(!list.length)h+='<p class="muted" style="margin:0">Rien de prévu pour le moment.</p>';
   var last='';
   list.forEach(function(x){
     if(x.date!==last){last=x.date;h+='<div class="sub" style="margin:'+(h.slice(-6)==='<h2>À venir</h2>'?'0':'12px')+' 0 6px">'+(x.date===t?'Aujourd’hui':x.date<t?'En retard · '+esc(frShort(x.date)):esc(frDate(x.date)))+'</div>'}
     var sure=V.del===x.id;
-    h+='<div class="row-wrap">'+tick((x.time?'<b>'+esc(x.time)+'</b> · ':'')+esc(x.text),x.done,'data-a="task" data-id="'+esc(x.id)+'"')+'<button class="del'+(sure?' sure':'')+'" data-a="del-task" data-id="'+esc(x.id)+'">'+(sure?'Confirmer':'Supprimer')+'</button></div><button class="link" style="margin:-4px 0 8px" data-a="task-ics" data-id="'+esc(x.id)+'">Mettre un rappel sur mon téléphone</button>';
+    h+='<div class="row-wrap">'+tick(tdot(x)+(x.time?'<b>'+esc(x.time)+'</b> · ':'')+esc(x.text),x.done,'data-a="task" data-id="'+esc(x.id)+'"')+'<button class="del'+(sure?' sure':'')+'" data-a="del-task" data-id="'+esc(x.id)+'">'+(sure?'Confirmer':'Supprimer')+'</button></div><button class="link" style="margin:-4px 0 8px" data-a="task-ics" data-id="'+esc(x.id)+'">Mettre un rappel sur mon téléphone</button>';
   });
   return h+'</section>';
 }
@@ -2206,7 +2214,7 @@ function dayInfo(k){
   var d=peek(k),o={pr:0,fast:'',tasks:S.tasks.filter(function(x){return x.date===k}),sad:sadOf(k),q:S.quran.log[k]||0,mark:markOf(k),rec:false,any:false};
   if(d){o.pr=PRAYERS.filter(function(p){return d.prayers[p[0]]}).length;o.fast=d.fast}
   var f=fastInfo(k);o.rec=f.rec;
-  o.any=o.pr>0||!!o.fast||o.sad.n>0||o.q>0||(d&&(d.niyya.trim()||d.bilan.good.trim()||d.bilan.wrong.trim()||d.gratitude.some(function(g){return g.trim()})));
+  o.any=o.pr>0||!!o.fast||o.sad.n>0||o.q>0||(d&&(d.niyya.trim()||d.bilan.good.trim()||d.bilan.wrong.trim()||d.bilan.done.trim()||!!dayMood(d)||S.habits.some(function(x){return d.habits[x.id]})||d.gratitude.some(function(g){return g.trim()})));
   return o;
 }
 var LVF=['😞','💪','😊','🎉'];
@@ -2229,7 +2237,7 @@ function calCell(k,n,sel,today){
   var o=dayInfo(k),h=hijri(k),dots='';
   if(o.any)dots+='<i></i>';
   if(o.fast)dots+=o.fast==='missed'?'<i class="c" style="background:'+whyCol(k)+'"></i>':o.fast==='qada'?'<i class="c" style="background:#2e7d5b"></i>':'<i class="c"></i>';
-  if(o.tasks.length)dots+='<i class="b"></i>';
+  if(o.tasks.length){var shown=0;o.tasks.forEach(function(x){if(shown>=3)return;shown++;dots+=x.c>=0?'<i class="tc" style="background:'+TCOL[x.c]+'"></i>':'<i class="b"></i>'})}
   if(o.mark)dots+='<i class="c b"></i>';
   var lab=frDate(k)+(h?', '+hijriStr(k):'')+(o.any?', activité notée':'')+(o.fast==='missed'?', jour de jeûne manqué':o.fast==='qada'?', jour rattrapé':o.fast?', jeûne fait':'')+(o.tasks.length?', '+o.tasks.length+' tâche(s)':'')+(o.mark?', '+o.mark:'');
   var lv=calLevel(k);if(lv>=0)lab+=', '+['rien de fait','un début','la moitié ou plus','tout est fait'][lv];
@@ -2247,13 +2255,13 @@ function viewCal(){
   for(i=1;i<=nd;i++){var k=y+'-'+pad(m+1)+'-'+pad(i);h+=calCell(k,i,k===V.csel,k===t)}
   h+='</div><div class="legend"><span><i></i>Activité notée</span><span><i class="c"></i>Jeûne</span><span><i class="b"></i>Tâche prévue</span><span><i class="c b"></i>Date importante</span></div>';
   h+='<div style="margin-top:10px"><button class="btn ghost" data-a="cal-today">Revenir à aujourd’hui</button></div></section>';
-  h+='<section class="card"><h2>Le code couleur</h2><p class="muted" style="margin:0 0 8px">La couleur d’un jour se met toute seule, selon ce que vous avez coché ce jour-là : vos prières, vos invocations et vos habitudes.</p>'+[['Rien n’a été fait'],['Un début, un encouragement'],['La moitié ou plus est faite'],['Tout est fait : journée complète']].map(function(x,i){return '<div class="lvrow"><span class="lvsw lv'+i+'" aria-hidden="true">'+LVF[i]+'</span><span>'+x[0]+'</span></div>'}).join('')+'<p class="muted" style="margin:8px 0 0;font-size:13px">Touchez un jour pour voir le détail. Si tout est fait, des confettis vous attendent.</p></section>';
   h+=calDetail(V.csel||t);
+  h+='<section class="card"><h2>Le code couleur</h2><p class="muted" style="margin:0 0 8px">La couleur d’un jour se met toute seule, selon ce que vous avez coché ce jour-là : vos prières, vos invocations et vos habitudes.</p>'+[['Rien n’a été fait'],['Un début, un encouragement'],['La moitié ou plus est faite'],['Tout est fait : journée complète']].map(function(x,i){return '<div class="lvrow"><span class="lvsw lv'+i+'" aria-hidden="true">'+LVF[i]+'</span><span>'+x[0]+'</span></div>'}).join('')+'<p class="muted" style="margin:8px 0 0;font-size:13px">Touchez un jour pour voir le détail. Si tout est fait, des confettis vous attendent.</p></section>';
   return h;
 }
 function calDetail(k){
   var o=dayInfo(k),d=view(k),f=fastInfo(k),t=todayKey(),hj=hijriStr(k);
-  var h='<section class="card"><h2 style="text-transform:capitalize">'+esc(frDate(k))+'</h2>'+(hj?'<p class="muted" style="margin:0 0 10px">'+esc(hj)+'</p>':'');
+  var h='<section class="card" id="cal-detail"><h2 style="text-transform:capitalize">'+esc(frDate(k))+'</h2>'+(hj?'<p class="muted" style="margin:0 0 10px">'+esc(hj)+'</p>':'');
   var lvl=calLevel(k);if(lvl>=0)h+='<div class="note" style="display:flex;gap:10px;align-items:center"><span style="font-size:28px" aria-hidden="true">'+LVF[lvl]+'</span><span>'+LVT[lvl]+'</span></div>';
   if(o.mark)h+='<div class="note">'+esc(o.mark)+'</div>';
   if(f.ban)h+='<p class="dl">'+esc(f.ban)+'</p>';
@@ -2270,14 +2278,19 @@ function calDetail(k){
   if(d.niyya.trim())h+='<p class="dl"><b>Mon intention :</b> <span dir="auto">'+esc(d.niyya)+'</span></p>';
   var gr=d.gratitude.filter(function(g){return g.trim()});
   if(gr.length)h+='<p class="dl"><b>Gratitude :</b> <span dir="auto">'+gr.map(esc).join(' · ')+'</span></p>';
+  var hbd=S.habits.filter(function(x){return d.habits[x.id]}).map(function(x){return x.name});
+  if(hbd.length)h+='<p class="dl"><b>Habitudes cochées :</b> <span dir="auto">'+hbd.map(esc).join(' · ')+'</span></p>';
+  var mdk=dayMood(d);if(mdk){var mdl='';MOODS.forEach(function(m){if(m[0]===mdk)mdl=m[1]});if(mdl)h+='<p class="dl"><b>Mon moral :</b> '+esc(mdl)+(dayMoodWhy(d)?' · <span dir="auto">'+esc(dayMoodWhy(d))+'</span>':'')+'</p>'}
+  PRAYERS.forEach(function(p){var pe=pnAll(d,p[0]);if(d.pfeel[p[0]]||pe.length)h+='<p class="dl"><b>Après '+esc(p[1])+' :</b> '+(d.pfeel[p[0]]?esc(d.pfeel[p[0]]):'')+(pe.length?' <span dir="auto" style="white-space:pre-wrap">'+pe.map(function(e){return esc(e.t)}).join(' · ')+'</span>':'')+'</p>'});
   var bl=d.bilan;
+  if(bl.done.trim())h+='<p class="dl"><b>Ce que j’ai accompli :</b> <span dir="auto" style="white-space:pre-wrap">'+esc(bl.done)+'</span></p>';
   if(bl.good.trim())h+='<p class="dl"><b>Ce que j’ai bien fait :</b> <span dir="auto" style="white-space:pre-wrap">'+esc(bl.good)+'</span></p>';
   if(bl.wrong.trim())h+='<p class="dl"><b>Ce que j’ai mal fait :</b> <span dir="auto" style="white-space:pre-wrap">'+esc(bl.wrong)+'</span></p>';
   if(bl.better.trim())h+='<p class="dl"><b>Mon effort pour demain :</b> <span dir="auto" style="white-space:pre-wrap">'+esc(bl.better)+'</span></p>';
-  if(!o.any&&!o.tasks.length)h+='<p class="muted" style="margin:6px 0">'+(k>t?'Jour à venir. Tu peux y prévoir une tâche.':'Rien de noté ce jour-là.')+'</p>';
+  if(!o.any&&!o.tasks.length&&!hbd.length&&!mdk)h+='<p class="muted" style="margin:6px 0">'+(k>t?'Jour à venir. Tu peux y prévoir une tâche.':'Rien de noté ce jour-là.')+'</p>';
   h+='<div class="sub">Tâches de ce jour</div>';
   if(o.tasks.length)h+=o.tasks.slice().sort(function(a,b){return (a.time||'99')<(b.time||'99')?-1:1}).map(function(x){return taskRow(x,k)}).join('');
-  h+='<div class="stack" style="margin-top:8px"><input id="t-date" type="hidden" value="'+k+'"><input id="t-text" class="field" dir="auto" type="text" placeholder="Prévoir quelque chose ce jour-là" aria-label="Nouvelle tâche"><label class="sub" for="t-time" style="margin:0">Heure (facultatif)</label><input id="t-time" class="field" type="time" aria-label="Heure"><button class="btn" data-a="add-task">Ajouter</button></div><p class="muted" style="margin:6px 0 0;font-size:13px">Ce que vous prévoyez ici apparaît sur l’Accueil le jour même. « Mettre un rappel sur mon téléphone » l’ajoute à l’agenda de votre téléphone, qui vous prévient à l’heure.</p>';
+  h+='<div class="stack" style="margin-top:8px"><input id="t-date" type="hidden" value="'+k+'"><input id="t-text" class="field" dir="auto" type="text" placeholder="Prévoir quelque chose ce jour-là" aria-label="Nouvelle tâche"><label class="sub" for="t-time" style="margin:0">Heure (facultatif)</label><input id="t-time" class="field" type="time" aria-label="Heure">'+tcolPick()+'<button class="btn" data-a="add-task">Ajouter</button></div><p class="muted" style="margin:6px 0 0;font-size:13px">Ce que vous prévoyez ici apparaît sur l’Accueil le jour même. « Mettre un rappel sur mon téléphone » l’ajoute à l’agenda de votre téléphone, qui vous prévient à l’heure.</p>';
   if(k<=t)h+='<div style="margin-top:12px"><button class="btn ghost" data-a="cal-open" data-k="'+k+'">Ouvrir ce jour pour le compléter</button></div>';
   return h+'</section>';
 }
@@ -2868,6 +2881,7 @@ app.addEventListener('click',function(e){
   else if(a==='rem-later'){V.remHide=true;render()}
   else if(a==='adhan-sel'){try{var sid=t.dataset.id,sv=t.dataset.v==='2'?2:1,mm={};try{mm=JSON.parse(localStorage.getItem('ldj_adhan_voices')||'{}')||{}}catch(e){mm={}}mm[sid]=sv;localStorage.setItem('ldj_adhan_voices',JSON.stringify(mm));if(window.__ad){window.__ad.pause();window.__ad=null}var rowb=t.parentNode.querySelectorAll('[data-a="adhan-sel"]');for(var q=0;q<rowb.length;q++){var on=Number(rowb[q].dataset.v)===sv;rowb[q].className='btn'+(on?'':' ghost');rowb[q].setAttribute('aria-pressed',on?'true':'false');rowb[q].textContent=(on?'✓ ':'')+'Voix '+rowb[q].dataset.v}var pb=document.querySelectorAll('[data-a="adhan-play"]');for(var r=0;r<pb.length;r++){pb[r].textContent='▶ Écouter'}}catch(e){}}
   else if(a==='adhan-play'){try{var pb2=document.querySelectorAll('[data-a="adhan-play"]'),was=t.textContent.indexOf('⏸')===0;for(var r2=0;r2<pb2.length;r2++){pb2[r2].textContent='▶ Écouter'}if(window.__ad){window.__ad.pause();window.__ad=null}if(!was){var au=new Audio('audio/adhan-'+adhanVoice(t.dataset.id)+'.mp3');window.__ad=au;au.onended=function(){for(var k=0;k<pb2.length;k++){pb2[k].textContent='▶ Écouter'}};var pr=au.play();if(pr&&pr.catch)pr.catch(function(){});t.textContent='⏸ Arrêter'}}catch(e){}}
+  else if(a==='t-col'){var tcv=Number(t.dataset.v);V.tcol=(tcv>=0&&tcv<=4)?tcv:-1;var tcbs=t.parentNode.querySelectorAll('.tcb');for(var ti3=0;ti3<tcbs.length;ti3++){var on3=tcbs[ti3]===t;tcbs[ti3].classList.toggle('on',on3);tcbs[ti3].setAttribute('aria-pressed',on3)}}
   else if(a==='task-ics'){S.tasks.forEach(function(x){if(x.id===id){try{var b2=new Blob([taskIcs(x)],{type:'text/calendar'}),u2=URL.createObjectURL(b2),an2=document.createElement('a');an2.href=u2;an2.download='rappel.ics';document.body.appendChild(an2);an2.click();setTimeout(function(){document.body.removeChild(an2);URL.revokeObjectURL(u2)},1500)}catch(e){}}})}
   else if(a==='pt-ics'){try{var b=new Blob([ptIcs()],{type:'text/calendar'}),u=URL.createObjectURL(b),an=document.createElement('a');an.href=u;an.download='rappels-priere.ics';document.body.appendChild(an);an.click();setTimeout(function(){document.body.removeChild(an);URL.revokeObjectURL(u)},1500)}catch(e){}}
   else if(a==='welcome-hide'){try{localStorage.setItem('ldj_welcome_hide','1')}catch(e){}render()}
@@ -2935,14 +2949,14 @@ app.addEventListener('click',function(e){
   else if(a==='open-cal'){calInit();V.csel=V.date;var cd=fromKey(V.date);V.cy=cd.getFullYear();V.cm=cd.getMonth();V.tab='more';V.msub='cal';V.del=null;render();window.scrollTo(0,0)}
   else if(a==='cal-m'){calInit();var nm=V.cm+Number(t.dataset.n),ny=V.cy;if(nm<0){nm=11;ny--}else if(nm>11){nm=0;ny++}V.cm=nm;V.cy=ny;render()}
   else if(a==='q-jump'){var je=document.getElementById('qv'+t.dataset.v);if(je&&je.scrollIntoView)je.scrollIntoView({block:'center',behavior:'smooth'})}
-  else if(a==='cal-sel'){calInit();V.csel=t.dataset.k;render();if(calLevel(t.dataset.k)===3)confetti()}
+  else if(a==='cal-sel'){calInit();V.csel=t.dataset.k;render();var cde=document.getElementById('cal-detail');if(cde&&cde.scrollIntoView)cde.scrollIntoView({block:'start',behavior:'smooth'});if(calLevel(t.dataset.k)===3)confetti()}
   else if(a==='cal-today'){var tt0=fromKey(todayKey());V.cy=tt0.getFullYear();V.cm=tt0.getMonth();V.csel=todayKey();render()}
   else if(a==='cal-open'){if(KEYRE.test(t.dataset.k)&&t.dataset.k<=todayKey()){V.date=t.dataset.k;V.tab='today';V.del=null;render();window.scrollTo(0,0)}}
   else if(a==='task'){S.tasks.forEach(function(x){if(x.id===id)x.done=!x.done});persist();render()}
   else if(a==='task-idea'){var ti2=document.getElementById('t-text');if(ti2)ti2.value=t.dataset.t}
   else if(a==='add-task'){
     var tt=document.getElementById('t-text').value.trim(),de=document.getElementById('t-date'),dk=(de&&KEYRE.test(de.value))?de.value:V.date;
-    var tme=document.getElementById('t-time'),tv=(tme&&/^([01]\d|2[0-3]):[0-5]\d$/.test(tme.value))?tme.value:'';if(tt){S.tasks.push({id:uid('k'),date:dk,text:tt.slice(0,1e6),done:false,time:tv});persist();render()}
+    var tme=document.getElementById('t-time'),tv=(tme&&/^([01]\d|2[0-3]):[0-5]\d$/.test(tme.value))?tme.value:'';if(tt){S.tasks.push({id:uid('k'),date:dk,text:tt.slice(0,1e6),done:false,time:tv,c:(V.tcol>=0&&V.tcol<=4)?V.tcol:-1});persist();render()}
   }
   else if(a==='del-task'){
     if(V.del===id){S.tasks=S.tasks.filter(function(x){return x.id!==id});V.del=null;persist()}
