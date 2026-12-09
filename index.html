@@ -714,7 +714,6 @@ function normState(o){
   var sad=(Array.isArray(o.sadaqa)?o.sadaqa:[]).filter(function(e){return e&&e.id&&KEYRE.test(e.date)}).map(function(e){var a=parseFloat(e.amt);if(!(a>=0))a=0;if(a>1000000)a=1000000;return {id:String(e.id),date:e.date,amt:Math.round(a*100)/100,kind:KINDS.indexOf(e.kind)>=0?e.kind:'argent',note:String(e.note||'').slice(0,80)}});
   function nAmt(v){var a=parseFloat(v);if(!(a>=0))a=0;if(a>10000000)a=10000000;return Math.round(a*100)/100}
   var pr=(Array.isArray(o.projets)?o.projets:[]).filter(function(e){return e&&e.id&&typeof e.name==='string'&&e.name.trim()}).slice(0,50).map(function(e){return {id:String(e.id).slice(0,40),name:e.name.slice(0,60),type:['omra','hajj','autre','vacances'].indexOf(e.type)>=0?e.type:'autre',target:nAmt(e.target),saved:nAmt(e.saved),lines:(Array.isArray(e.lines)?e.lines:[]).filter(function(x){return x&&x.id&&typeof x.t==='string'}).slice(0,40).map(function(x){return {id:String(x.id).slice(0,40),t:x.t.slice(0,60),amt:nAmt(x.amt)}}),log:(Array.isArray(e.log)?e.log:[]).filter(function(x){return x&&x.id&&KEYRE.test(x.date)&&isFinite(x.amt)&&x.amt!==0}).slice(-300).map(function(x){return {id:String(x.id).slice(0,40),date:x.date,amt:Math.max(-10000000,Math.min(10000000,Math.round(Number(x.amt)*100)/100))}}),steps:(Array.isArray(e.steps)?e.steps:[]).filter(function(x){return x&&x.id&&typeof x.t==='string'&&x.t.trim()}).slice(0,30).map(function(x){return {id:String(x.id).slice(0,40),t:x.t.slice(0,80),done:!!x.done,n:typeof x.n==='string'?x.n.slice(0,2000):''}})}});
-  pr.forEach(function(p){if(p.type==='vacances'){var n=0;p.lines.forEach(function(l){n+=l.amt});p.target=Math.round(n*100)/100}});
   var df=(Array.isArray(o.depf)?o.depf:[]).filter(function(e){return e&&e.id&&KEYRE.test(e.date)}).slice(0,3000).map(function(e){return {id:String(e.id).slice(0,40),date:e.date,amt:nAmt(e.amt),cat:['livre','cours','pelerinage','autre'].indexOf(e.cat)>=0?e.cat:'autre',note:typeof e.note==='string'?e.note.slice(0,80):''}});
   var lv=(Array.isArray(o.livres)?o.livres:[]).filter(function(e){return e&&e.id&&typeof e.title==='string'&&e.title.trim()}).slice(0,2000).map(function(e){return {id:String(e.id).slice(0,40),title:e.title.slice(0,100),date:KEYRE.test(e.date)?e.date:'',note:typeof e.note==='string'?e.note.slice(0,200):''}});
   var sg=parseFloat(o.sadaqaGoal);if(!(sg>=0))sg=0;if(sg>100000)sg=100000;
@@ -1777,7 +1776,7 @@ var JAR=[
  grade:'Hadith authentique (Muslim).',
  ideas:['Transmettre la prière, le Coran, les bonnes manières.','Invoquer pour vos enfants, et leur apprendre à invoquer.','Les accompagner avec douceur et patience.']}
 ];
-function sadSeg(){var ss=V.ssub||'mine';return '<div class="seg w3">'+[['mine','Ma sadaqa'],['jar','Sadaqa jariya'],['proj','Mes projets']].map(function(x){return '<button class="'+(ss===x[0]?'on':'')+'" data-a="ssub" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function sadSeg(){var ss=V.ssub||'mine';return '<div class="seg">'+[['mine','Ma sadaqa'],['jar','Sadaqa jariya']].map(function(x){return '<button class="'+(ss===x[0]?'on':'')+'" data-a="ssub" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
 function viewSadaqaJar(){
   var h=banner()+plain('Sadaqa jariya','Ce dont la récompense continue.')+sadSeg();
   var it=null;JAR.forEach(function(x){if(x.id===V.jar)it=x});
@@ -1800,7 +1799,7 @@ var PTYPES=[['omra','Omra'],['hajj','Hajj'],['vacances','Vacances et loisirs'],[
 var VLINES=['Transport','Logement','Repas','Activités','Imprévus'];
 function nAmt2(v){var a=parseFloat(String(v).replace(',','.'));if(!(a>=0))a=0;if(a>10000000)a=10000000;return Math.round(a*100)/100}
 function pjTot(e){var n=0;(e.lines||[]).forEach(function(l){n+=l.amt});return Math.round(n*100)/100}
-function pjRefresh(p){var tot=pjTot(p);p.target=tot;var g=function(i){return document.getElementById(i+p.id)};var a=g('pj-tot-'),b=g('pj-ko-'),c=g('pj-kr-'),d=g('pj-pb-');if(a)a.textContent=eur(tot);if(b)b.textContent=tot>0?eur(tot):'–';if(c)c.textContent=tot>0?eur(Math.max(0,Math.round((tot-p.saved)*100)/100)):'–';if(d)d.style.width=(tot>0?Math.min(100,Math.round(p.saved/tot*100)):0)+'%'}
+function pjRefresh(p){var tot=pjTot(p);var a=document.getElementById('pj-tot-'+p.id),r=document.getElementById('pj-rep-'+p.id);if(a)a.textContent=eur(tot);if(r)r.textContent=p.target>0?(tot<=p.target?'reste à répartir '+eur(Math.round((p.target-tot)*100)/100):'dépasse le budget de '+eur(Math.round((tot-p.target)*100)/100)):''}
 var PSTEPS=['Inscription','Documents','Billets et hébergement','Préparatifs'];
 var DCATS=[['livre','Livres'],['cours','Instituts et cours'],['pelerinage','Pèlerinage'],['autre','Autre']];
 function lab2(arr,id){var r='';arr.forEach(function(x){if(x[0]===id)r=x[1]});return r}
@@ -1808,19 +1807,19 @@ function delBtn(act,id){var sure=V.del===id;return '<button class="del'+(sure?' 
 function kfs(t){var n=String(t).length;return n>12?13:n>10?15:n>8?17:20}
 function viewProjets(){
   var sub=V.psub||'proj',t=todayKey();
-  var h=banner()+plain('Mes projets de foi','Ce que vous préparez, apprenez et donnez pour Allah.')+sadSeg();
+  var h=banner()+plain('Mes projets','Ce que vous préparez : Omra, Hajj, vacances, loisirs, et tout ce que vous mettez de côté.');
   h+='<div class="seg w3">'+[['proj','En cours'],['dep','Dépenses'],['liv','Livres lus']].map(function(x){return '<button class="'+(sub===x[0]?'on':'')+'" data-a="psub" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
   if(sub==='proj'){
-    h+='<section class="card"><h2>Nouveau projet</h2><div class="chips" style="margin:0 0 10px">'+PTYPES.map(function(x){var on=(V.ptype||'omra')===x[0];return '<button class="chip'+(on?' on':'')+'" data-a="pj-type" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join('')+'</div><div class="stack"><input id="pj-name" class="field" dir="auto" type="text" maxlength="60" placeholder="Nom du projet (par exemple : Omra avec ma famille)" aria-label="Nom du projet"><input id="pj-target" class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" placeholder="Budget à réunir, en euros" aria-label="Budget à réunir"><button class="btn" data-a="pj-add">Ajouter le projet</button></div>'+(V.pmsg?'<p class="msg" role="status" aria-live="polite">'+esc(V.pmsg)+'</p>':'')+'</section>';
+    h+='<section class="card"><h2>Nouveau projet</h2><div class="chips" style="margin:0 0 10px">'+PTYPES.map(function(x){var on=(V.ptype||'omra')===x[0];return '<button class="chip'+(on?' on':'')+'" data-a="pj-type" data-v="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>'}).join('')+'</div><div class="stack"><input id="pj-name" class="field" dir="auto" type="text" maxlength="60" placeholder="Nom du projet (par exemple : Omra avec ma famille)" aria-label="Nom du projet"><input id="pj-target" class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" placeholder="Il me faut… (somme à réunir, en euros)" aria-label="Il me faut, somme à réunir en euros"><button class="btn" data-a="pj-add">Ajouter le projet</button></div>'+(V.pmsg?'<p class="msg" role="status" aria-live="polite">'+esc(V.pmsg)+'</p>':'')+'</section>';
     if(!S.projets.length)h+='<p class="muted" style="margin:12px 0">Aucun projet pour l’instant. Pour l’Omra ou le Hajj, des étapes toutes prêtes seront ajoutées : vous pouvez les modifier.</p>';
     S.projets.forEach(function(e){
       var pct=e.target>0?Math.min(100,Math.round(e.saved/e.target*100)):0,left=Math.max(0,Math.round((e.target-e.saved)*100)/100),dn=e.steps.filter(function(x){return x.done}).length;
       h+='<section class="card"><h2>'+esc(e.name)+'</h2><div class="sub">'+esc(lab2(PTYPES,e.type))+'</div>';
       var big=[eur(e.saved),eur(e.target),eur(left)].some(function(z){return z.length>9});
-      h+='<div class="kpis'+(big?' kbig':'')+'" style="margin-bottom:6px"><div class="kpi"><b style="font-size:'+kfs(eur(e.saved))+'px">'+esc(eur(e.saved))+'</b><span>mis de côté</span></div>'+(e.type==='vacances'?'<div class="kpi">':'<button class="kpi kpib" data-a="pj-tgt" data-id="'+esc(e.id)+'" aria-label="Modifier l’objectif">')+'<b id="pj-ko-'+esc(e.id)+'" style="font-size:'+kfs(e.target>0?eur(e.target):'–')+'px">'+(e.target>0?esc(eur(e.target)):'–')+'</b><span>'+(e.type==='vacances'?'total prévu':'objectif ✎')+'</span>'+(e.type==='vacances'?'</div>':'</button>')+'<div class="kpi"><b id="pj-kr-'+esc(e.id)+'" style="font-size:'+kfs(e.target>0?eur(left):'–')+'px">'+(e.target>0?esc(eur(left)):'–')+'</b><span>reste</span></div></div>';
+      h+='<div class="kpis'+(big?' kbig':'')+'" style="margin-bottom:6px"><div class="kpi"><b style="font-size:'+kfs(eur(e.saved))+'px">'+esc(eur(e.saved))+'</b><span>mis de côté</span></div><button class="kpi kpib" data-a="pj-tgt" data-id="'+esc(e.id)+'" aria-label="Modifier l’objectif"><b id="pj-ko-'+esc(e.id)+'" style="font-size:'+kfs(e.target>0?eur(e.target):'–')+'px">'+(e.target>0?esc(eur(e.target)):'–')+'</b><span>il me faut ✎</span></button><div class="kpi"><b id="pj-kr-'+esc(e.id)+'" style="font-size:'+kfs(e.target>0?eur(left):'–')+'px">'+(e.target>0?esc(eur(left)):'–')+'</b><span>reste</span></div></div>';
       if(e.target>0)h+='<div class="pbar" role="img" aria-label="'+pct+' % du budget réuni"><i id="pj-pb-'+esc(e.id)+'" style="width:'+pct+'%"></i></div>';
-      if(V.ptg===e.id)h+='<div class="stack" style="margin-bottom:10px"><label class="sub" for="pj-tg-'+esc(e.id)+'" style="margin:0">Nouvel objectif, en euros</label><input id="pj-tg-'+esc(e.id)+'" class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" value="'+(e.target>0?esc(String(e.target).replace('.',',')):'')+'" placeholder="Par exemple : 5000" aria-label="Nouvel objectif en euros" style="width:100%"><div class="add"><button class="btn" style="flex:1" data-a="pj-tgt-ok" data-id="'+esc(e.id)+'">Enregistrer</button><button class="btn ghost" style="flex:1" data-a="pj-tgt-no">Annuler</button></div></div>';
-      h+='<div class="add" style="flex-wrap:wrap"><input id="pj-amt-'+esc(e.id)+'" class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" placeholder="Somme en euros" aria-label="Somme en euros" style="flex:1 1 100%"><button class="btn" style="flex:1" data-a="pj-money" data-id="'+esc(e.id)+'">Ajouter</button><button class="btn ghost" style="flex:1" data-a="pj-less" data-id="'+esc(e.id)+'">Retirer</button></div>';
+      if(V.ptg===e.id)h+='<div class="stack" style="margin-bottom:10px"><label class="sub" for="pj-tg-'+esc(e.id)+'" style="margin:0">Il me faut, en euros</label><input id="pj-tg-'+esc(e.id)+'" class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" value="'+(e.target>0?esc(String(e.target).replace('.',',')):'')+'" placeholder="Par exemple : 5000" aria-label="Nouvel objectif en euros" style="width:100%"><div class="add"><button class="btn" style="flex:1" data-a="pj-tgt-ok" data-id="'+esc(e.id)+'">Enregistrer</button><button class="btn ghost" style="flex:1" data-a="pj-tgt-no">Annuler</button></div></div>';
+      h+='<label class="sub" for="pj-amt-'+esc(e.id)+'" style="margin:10px 0 2px">Ce que j’ai mis de côté</label><p class="muted" style="margin:0 0 6px;font-size:13px">Par exemple : il vous faut 230 € et vous mettez 30 € de côté. Il vous reste alors 200 €.</p><div class="add" style="flex-wrap:wrap"><input id="pj-amt-'+esc(e.id)+'" class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" placeholder="Somme mise de côté, en euros" aria-label="Somme mise de côté, en euros" style="flex:1 1 100%"><button class="btn" style="flex:1" data-a="pj-money" data-id="'+esc(e.id)+'">Mettre de côté</button><button class="btn ghost" style="flex:1" data-a="pj-less" data-id="'+esc(e.id)+'">Retirer</button></div>';
       var lg=(e.log||[]),slg=0;lg.forEach(function(x){slg+=x.amt});var pre=Math.round((e.saved-slg)*100)/100;
       if(lg.length||pre>0){
         h+='<div class="sub">Historique</div>';
@@ -1828,7 +1827,7 @@ function viewProjets(){
         if(pre>0){var sp=V.del==='pre-'+e.id;h+='<div class="ent"><div>Avant l’historique<small>date non notée</small></div><div style="display:flex;align-items:center;gap:8px"><span class="amt">+'+esc(eur(pre))+'</span><button class="del'+(sp?' sure':'')+'" style="min-height:40px;min-width:84px" data-a="pj-pre" data-id="'+esc(e.id)+'">'+(sp?'Confirmer':'Supprimer')+'</button></div></div>'}
       }
       if(e.type==='vacances'){
-        h+='<div class="sub">À prévoir · total <b id="pj-tot-'+esc(e.id)+'">'+esc(eur(pjTot(e)))+'</b></div><p class="muted" style="margin:0 0 8px;font-size:13px">Ces lignes sont une idée pour vous aider : changez les noms et les sommes comme vous voulez, ajoutez-en ou retirez-en.</p>';
+        h+='<div class="sub">À prévoir · total <b id="pj-tot-'+esc(e.id)+'">'+esc(eur(pjTot(e)))+'</b> <span id="pj-rep-'+esc(e.id)+'">'+(e.target>0?(pjTot(e)<=e.target?'· reste à répartir '+esc(eur(Math.round((e.target-pjTot(e))*100)/100)):'· dépasse le budget de '+esc(eur(Math.round((pjTot(e)-e.target)*100)/100))):'')+'</span></div><p class="muted" style="margin:0 0 8px;font-size:13px">Ces lignes sont une idée pour vous aider : changez les noms et les sommes comme vous voulez, ajoutez-en ou retirez-en.</p>';
         h+=(e.lines||[]).map(function(l){return '<div class="stack" style="border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:var(--bg)"><input class="field" dir="auto" type="text" maxlength="60" data-f="pjlname" data-id="'+esc(e.id)+'" data-k="'+esc(l.id)+'" value="'+esc(l.t)+'" aria-label="Nom de la ligne" style="width:100%"><div class="add"><input class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" data-f="pjlamt" data-id="'+esc(e.id)+'" data-k="'+esc(l.id)+'" value="'+(l.amt>0?esc(String(l.amt).replace('.',',')):'')+'" placeholder="Somme prévue en euros" aria-label="Somme prévue en euros" style="flex:1"><button class="lire" data-a="pj-ldel" data-id="'+esc(e.id)+'" data-k="'+esc(l.id)+'" aria-label="Retirer cette ligne">×</button></div></div>'}).join('');
         h+='<div class="add" style="margin-top:8px"><input id="pj-ln-'+esc(e.id)+'" class="field" dir="auto" type="text" maxlength="60" placeholder="Ajouter une ligne (par exemple : cadeaux)" aria-label="Ajouter une ligne"><button class="btn ghost" data-a="pj-ladd" data-id="'+esc(e.id)+'">Ajouter</button></div>';
       }else{
@@ -1859,7 +1858,7 @@ function viewProjets(){
   V.pmsg='';
   return h;
 }
-function viewSadaqa(){return V.ssub==='jar'?viewSadaqaJar():V.ssub==='proj'?viewProjets():viewSadaqaMine()}
+function viewSadaqa(){if(V.ssub==='proj')V.ssub='mine';return V.ssub==='jar'?viewSadaqaJar():viewSadaqaMine()}
 
 function viewNotes(){
   var h='<section class="card"><h2>Mes notes à retenir</h2><p class="muted" style="margin:0 0 12px">Écrivez ce que vous voulez garder : une leçon, un rappel, une invocation entendue, un conseil. Pas de limite ni de format imposé, en français, en arabe ou dans une autre langue.</p><div class="stack"><input id="nt-title" class="field" dir="auto" type="text" placeholder="Titre" aria-label="Titre de la note"><textarea dir="auto" id="nt-text" class="field" style="min-height:140px" placeholder="Ma note" aria-label="Ma note"></textarea><button class="btn" data-a="add-note">Ajouter</button></div></section>';
@@ -2188,7 +2187,7 @@ function viewHelp(){
     hpRow('Coran','Un plan de lecture, le suivi de votre sourate en cours, la liste des 114 sourates et vos notes sourate par sourate.','quran','plan','Aller au Coran')+
     hpRow('Invocations','Une bibliothèque avec les sources, des invocations du matin et du soir séparées, un compteur pour celles qui se répètent, et les Noms d’Allah. Vous pouvez aussi ajouter les vôtres, dans la langue que vous voulez.','duas','lib','Aller aux Invocations')+
     hpRow('Jeûne','Le jeûne du jour, le Ramadan, les jours à rattraper avec la raison de chacun (une couleur par raison), les jours blancs et les prochains jours conseillés.','fast','','Aller au Jeûne')+
-    hpRow('Sadaqa','Votre sadaqa, la sadaqa jariya (celle qui continue) et vos projets de foi : Omra, pèlerinage, dépenses pour apprendre, livres lus.','sadaqa','mine','Aller à la Sadaqa')+
+    hpRow('Sadaqa','Votre sadaqa, la sadaqa jariya (celle qui continue) et, dans le Menu, vos projets de foi : Omra, pèlerinage, vacances, dépenses pour apprendre, livres lus.','sadaqa','mine','Aller à la Sadaqa')+
     hpRow('Guide de la prière','Comment prier, les rak’at, l’ablution, le bain rituel, la prière de consultation (Istikhara), la prière de nuit, et une partie pour les femmes. Sur l’Accueil, touchez les puces « Guide ».','','','')+
     '</section>';
   h+='<section class="card"><h2>Dans « Plus »</h2>'+
@@ -2213,7 +2212,7 @@ function viewHelp(){
     hpQ('Compter une invocation','Dans Invocations, ouvrez l’invocation : un bouton compteur apparaît quand elle se dit plusieurs fois. Touchez-le à chaque fois. Un bouton permet de remettre à zéro.')+
     hpQ('Choisir ce qui apparaît dans ma liste du jour','Dans Invocations, ouvrez une invocation et choisissez si elle apparaît dans votre liste du jour. Vous pouvez aussi ajouter les vôtres.')+
     hpQ('Noter un jour de jeûne manqué','Dans Jeûne, dans « Ce jour », touchez « Je n’ai pas jeûné », puis choisissez la raison (règles, maladie, voyage…). Chaque raison a sa couleur et le jour s’ajoute à « Jours à rattraper ». Quand vous le rattrapez, touchez « Jour de rattrapage » : le compte baisse.')+
-    hpQ('Suivre mon projet d’Omra ou de pèlerinage','Dans Sadaqa, touchez « Mes projets ». Créez un projet, ajoutez ce que vous mettez de côté et cochez les étapes. Vous pouvez aussi noter vos dépenses pour apprendre et vos livres lus. Vous pouvez tout supprimer.')+
+    hpQ('Suivre mon projet d’Omra ou de pèlerinage','Ouvrez le Menu, puis touchez « Mes projets ». Créez un projet, ajoutez ce que vous mettez de côté et cochez les étapes. Vous pouvez aussi noter vos dépenses pour apprendre et vos livres lus. Vous pouvez tout supprimer.')+
     hpQ('Retrouver mes notes sur une sourate','Dans Coran, touchez « Notes » : toutes vos notes sont là, sourate par sourate.')+
     hpQ('Mettre l’appli sur mon téléphone','Sur iPhone, dans Safari : touchez Partager, puis « Sur l’écran d’accueil ». Sur Android, dans Chrome : touchez les trois points, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ». L’appli s’ouvre alors comme une vraie appli.')+
     hpQ('Retrouver mes données sur un autre appareil','Dans Plus, Réglages, créez un compte, puis connectez-vous sur l’autre appareil avec la même adresse e-mail : vos données se synchronisent. Vous pouvez aussi copier vos données et les coller sur l’autre appareil.')+
@@ -2442,7 +2441,7 @@ var HOWTO={
  'fast':['À quoi ça sert ?','Suivre vos jeûnes et les jours à rattraper.','Comment faire : pour chaque jour, notez si vous avez jeûné, pas jeûné, ou rattrapé. Plus bas, vous voyez les jours blancs et les prochains jours conseillés.'],
  'sadaqa.mine':['À quoi ça sert ?','Garder la trace de vos gestes de sadaqa.','Comment faire : ajoutez un geste (avec un montant si c’est de l’argent), et fixez un objectif pour le mois si vous le souhaitez.'],
  'sadaqa.jar':['À quoi ça sert ?','Découvrir des idées de sadaqa jariya, une aumône dont la récompense continue.'],
- 'sadaqa.proj':['À quoi ça sert ?','Suivre ce que vous préparez, vos dépenses et les livres lus pour Allah.','Comment faire : choisissez En cours, Dépenses ou Livres lus.'],
+ 'proj':['À quoi ça sert ?','Suivre ce que vous préparez, vos dépenses et les livres lus pour Allah.','Comment faire : choisissez En cours, Dépenses ou Livres lus.'],
  'moi.hub':['À quoi ça sert ?','Un espace rien que pour vous, comme un journal : vous dites comment vous allez, vous vous confiez à Allah, et vous avancez doucement.','Comment faire : choisissez un mot pour votre journée, répondez aux questions si vous en avez envie, ou ouvrez une case.'],
  'moi.journal':['À quoi ça sert ?','Relire ce que vous avez écrit, jour après jour, et voir comment vous avancez.','Comment faire : touchez « Modifier ce jour » pour reprendre ce que vous avez écrit ce jour-là.'],
  'moi.ecrire':['À quoi ça sert ?','Un endroit rien que pour écrire : votre intention du jour, ce que vous confiez à Allah, ce que vous ressentez après la prière, et ce pour quoi vous Le remerciez.','Comment faire : écrivez, puis touchez Ajouter. Chaque message reste dans la liste.'],
@@ -2512,7 +2511,7 @@ function celCheck(){
   if(now.day&&!p.day)return celebrate('Journée complète !','Félicitations, vous avez tout accompli aujourd’hui.');
 }
 function render(){
-  var v={today:viewToday,quran:viewQuran,duas:viewDuas,fast:viewFast,sadaqa:viewSadaqa,more:viewMore,guide:viewGuide,moi:viewMoi}[V.tab]();
+  var v={today:viewToday,quran:viewQuran,duas:viewDuas,fast:viewFast,sadaqa:viewSadaqa,proj:viewProjets,more:viewMore,guide:viewGuide,moi:viewMoi}[V.tab]();
   var ht=(V.tab==='quran'&&V.qsub==='read')?'':howtoHtml();
   if(ht){var i=v.indexOf('</header>');v=i>=0?v.slice(0,i+9)+ht+v.slice(i+9):ht+v}
   app.innerHTML=v;
@@ -2533,7 +2532,7 @@ function render(){
 /* ---------- Actions ---------- */
 var MENU=[
  ['Principal'],
- ['Accueil','sun','today'],['Coran','book','quran','plan'],['Invocations','star2','duas','lib'],['Noms d’Allah','star','duas','noms'],['Jeûne','clock','fast'],['Jours blancs','moon','fast','','jb'],['Sadaqa','heart','sadaqa','mine'],['Dhikr','beads','moi','dhikr'],
+ ['Accueil','sun','today'],['Coran','book','quran','plan'],['Invocations','star2','duas','lib'],['Noms d’Allah','star','duas','noms'],['Jeûne','clock','fast'],['Jours blancs','moon','fast','','jb'],['Sadaqa','heart','sadaqa','mine'],['Mes projets','star','proj'],['Dhikr','beads','moi','dhikr'],
  ['Moi'],
  ['Moi (mon espace)','user','moi','hub'],['Écrire à Allah','pen','moi','ecrire'],['Quand je suis indisposée','flower','guide','women'],['Mes invocations','star2','duas','mine'],
  ['Prière'],
@@ -2862,7 +2861,7 @@ app.addEventListener('click',function(e){
     var pn=document.getElementById('pj-name').value.trim(),pt=parseFloat(String(document.getElementById('pj-target').value).replace(',','.'));
     if(!pn){V.pmsg='Donnez un nom à votre projet.';render();return}
     if(!(pt>=0))pt=0;var ty=V.ptype||'omra';
-    S.projets.push({id:uid('p'),name:pn.slice(0,60),type:ty,target:ty==='vacances'?0:Math.min(10000000,Math.round(pt*100)/100),saved:0,lines:(ty==='vacances'?VLINES.map(function(x,i){return {id:uid('l')+i,t:x,amt:0}}):[]),steps:(ty==='autre'||ty==='vacances'?[]:PSTEPS).map(function(x,i){return {id:uid('t')+i,t:x,done:false}})});
+    S.projets.push({id:uid('p'),name:pn.slice(0,60),type:ty,target:Math.min(10000000,Math.round(pt*100)/100),saved:0,lines:(ty==='vacances'?VLINES.map(function(x,i){return {id:uid('l')+i,t:x,amt:0}}):[]),steps:(ty==='autre'||ty==='vacances'?[]:PSTEPS).map(function(x,i){return {id:uid('t')+i,t:x,done:false}})});
     V.pmsg='Projet ajouté. Qu’Allah vous facilite.';persist();render()
   }
   else if(a==='pj-money'||a==='pj-less'){
@@ -2872,7 +2871,7 @@ app.addEventListener('click',function(e){
   else if(a==='pj-step'){S.projets.forEach(function(x){if(x.id===id)x.steps.forEach(function(st){if(st.id===t.dataset.k)st.done=!st.done})});persist();render()}
   else if(a==='pj-ladd'){var pl=null;S.projets.forEach(function(x){if(x.id===id)pl=x});var lin=document.getElementById('pj-ln-'+id),lt=lin?lin.value.trim().slice(0,60):'';
     if(pl&&lt){if(!pl.lines)pl.lines=[];if(pl.lines.length<40){pl.lines.push({id:uid('l'),t:lt,amt:0});persist();render()}}}
-  else if(a==='pj-ldel'){S.projets.forEach(function(x){if(x.id===id&&x.lines){x.lines=x.lines.filter(function(l){return l.id!==t.dataset.k});x.target=pjTot(x)}});persist();render()}
+  else if(a==='pj-ldel'){S.projets.forEach(function(x){if(x.id===id&&x.lines){x.lines=x.lines.filter(function(l){return l.id!==t.dataset.k})}});persist();render()}
   else if(a==='pj-ste'){V.ste=id+'|'+t.dataset.k;render();var sni=document.getElementById('pj-sn-'+t.dataset.k);if(sni){sni.focus();try{sni.select()}catch(e){}}}
   else if(a==='pj-ste-no'){V.ste='';render()}
   else if(a==='pj-ste-ok'){var sk=t.dataset.k,sinp=document.getElementById('pj-sn-'+sk),snv=sinp?sinp.value.trim().slice(0,80):'';
