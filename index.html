@@ -1612,7 +1612,7 @@ function viewReader(){
   var vs=QV[n],cur=qStart(n),fs=qFs(),mk=qsEntry(n).v||(S.quran.cur.s===n?S.quran.cur.v:'');
   var bis=(QV[1]&&QV[1][1])||'';
   h+='<div style="--qfs:'+fs+'px">';
-  h+='<div id="qrep-wrap">'+qRepInner(n)+'</div><div id="ql-wrap">'+qLearnHtml(n)+'</div>';
+  h+='<div id="qrep-wrap">'+qRepInner(n)+'</div><div id="ql-wrap">'+qLearnHtml(n)+'</div><p class="muted" style="margin:0 0 8px;font-size:14px">Touchez un mot pour l’entendre, autant de fois que vous voulez pour le retenir.</p>';
   if(n!==1&&n!==9)h+='<p class="qbis" lang="ar" style="font-size:'+(fs+2)+'px">'+esc(bis)+'</p>';
   for(var i=1;i<vs.length;i++){
     var t=vs[i];
