@@ -170,7 +170,7 @@ textarea.field{min-height:88px;resize:vertical}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center}
 .kpi b{display:block;font-family:var(--serif);font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}
-.kpi span{font-size:12px;color:var(--muted)}
+.kpi span{font-size:12px;color:var(--muted)}button.kpib{font:inherit;color:inherit;cursor:pointer;width:100%}
 .bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:124px}
 .bar-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
 .bar{width:100%;max-width:30px;border-radius:8px 8px 4px 4px;background:var(--soft);min-height:4px}
@@ -713,7 +713,7 @@ function normState(o){
   var KINDS=['argent','nourriture','aide','jariya','autre'];
   var sad=(Array.isArray(o.sadaqa)?o.sadaqa:[]).filter(function(e){return e&&e.id&&KEYRE.test(e.date)}).map(function(e){var a=parseFloat(e.amt);if(!(a>=0))a=0;if(a>1000000)a=1000000;return {id:String(e.id),date:e.date,amt:Math.round(a*100)/100,kind:KINDS.indexOf(e.kind)>=0?e.kind:'argent',note:String(e.note||'').slice(0,80)}});
   function nAmt(v){var a=parseFloat(v);if(!(a>=0))a=0;if(a>10000000)a=10000000;return Math.round(a*100)/100}
-  var pr=(Array.isArray(o.projets)?o.projets:[]).filter(function(e){return e&&e.id&&typeof e.name==='string'&&e.name.trim()}).slice(0,50).map(function(e){return {id:String(e.id).slice(0,40),name:e.name.slice(0,60),type:['omra','hajj','autre'].indexOf(e.type)>=0?e.type:'autre',target:nAmt(e.target),saved:nAmt(e.saved),steps:(Array.isArray(e.steps)?e.steps:[]).filter(function(x){return x&&x.id&&typeof x.t==='string'&&x.t.trim()}).slice(0,30).map(function(x){return {id:String(x.id).slice(0,40),t:x.t.slice(0,80),done:!!x.done}})}});
+  var pr=(Array.isArray(o.projets)?o.projets:[]).filter(function(e){return e&&e.id&&typeof e.name==='string'&&e.name.trim()}).slice(0,50).map(function(e){return {id:String(e.id).slice(0,40),name:e.name.slice(0,60),type:['omra','hajj','autre'].indexOf(e.type)>=0?e.type:'autre',target:nAmt(e.target),saved:nAmt(e.saved),log:(Array.isArray(e.log)?e.log:[]).filter(function(x){return x&&x.id&&KEYRE.test(x.date)&&isFinite(x.amt)&&x.amt!==0}).slice(-300).map(function(x){return {id:String(x.id).slice(0,40),date:x.date,amt:Math.max(-10000000,Math.min(10000000,Math.round(Number(x.amt)*100)/100))}}),steps:(Array.isArray(e.steps)?e.steps:[]).filter(function(x){return x&&x.id&&typeof x.t==='string'&&x.t.trim()}).slice(0,30).map(function(x){return {id:String(x.id).slice(0,40),t:x.t.slice(0,80),done:!!x.done}})}});
   var df=(Array.isArray(o.depf)?o.depf:[]).filter(function(e){return e&&e.id&&KEYRE.test(e.date)}).slice(0,3000).map(function(e){return {id:String(e.id).slice(0,40),date:e.date,amt:nAmt(e.amt),cat:['livre','cours','pelerinage','autre'].indexOf(e.cat)>=0?e.cat:'autre',note:typeof e.note==='string'?e.note.slice(0,80):''}});
   var lv=(Array.isArray(o.livres)?o.livres:[]).filter(function(e){return e&&e.id&&typeof e.title==='string'&&e.title.trim()}).slice(0,2000).map(function(e){return {id:String(e.id).slice(0,40),title:e.title.slice(0,100),date:KEYRE.test(e.date)?e.date:'',note:typeof e.note==='string'?e.note.slice(0,200):''}});
   var sg=parseFloat(o.sadaqaGoal);if(!(sg>=0))sg=0;if(sg>100000)sg=100000;
@@ -1810,9 +1810,16 @@ function viewProjets(){
     S.projets.forEach(function(e){
       var pct=e.target>0?Math.min(100,Math.round(e.saved/e.target*100)):0,left=Math.max(0,Math.round((e.target-e.saved)*100)/100),dn=e.steps.filter(function(x){return x.done}).length;
       h+='<section class="card"><h2>'+esc(e.name)+'</h2><div class="sub">'+esc(lab2(PTYPES,e.type))+'</div>';
-      h+='<div class="kpis" style="margin-bottom:6px"><div class="kpi"><b style="font-size:20px">'+esc(eur(e.saved))+'</b><span>mis de côté</span></div><div class="kpi"><b style="font-size:20px">'+(e.target>0?esc(eur(e.target)):'–')+'</b><span>objectif</span></div><div class="kpi"><b style="font-size:20px">'+(e.target>0?esc(eur(left)):'–')+'</b><span>reste</span></div></div>';
+      h+='<div class="kpis" style="margin-bottom:6px"><div class="kpi"><b style="font-size:20px">'+esc(eur(e.saved))+'</b><span>mis de côté</span></div><button class="kpi kpib" data-a="pj-tgt" data-id="'+esc(e.id)+'" aria-label="Modifier l’objectif"><b style="font-size:20px">'+(e.target>0?esc(eur(e.target)):'–')+'</b><span>objectif ✎</span></button><div class="kpi"><b style="font-size:20px">'+(e.target>0?esc(eur(left)):'–')+'</b><span>reste</span></div></div>';
       if(e.target>0)h+='<div class="pbar" role="img" aria-label="'+pct+' % du budget réuni"><i style="width:'+pct+'%"></i></div>';
+      if(V.ptg===e.id)h+='<div class="add" style="margin-bottom:10px"><input id="pj-tg-'+esc(e.id)+'" class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" value="'+(e.target>0?esc(String(e.target).replace('.',',')):'')+'" placeholder="Nouvel objectif en euros" aria-label="Nouvel objectif en euros"><button class="btn" data-a="pj-tgt-ok" data-id="'+esc(e.id)+'">Enregistrer</button><button class="btn ghost" data-a="pj-tgt-no">Annuler</button></div>';
       h+='<div class="add"><input id="pj-amt-'+esc(e.id)+'" class="field" dir="auto" type="text" inputmode="decimal" maxlength="9" placeholder="Somme en euros" aria-label="Somme en euros"><button class="btn" data-a="pj-money" data-id="'+esc(e.id)+'">Ajouter</button><button class="btn ghost" data-a="pj-less" data-id="'+esc(e.id)+'">Retirer</button></div>';
+      var lg=(e.log||[]),slg=0;lg.forEach(function(x){slg+=x.amt});var pre=Math.round((e.saved-slg)*100)/100;
+      if(lg.length||pre>0){
+        h+='<div class="sub">Historique</div>';
+        h+=lg.slice().reverse().map(function(x){var sure=V.del===x.id;return '<div class="ent"><div>'+(x.amt>0?'Mis de côté':'Retiré')+'<small>'+esc(frShort(x.date))+'</small></div><div style="display:flex;align-items:center;gap:8px"><span class="amt">'+(x.amt>0?'+':'−')+esc(eur(Math.abs(x.amt)))+'</span><button class="del'+(sure?' sure':'')+'" style="min-height:40px;min-width:84px" data-a="pj-ent" data-id="'+esc(e.id)+'" data-k="'+esc(x.id)+'">'+(sure?'Confirmer':'Supprimer')+'</button></div></div>'}).join('');
+        if(pre>0){var sp=V.del==='pre-'+e.id;h+='<div class="ent"><div>Avant l’historique<small>date non notée</small></div><div style="display:flex;align-items:center;gap:8px"><span class="amt">+'+esc(eur(pre))+'</span><button class="del'+(sp?' sure':'')+'" style="min-height:40px;min-width:84px" data-a="pj-pre" data-id="'+esc(e.id)+'">'+(sp?'Confirmer':'Supprimer')+'</button></div></div>'}
+      }
       h+='<div class="sub">Étapes'+(e.steps.length?' · '+dn+'/'+e.steps.length:'')+'</div>';
       h+=e.steps.map(function(x){return '<div class="drow"><button class="row'+(x.done?' on':'')+'" data-a="pj-step" data-id="'+esc(e.id)+'" data-k="'+esc(x.id)+'" aria-pressed="'+x.done+'"><span class="box"></span><span dir="auto">'+esc(x.t)+'</span></button><button class="lire" data-a="pj-stdel" data-id="'+esc(e.id)+'" data-k="'+esc(x.id)+'" aria-label="Retirer cette étape">×</button></div>'}).join('');
       h+='<div class="add" style="margin-top:8px"><input id="pj-st-'+esc(e.id)+'" class="field" dir="auto" type="text" maxlength="80" placeholder="Ajouter une étape" aria-label="Ajouter une étape"><button class="btn ghost" data-a="pj-addstep" data-id="'+esc(e.id)+'">Ajouter</button></div>';
@@ -2845,11 +2852,25 @@ app.addEventListener('click',function(e){
   }
   else if(a==='pj-money'||a==='pj-less'){
     var pe=null;S.projets.forEach(function(x){if(x.id===id)pe=x});var inp=document.getElementById('pj-amt-'+id);
-    if(pe&&inp){var pa=parseFloat(String(inp.value).replace(',','.'));if(pa>0){pe.saved=Math.max(0,Math.min(10000000,Math.round((pe.saved+(a==='pj-money'?pa:-pa))*100)/100));persist();render()}}
+    if(pe&&inp){var pa=parseFloat(String(inp.value).replace(',','.'));if(pa>0){var old0=pe.saved;pe.saved=Math.max(0,Math.min(10000000,Math.round((pe.saved+(a==='pj-money'?pa:-pa))*100)/100));var dl=Math.round((pe.saved-old0)*100)/100;if(!pe.log)pe.log=[];if(dl!==0){pe.log.push({id:uid('m'),date:todayKey(),amt:dl});if(pe.log.length>300)pe.log=pe.log.slice(-300)}persist();render()}}
   }
   else if(a==='pj-step'){S.projets.forEach(function(x){if(x.id===id)x.steps.forEach(function(st){if(st.id===t.dataset.k)st.done=!st.done})});persist();render()}
   else if(a==='pj-stdel'){S.projets.forEach(function(x){if(x.id===id)x.steps=x.steps.filter(function(st){return st.id!==t.dataset.k})});persist();render()}
   else if(a==='pj-addstep'){var si=document.getElementById('pj-st-'+id),sv=si?si.value.trim():'';if(sv){S.projets.forEach(function(x){if(x.id===id&&x.steps.length<30)x.steps.push({id:uid('t'),t:sv.slice(0,80),done:false})});persist();render()}}
+  else if(a==='pj-tgt'){V.ptg=V.ptg===id?'':id;render();var tgi=document.getElementById('pj-tg-'+id);if(tgi)tgi.focus()}
+  else if(a==='pj-tgt-no'){V.ptg='';render()}
+  else if(a==='pj-tgt-ok'){var pe3=null;S.projets.forEach(function(x){if(x.id===id)pe3=x});var tgv=document.getElementById('pj-tg-'+id);
+    if(pe3&&tgv){var nt2=parseFloat(String(tgv.value).replace(',','.'));if(nt2>=0){pe3.target=Math.min(10000000,Math.round(nt2*100)/100);V.ptg='';persist();render()}}}
+  else if(a==='pj-ent'||a==='pj-pre'){
+    var pe2=null;S.projets.forEach(function(x){if(x.id===id)pe2=x});
+    if(pe2){var key=a==='pj-pre'?'pre-'+id:t.dataset.k;
+      if(V.del===key){
+        if(a==='pj-pre'){var sl=0;(pe2.log||[]).forEach(function(x){sl+=x.amt});var pre0=Math.round((pe2.saved-sl)*100)/100;if(pre0>0){if(sl<0){pe2.log=pe2.log.filter(function(x){return x.amt>0});var sp2=0;pe2.log.forEach(function(x){sp2+=x.amt});pe2.saved=Math.round(sp2*100)/100}else pe2.saved=Math.max(0,Math.round(sl*100)/100)}}
+        else{var en=null;(pe2.log||[]).forEach(function(x){if(x.id===key)en=x});if(en){pe2.saved=Math.max(0,Math.round((pe2.saved-en.amt)*100)/100);pe2.log=pe2.log.filter(function(x){return x.id!==key})}}
+        V.del=null;persist()
+      }else{V.del=key}
+    }
+    render()}
   else if(a==='pj-del'){if(V.del===id){S.projets=S.projets.filter(function(x){return x.id!==id});V.del=null;persist()}else{V.del=id}render()}
   else if(a==='dp-cat'){V.dcat=t.dataset.v;render()}
   else if(a==='dp-add'){
