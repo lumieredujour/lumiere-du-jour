@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Plan : une colonne mobile, cartes plates sur fond ivoire, titres en serif, un seul accent (bleu marine par défaut, trois thèmes au choix). */
-:root{--bg:#FBF8F1;--surface:#FFFFFF;--ink:#2B2417;--muted:#6B6350;--accent:#1E3A2F;--accent-ink:#FFFFFF;--soft:#F1EAD6;--line:#E6DDC8;--gold:#C9A45C;--gold-ink:#8A6A1C;--font:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Lora",Georgia,"Times New Roman",serif;color-scheme:light}
+:root{--bg:#FBF8F1;--surface:#FFFFFF;--ink:#2B2417;--muted:#6B6350;--accent:#1E3A2F;--accent-ink:#FFFFFF;--soft:#F1EAD6;--line:#E6DDC8;--gold:#C9A45C;--gold-ink:#8A6A1C;--font:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Lora",Georgia,"Times New Roman",serif;color-scheme:only light}
 :root[data-palette="marine"]{--bg:#F7F4EE;--ink:#14213D;--muted:#5B6478;--accent:#1F3A68;--soft:#E4E9F2;--line:#DFE3EA;--gold:#1F3A68;--gold-ink:#1F3A68}
 :root[data-palette="rose"]{--bg:#FDF3F5;--ink:#3A2530;--muted:#7A6068;--accent:#B84A73;--soft:#FBE3EA;--line:#F1D9E0;--gold:#B84A73;--gold-ink:#B84A73}
 :root[data-palette="lilas"]{--bg:#F8F3FB;--ink:#2E1F38;--muted:#7A6B84;--accent:#8A4FA3;--soft:#EADCF3;--line:#E2D3EC;--gold:#E58FB4;--gold-ink:#8A4FA3}
@@ -31,10 +31,10 @@
 :root[data-mode="dark"][data-palette="marine"]{--bg:#0E1626;--surface:#172238;--ink:#E8ECF4;--muted:#9AA6BF;--accent:#8FB0E8;--accent-ink:#0E1626;--soft:#1F2E4D;--line:#2A3A58}
 :root[data-mode="dark"][data-palette="rose"]{--bg:#1E1217;--surface:#2A1A22;--ink:#F8EAEF;--muted:#BBA0AB;--accent:#F08CAD;--accent-ink:#1E1217;--soft:#3B2230;--line:#43292F}
 :root[data-mode="dark"][data-palette="lilas"]{--bg:#1A1220;--surface:#261A2E;--ink:#F4EAF8;--muted:#B9A6C4;--accent:#D79CE8;--accent-ink:#1A1220;--soft:#3A2646;--line:#42294F;--gold:#E58FB4;--gold-ink:#D79CE8}
-:root[data-mode="light"]{color-scheme:light}
-:root[data-mode="light"][data-palette="noir"]{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1B1B1B;--muted:#5E574A;--accent:#1B1B1B;--accent-ink:#FFFFFF;--soft:#F6EFDD;--line:#E7DEC6;--gold:#B8923A;--gold-ink:#7A5C14;color-scheme:light}
+:root[data-mode="light"]{color-scheme:only light}
+:root[data-mode="light"][data-palette="noir"]{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1B1B1B;--muted:#5E574A;--accent:#1B1B1B;--accent-ink:#FFFFFF;--soft:#F6EFDD;--line:#E7DEC6;--gold:#B8923A;--gold-ink:#7A5C14;color-scheme:only light}
 :root[data-mode="dark"][data-palette="noir"]{--bg:#0C0C0C;--surface:#161616;--ink:#F4EFE4;--muted:#A89F8A;--accent:#C9A24B;--accent-ink:#0C0C0C;--soft:#2A2417;--line:#2C2820;--gold:#C9A24B;--gold-ink:#C9A24B;color-scheme:dark}
-@media (prefers-color-scheme:light){:root[data-mode="auto"][data-palette="noir"]{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1B1B1B;--muted:#5E574A;--accent:#1B1B1B;--accent-ink:#FFFFFF;--soft:#F6EFDD;--line:#E7DEC6;--gold:#B8923A;--gold-ink:#7A5C14;color-scheme:light}}
+@media (prefers-color-scheme:light){:root[data-mode="auto"][data-palette="noir"]{--bg:#FFFFFF;--surface:#FFFFFF;--ink:#1B1B1B;--muted:#5E574A;--accent:#1B1B1B;--accent-ink:#FFFFFF;--soft:#F6EFDD;--line:#E7DEC6;--gold:#B8923A;--gold-ink:#7A5C14;color-scheme:only light}}
 @media (prefers-color-scheme:dark){:root[data-mode="auto"][data-palette="noir"]{--bg:#0C0C0C;--surface:#161616;--ink:#F4EFE4;--muted:#A89F8A;--accent:#C9A24B;--accent-ink:#0C0C0C;--soft:#2A2417;--line:#2C2820;--gold:#C9A24B;--gold-ink:#C9A24B;color-scheme:dark}}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -1753,8 +1753,41 @@ function qPlay(){
     a.play().catch(function(){if(QA===a){qErr('Touchez ▶ pour lancer la récitation.')}});
   });
 }
+/* ===== Sourates de protection ===== */
+var PROT=[[1,1,0,'Sourate Al-Fatiha','1',['Des compagnons du Prophète ﷺ ont récité Al-Fatiha sur le chef d’une tribu piqué par un scorpion (ou mordu par un serpent). Quand le Prophète ﷺ l’a appris, il a approuvé et demandé comment l’homme avait su que c’était une roqya. Rapporté par Al-Bukhari (n° 5736). Si vous êtes piqué ou mordu, consultez aussi un médecin.']],[2,255,255,'Ayat al-Kursi','Sourate Al-Baqara, 2:255',['Avant de dormir, récitez Ayat al-Kursi en entier : un gardien envoyé par Allah reste auprès de vous pendant la nuit, et Satan ne s’approche pas de vous jusqu’au matin. Rapporté par Al-Bukhari (n° 2311).']],[7,112,115,'Sourate Al-A’raf','7:112-115'],[20,65,69,'Sourate Ta-Ha','20:65-69'],[37,1,10,'Sourate As-Saffat','37:1-10'],[112,1,0,'Sourate Al-Ikhlas','112',['Chaque nuit, en allant au lit, le Prophète ﷺ joignait ses mains, soufflait légèrement dedans en récitant Al-Ikhlas, Al-Falaq et An-Nas, puis les passait sur son corps, en commençant par la tête, le visage et le devant du corps. Il le faisait trois fois. Rapporté par Al-Bukhari (n° 5017).','Dans les deux rak’at de la sunna avant la prière du Fajr, le Prophète ﷺ récitait Al-Kafirun puis Al-Ikhlas. Rapporté par Muslim (n° 726).']],[113,1,0,'Sourate Al-Falaq','113',['Chaque nuit, en allant au lit, le Prophète ﷺ joignait ses mains, soufflait légèrement dedans en récitant Al-Ikhlas, Al-Falaq et An-Nas, puis les passait sur son corps, en commençant par la tête, le visage et le devant du corps. Il le faisait trois fois. Rapporté par Al-Bukhari (n° 5017).']],[114,1,0,'Sourate An-Nas','114',['Chaque nuit, en allant au lit, le Prophète ﷺ joignait ses mains, soufflait légèrement dedans en récitant Al-Ikhlas, Al-Falaq et An-Nas, puis les passait sur son corps, en commençant par la tête, le visage et le devant du corps. Il le faisait trois fois. Rapporté par Al-Bukhari (n° 5017).']],[109,1,0,'Sourate Al-Kafirun','109',['Dans les deux rak’at de la sunna avant la prière du Fajr, le Prophète ﷺ récitait Al-Kafirun puis Al-Ikhlas. Rapporté par Muslim (n° 726).']],[93,1,0,'Sourate Ad-Duha','93'],[36,1,0,'Sourate Ya-Sin','36']];
+function protBody(x){
+  var n=x[0],vs=QV[n],a=x[1],b=x[2]||(vs.length-1),fs=qFs(),bis=(QV[1]&&QV[1][1])||'',h='<div style="--qfs:'+fs+'px">',i;
+  if(x[5]&&x[5].length)h+='<div style="border-left:3px solid var(--gold);background:var(--soft);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:15px"><b>Ce que rapporte la Sunna</b>'+x[5].map(function(t){return '<p style="margin:6px 0 0">'+esc(t)+'</p>'}).join('')+'</div>';
+  if(n!==1&&n!==9&&a===1)h+='<p class="qbis" lang="ar" style="font-size:'+(fs+2)+'px">'+esc(bis)+'</p>';
+  for(i=a;i<=b&&i<vs.length;i++){
+    var t=vs[i]||'';
+    if(i===1&&n!==1&&n!==9&&bis&&t.indexOf(bis)===0)t=t.slice(bis.length).replace(/^\s+/,'');
+    if(!t)continue;
+    var fr=(QF&&QF[n]&&QF[n][i])||null,fh='';
+    if(fr&&fr[0])fh='<div class="qf" style="font-size:'+Math.round(fs*0.6)+'px">'+esc(String(fr[0]).replace(/\[\d+\]/g,''))+'</div>';
+    h+='<div class="qw" style="cursor:default"><div class="qv" lang="ar" style="font-size:'+fs+'px">'+esc(t)+'<span class="qn">'+i+'</span></div>'+fh+'</div>';
+  }
+  return h+'</div>';
+}
+function viewProt(){
+  var h=banner()+'<div class="gd-top"><button class="btn ghost gd-back" data-a="qsub" data-v="plan">← Mon Coran</button></div>'+plain('Sourates de protection','Pour se protéger et s’apaiser.');
+  h+='<section class="card"><p style="margin:0 0 10px">Les sourates de protection jouent un rôle essentiel dans la vie spirituelle des croyants, apportant une source constante de réconfort et de sécurité face aux épreuves quotidiennes.</p><p style="margin:0 0 10px">En récitant régulièrement ces sourates, notamment Al-Fatiha, Ayat al-Kursi, Al-Ikhlas, Al-Falaq et An-Nas, les croyants renforcent leur lien avec Allah, attirent Sa miséricorde et se protègent contre les maux visibles et invisibles.</p><p style="margin:0">Ces pratiques, ancrées dans les enseignements prophétiques, témoignent de la richesse et de la profondeur de la tradition islamique, guidant les fidèles vers une vie de paix, de foi et de résilience.</p></section>';
+  if(!QV){
+    if(QVERR)return h+'<section class="card"><p>Le texte n’a pas pu se charger. Vérifiez votre connexion puis réessayez.</p><button class="btn" data-a="q-retry">Réessayer</button></section>';
+    qLoad(function(){if(V.tab==='quran'&&V.qsub==='prot')render()});
+    return h+'<section class="card"><p class="muted">Chargement du texte…</p></section>';
+  }
+  h+='<p class="muted" style="margin:0 0 8px">Touchez une sourate pour l’ouvrir : le texte arabe est suivi de sa traduction française. Les références citées viennent de recueils authentiques (Al-Bukhari et Muslim).</p>';
+  PROT.forEach(function(x,k){
+    var open=V.protOpen===k;
+    h+='<section class="card" style="padding:0"><button class="qrh" style="width:100%;padding:14px 16px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px" data-a="prot-tog" data-k="'+k+'" aria-expanded="'+open+'"><span><b style="font-family:var(--serif);font-size:18px">'+esc(x[3])+'</b><br><span class="muted" style="font-size:14px">'+esc(x[4])+'</span></span><span aria-hidden="true" style="font-size:22px">'+(open?'−':'+')+'</span></button>'+(open?'<div style="padding:0 16px 14px">'+protBody(x)+'<button class="btn ghost" style="width:100%;margin-top:10px" data-a="q-goto" data-s="'+x[0]+'" data-v="'+x[1]+'">Lire dans le Coran, avec mes favoris et notes</button></div>':'')+'</section>';
+  });
+  h+='<p class="qcr">Texte arabe : Tanzil Project (tanzil.net), version Uthmani, licence Creative Commons BY 3.0, reproduit sans modification. Traduction française : Muhammad Hamidullah.</p>';
+  return h;
+}
 function viewQuran(){
   if(V.qsub==='read'&&V.rs>=1&&V.rs<=114)return viewReader();
+  if(V.qsub==='prot')return viewProt();
   var sub=V.qsub==='idx'?'idx':V.qsub==='track'?'track':V.qsub==='notes'?'notes':'plan';
   var seg='<div class="seg" style="grid-template-columns:repeat(4,1fr)"><button class="'+(sub==='plan'?'on':'')+'" data-a="qsub" data-v="plan">Lecture</button><button class="'+(sub==='track'?'on':'')+'" data-a="qsub" data-v="track">Suivi</button><button class="'+(sub==='notes'?'on':'')+'" data-a="qsub" data-v="notes">Notes</button><button class="'+(sub==='idx'?'on':'')+'" data-a="qsub" data-v="idx">Sourates</button></div>';
   if(sub==='idx')return banner()+plain('Mon Coran','Pour t’orienter dans les sourates.')+seg+keptCard()+viewSurahs();
@@ -2752,6 +2785,7 @@ var MIC={ecrire:'<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 
 var HOWTO={
  'quran.plan':['À quoi ça sert ?','Suivre votre lecture du Coran jour après jour.','Comment faire : choisissez le nombre de pages que vous voulez lire par jour, puis notez ce que vous avez lu.','Pour lire le Coran dans l’appli, touchez « Sourates » puis une sourate : le texte s’ouvre ici, sans quitter l’appli.'],
  'quran.track':['À quoi ça sert ?','Retrouver votre sourate en cours, vos notes et ce que vous avez déjà lu.'],
+ 'quran.prot':['À quoi ça sert ?','Retrouver au même endroit les sourates et versets de protection, en arabe avec la traduction française.','Comment faire : touchez une sourate pour l’ouvrir.'],
  'quran.idx':['À quoi ça sert ?','Lire le Coran dans l’appli, en arabe avec la traduction française, et vous orienter parmi les sourates.','Comment faire : touchez une sourate pour la lire.','Sous chaque verset : Favori (☆) pour le garder, Couleur pour le surligner en or, vert ou rose, et Note pour écrire ce que vous voulez retenir.','Le bouton « Aa », en haut de la lecture, règle l’affichage : arabe seul ou arabe + français, taille du texte, notes du traducteur.','Votre place est enregistrée toute seule : « Reprendre ma lecture » vous ramène au bon verset.'],
  'quran.notes':['À quoi ça sert ?','Retrouver au même endroit toutes vos notes sur le Coran, ainsi que vos versets en favori, en couleur ou avec une note.','Comment faire : dans « Mes versets », touchez un verset pour le relire.'],
  'duas.lib':['À quoi ça sert ?','Lire des invocations vérifiées dans des sources reconnues.','Comment faire : touchez une invocation pour la lire, la marquer comme dite, ou choisir si elle apparaît dans votre liste du jour.'],
@@ -2771,7 +2805,7 @@ var HOWTO={
 };
 function howtoKey(){
   var t=V.tab;
-  if(t==='quran')return 'quran.'+(V.qsub==='idx'?'idx':V.qsub==='track'?'track':V.qsub==='notes'?'notes':'plan');
+  if(t==='quran')return 'quran.'+(V.qsub==='prot'?'prot':V.qsub==='idx'?'idx':V.qsub==='track'?'track':V.qsub==='notes'?'notes':'plan');
   if(t==='duas')return 'duas.'+(V.dsub||'lib');
   if(t==='sadaqa')return 'sadaqa.'+(V.ssub||'mine');
   if(t==='moi')return 'moi.'+(V.moi||'hub');
@@ -2852,7 +2886,7 @@ function render(){if(V.cyOK&&!(V.tab==='moi'&&V.moi==='cycle')){V.cyOK=false;V.c
 /* ---------- Actions ---------- */
 var MENU=[
  ['Principal'],
- ['Accueil','sun','today'],['Coran','book','quran','plan'],['Invocations','star2','duas','lib'],['Noms d’Allah','star','duas','noms'],['Jeûne','clock','fast'],['Jours blancs','moon','fast','','jb'],['Sadaqa','heart','sadaqa','mine'],['Mes projets','star','proj'],['Dhikr','beads','moi','dhikr'],
+ ['Accueil','sun','today'],['Coran','book','quran','plan'],['Sourates de protection','shield','quran','prot'],['Invocations','star2','duas','lib'],['Noms d’Allah','star','duas','noms'],['Jeûne','clock','fast'],['Jours blancs','moon','fast','','jb'],['Sadaqa','heart','sadaqa','mine'],['Mes projets','star','proj'],['Dhikr','beads','moi','dhikr'],
  ['Moi'],
  ['Moi (mon espace)','user','moi','hub'],['Écrire à Allah','pen','moi','ecrire'],['Mon cycle','flower','moi','cycle'],['Quand je suis indisposée','flower','guide','women'],['Mes invocations','star2','duas','mine'],
  ['Prière'],
@@ -2862,7 +2896,7 @@ var MENU=[
  ['Organisation'],
  ['Agenda','cal','more','cal'],['Mes habitudes','check','moi','habits'],['Mes tâches','list','moi','taches'],['Mes notes','notes','more','notes'],['Bilan du soir','chart','more','bilan'],['Mes progrès','chart','more','progress'],['Réglages','gear','more','settings'],['Aide','help','more','help']
 ];
-var MENU_IC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>',book:'<path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13"/>',star2:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',star:'<path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',pen:MIC.ecrire,user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',flower:MIC.femme,beads:MIC.dhikr,check:MIC.habits,list:MIC.taches,compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',notes:MIC.notes,chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>',gear:'<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.6"/><circle cx="12" cy="12" r="8.6" stroke-width="3" stroke-dasharray="2.7 4.0" stroke-dashoffset="1.35"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 .900-1 1.700M12 17h.01"/>'};
+var MENU_IC={shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>',book:'<path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13"/>',star2:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',star:'<path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',pen:MIC.ecrire,user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',flower:MIC.femme,beads:MIC.dhikr,check:MIC.habits,list:MIC.taches,compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',notes:MIC.notes,chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>',gear:'<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.6"/><circle cx="12" cy="12" r="8.6" stroke-width="3" stroke-dasharray="2.7 4.0" stroke-dashoffset="1.35"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 .900-1 1.700M12 17h.01"/>'};
 function navTo(t,s,anc){
   V.del=null;V.msg='';V.tab=t;
   if(t==='more'&&s)V.msub=s;else if(t==='quran'&&s)V.qsub=s;else if(t==='duas'&&s)V.dsub=s;else if(t==='sadaqa'&&s){V.ssub=s;V.jar=''}else if(t==='guide'&&s)V.gsub=s;else if(t==='moi')V.moi=s||'hub';
@@ -3100,6 +3134,7 @@ app.addEventListener('click',function(e){
   else if(a==='task-ics'){S.tasks.forEach(function(x){if(x.id===id){try{var b2=new Blob([taskIcs(x)],{type:'text/calendar'}),u2=URL.createObjectURL(b2),an2=document.createElement('a');an2.href=u2;an2.download='rappel.ics';document.body.appendChild(an2);an2.click();setTimeout(function(){document.body.removeChild(an2);URL.revokeObjectURL(u2)},1500)}catch(e){}}})}
   else if(a==='pt-ics'){try{var b=new Blob([ptIcs()],{type:'text/calendar'}),u=URL.createObjectURL(b),an=document.createElement('a');an.href=u;an.download='rappels-priere.ics';document.body.appendChild(an);an.click();setTimeout(function(){document.body.removeChild(an);URL.revokeObjectURL(u)},1500)}catch(e){}}
   else if(a==='welcome-hide'){try{localStorage.setItem('ldj_welcome_hide','1')}catch(e){}render()}
+  else if(a==='prot-tog'){var pk=Number(t.dataset.k);V.protOpen=V.protOpen===pk?-1:pk;render()}
   else if(a==='qsub'){V.qsub=t.dataset.v==='idx'?'idx':t.dataset.v==='track'?'track':t.dataset.v==='notes'?'notes':'plan';render();window.scrollTo(0,0)}
   else if(a==='qs-read'){var qn=Number(t.dataset.id);if(qn>=1&&qn<=114){qsSet(qn,'r',!qsEntry(qn).r);persist();var sy=window.scrollY;render();window.scrollTo(0,sy)}}
   else if(a==='qs-go'){var gn=Number(t.dataset.id);if(gn>=1&&gn<=114){if(S.quran.cur.s!==gn){qsLoad(gn);V.qdraft=''}persist();render();window.scrollTo(0,0)}}
