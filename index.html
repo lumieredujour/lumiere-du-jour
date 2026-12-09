@@ -738,6 +738,7 @@ function normState(o){
   if(qs.fav&&typeof qs.fav==='object')Object.keys(qs.fav).slice(0,7000).forEach(function(k){if(vkOk(k)&&qs.fav[k])qfav[k]=KEYRE.test(qs.fav[k])?qs.fav[k]:'1'});
   if(qs.vn&&typeof qs.vn==='object')Object.keys(qs.vn).slice(0,7000).forEach(function(k){var tv=qs.vn[k];if(vkOk(k)&&typeof tv==='string'&&tv.trim())qvn[k]=tv.slice(0,1e6)});
   var qhl={};if(qs.hl&&typeof qs.hl==='object')Object.keys(qs.hl).slice(0,7000).forEach(function(k){if(vkOk(k)&&['o','v','r'].indexOf(qs.hl[k])>=0)qhl[k]=qs.hl[k]});
+  var qmem={};if(qs.mem&&typeof qs.mem==='object')Object.keys(qs.mem).slice(0,3000).forEach(function(k){var mm=/^(\d{1,3}):(\d{1,3})-(\d{1,3})$/.exec(k);if(mm&&+mm[1]>=1&&+mm[1]<=114&&+mm[2]>=1&&+mm[3]>=+mm[2]&&+mm[3]<=286&&qs.mem[k])qmem[k]=1});
   var KINDS=['argent','nourriture','aide','jariya','autre'];
   var sad=(Array.isArray(o.sadaqa)?o.sadaqa:[]).filter(function(e){return e&&e.id&&KEYRE.test(e.date)}).map(function(e){var a=parseFloat(e.amt);if(!(a>=0))a=0;if(a>1000000)a=1000000;return {id:String(e.id),date:e.date,amt:Math.round(a*100)/100,kind:KINDS.indexOf(e.kind)>=0?e.kind:'argent',note:String(e.note||'').slice(0,1e6)}});
   function nAmt(v){var a=parseFloat(v);if(!(a>=0))a=0;if(a>10000000)a=10000000;return Math.round(a*100)/100}
@@ -745,7 +746,7 @@ function normState(o){
   var df=(Array.isArray(o.depf)?o.depf:[]).filter(function(e){return e&&e.id&&KEYRE.test(e.date)}).slice(0,3000).map(function(e){return {id:String(e.id).slice(0,40),date:e.date,amt:nAmt(e.amt),cat:['livre','cours','pelerinage','autre'].indexOf(e.cat)>=0?e.cat:'autre',note:typeof e.note==='string'?e.note.slice(0,1e6):''}});
   var lv=(Array.isArray(o.livres)?o.livres:[]).filter(function(e){return e&&e.id&&typeof e.title==='string'&&e.title.trim()}).slice(0,2000).map(function(e){return {id:String(e.id).slice(0,40),title:e.title.slice(0,1e6),date:KEYRE.test(e.date)?e.date:'',note:typeof e.note==='string'?e.note.slice(0,1e6):''}});
   var sg=parseFloat(o.sadaqaGoal);if(!(sg>=0))sg=0;if(sg>100000)sg=100000;
-  return {name:typeof o.name==='string'?o.name.slice(0,30):'',habits:habits,days:days,hijriOffset:off,qadaTotal:q,carnet:carnet,customDuas:cdu,quran:{start:KEYRE.test(qs.start)?qs.start:'',days:qd,log:qlog,cur:qcur,sr:qsr,fav:qfav,vn:qvn,hl:qhl},sadaqa:sad,sadaqaGoal:sg,projets:pr,depf:df,livres:lv,duaOff:duaOff,notes:notes,tasks:tasks,palette:palette,mode:mode,paletteSet:!!(o.paletteSet&&['creme','noir','rose','lilas','marine'].indexOf(o.palette)>=0),dhikrs:dhikrs,dhHide:dhHide,dhOrder:dhOrder,dhSound:o.dhSound===false?false:true,extraPrayers:extraPrayers,pmemo:pmemo,ramItems:ramItems,pt:pt};
+  return {name:typeof o.name==='string'?o.name.slice(0,30):'',habits:habits,days:days,hijriOffset:off,qadaTotal:q,carnet:carnet,customDuas:cdu,quran:{start:KEYRE.test(qs.start)?qs.start:'',days:qd,log:qlog,cur:qcur,sr:qsr,fav:qfav,vn:qvn,hl:qhl,mem:qmem},sadaqa:sad,sadaqaGoal:sg,projets:pr,depf:df,livres:lv,duaOff:duaOff,notes:notes,tasks:tasks,palette:palette,mode:mode,paletteSet:!!(o.paletteSet&&['creme','noir','rose','lilas','marine'].indexOf(o.palette)>=0),dhikrs:dhikrs,dhHide:dhHide,dhOrder:dhOrder,dhSound:o.dhSound===false?false:true,extraPrayers:extraPrayers,pmemo:pmemo,ramItems:ramItems,pt:pt};
 }
 function defaults(){return {name:'',pmemo:[],habits:[{id:'h1',name:'Dhikr du matin'},{id:'h2',name:'Lecture du Coran'},{id:'h3',name:'Boire 8 verres d’eau'}],days:{},hijriOffset:0,qadaTotal:0,carnet:[],customDuas:[],quran:{start:'',days:30,log:{},cur:{s:0,v:'',p:''},sr:{},fav:{},vn:{},hl:{}},sadaqa:[],sadaqaGoal:0,projets:[],depf:[],livres:[],duaOff:{},notes:[],tasks:[],palette:'creme',mode:'auto',paletteSet:false,dhikrs:[],extraPrayers:[],ramItems:[],pt:{set:false,city:'paris',name:'',lat:48.8566,lon:2.3522,method:'',asr:'std',adj:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0}}}}
 function load(){try{var r=localStorage.getItem(KEY);if(r)return normState(JSON.parse(r))}catch(e){storageOk=false}return null}
@@ -1608,7 +1609,7 @@ function viewReader(){
   var vs=QV[n],cur=qStart(n),fs=qFs(),mk=qsEntry(n).v||(S.quran.cur.s===n?S.quran.cur.v:'');
   var bis=(QV[1]&&QV[1][1])||'';
   h+='<div style="--qfs:'+fs+'px">';
-  h+='<div id="qrep-wrap">'+qRepInner(n)+'</div>';
+  h+='<div id="qrep-wrap">'+qRepInner(n)+'</div><div id="ql-wrap">'+qLearnHtml(n)+'</div>';
   if(n!==1&&n!==9)h+='<p class="qbis" lang="ar" style="font-size:'+(fs+2)+'px">'+esc(bis)+'</p>';
   for(var i=1;i<vs.length;i++){
     var t=vs[i];
@@ -1632,8 +1633,9 @@ function qAfterRender(){qAudioGuard();
   V.rsPos=false;V.qlock=true;if(V.qpanOpen){V.qpanOpen=false;var pn0=document.getElementById('q-panel');if(pn0)pn0.hidden=false}
   var n=V.rs,v=qStart(n);V.rsGo=0;
   setTimeout(function(){
-    var el=document.getElementById('qv'+v);
-    if(el&&v>1){var b=document.querySelector('.qbar'),o=b?b.offsetHeight:56;window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-o-8)}
+    var el=document.getElementById('qv'+v),lc=V.qlfocus?document.getElementById('ql-card'):null;V.qlfocus=false;
+    if(lc){var b0=document.querySelector('.qbar');window.scrollTo(0,lc.getBoundingClientRect().top+window.scrollY-(b0?b0.offsetHeight:56)-8)}
+    else if(el&&v>1){var b=document.querySelector('.qbar'),o=b?b.offsetHeight:56;window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-o-8)}
     else window.scrollTo(0,0);
     qPosText(v);if(v>1)qMarkEl(v);
     setTimeout(function(){V.qlock=false},350);
@@ -1672,7 +1674,7 @@ function qRecOpts(){
   if(!QRECS)return '<option value="'+cur+'" selected>'+esc(cur===7?'Mishari Rashid al-Afasy':'Récitant choisi')+'</option>';
   return QRECS.map(function(r){return '<option value="'+r.id+'"'+(r.id===cur?' selected':'')+'>'+esc(qRecLabel(r))+'</option>'}).join('');
 }
-function qFillRecs(){var el=document.getElementById('q-rec');if(el&&QRECS){el.innerHTML=qRecOpts();var l=document.getElementById('q-recl');if(l)l.textContent='Récitant : '+QRECS.length+' voix proposées (écoute avec le bouton ▶ en haut)'}}
+function qFillRecs(){var e2=document.getElementById('ql-rec');if(e2&&QRECS)e2.innerHTML=qRecOpts();var el=document.getElementById('q-rec');if(el&&QRECS){el.innerHTML=qRecOpts();var l=document.getElementById('q-recl');if(l)l.textContent='Récitant : '+QRECS.length+' voix proposées (écoute avec le bouton ▶ en haut)'}}
 function qLoadRecs(cb){
   if(QRECS){cb();return}
   if(QRLOAD)return;QRLOAD=true;
@@ -1680,11 +1682,12 @@ function qLoadRecs(cb){
 }
 function qSetRec(v){
   var id=parseInt(v,10);if(!(id>0))return;V.qrec=id;try{localStorage.setItem('ldj_qrec',String(id))}catch(e){}
+  if(QPL&&QPL.learn){qAudioStop();qlGo();return}
   if(QPL&&QPL.n===V.rs){var cv=QPL.cur||qCurVerse()||qStart(V.rs);V.qresume=cv;qAudioStop();qPlay()}
 }
 function qErr(m){var el=document.getElementById('q-aerr');if(!el)return;el.textContent=m||'';el.hidden=!m}
 function qPlayUi(){
-  protUi();
+  protUi();qlUi();
   var b=document.getElementById('q-playb');if(!b)return;
   var playing=!!(QPL&&QA&&!QA.paused&&!QA.ended),loading=!!(QPL&&QPL.loading);
   b.className='qpb'+(loading?' ld':(playing?' pl on':''));
@@ -1700,6 +1703,7 @@ function qAudioGuard(){
   else qPlayUi();
 }
 function qAudioStop(){
+  if(QPL){if(QPL.iv)clearInterval(QPL.iv);if(QPL.gt)clearTimeout(QPL.gt)}
   if(QA){try{QA.pause();QA.removeAttribute('src');QA.load()}catch(e){}QA=null}
   QPL=null;
   try{if('mediaSession' in navigator){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}}catch(e){}
@@ -1732,6 +1736,7 @@ function qTick(){
 }
 function qPlay(){
   var n=V.rs;
+  if(QPL&&QPL.learn){qlToggle();return}
   if(QPL&&QPL.n===n&&QA){if(QA.paused){QA.play().catch(function(){})}else QA.pause();qPlayUi();return}
   if(QPL&&QPL.loading)return;
   if(navigator.onLine===false){QPL={n:n,err:'La récitation demande une connexion internet.'};qPlayUi();QPL=null;return}
@@ -1753,6 +1758,91 @@ function qPlay(){
     qShowPlaying(v0);
     try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:SURAHS[n-1][1],artist:QPL.rname,album:'Lumière du jour'});navigator.mediaSession.setActionHandler('play',function(){if(QA)QA.play()});navigator.mediaSession.setActionHandler('pause',function(){if(QA)QA.pause()})}}catch(x){}
     a.play().catch(function(){if(QA===a){qErr('Touchez ▶ pour lancer la récitation.')}});
+  });
+}
+/* ===== Apprendre un passage ===== */
+function qlPrefs(){if(!V.qlp){var p={r:3,m:'v',s:1};try{var j=JSON.parse(localStorage.getItem('ldj_ql')||'null');if(j){if(j.r>=0)p.r=j.r;if(j.m==='v'||j.m==='p')p.m=j.m;if(j.s>0)p.s=j.s}}catch(e){}V.qlp=p}return V.qlp}
+function qKeep(nq){var o=S.quran||{};['sr','fav','vn','hl','mem'].forEach(function(k){nq[k]=o[k]||{}});nq.cur=o.cur||{s:0,v:'',p:''};return nq}
+function memKey(n,f,t){return n+':'+f+'-'+t}
+function memHas(n,f,t){return !!(S.quran&&S.quran.mem&&S.quran.mem[memKey(n,f,t)])}
+function qlSave(){try{localStorage.setItem('ldj_ql',JSON.stringify(V.qlp))}catch(e){}}
+function qlRange(n){var tot=SURAHS[n-1][4],f=V.qlf||1,t=V.qlt||f;if(f<1)f=1;if(f>tot)f=tot;if(t<f)t=f;if(t>tot)t=tot;V.qlf=f;V.qlt=t;return [f,t,tot]}
+function qlState(){if(!(QPL&&QPL.learn))return '';if(QPL.loading)return 'ld';return QPL.paused?'pa':'pl'}
+function qLearnHtml(n){
+  var op=!!V.qlo,st=qlState();
+  var h='<div class="qrep" id="ql-card"><button class="qrh" data-a="ql-tog" aria-expanded="'+op+'"><span><b>🎓 Apprendre un passage</b></span><span aria-hidden="true">'+(op?'−':'+')+'</span></button>';
+  if(!op)return h+'</div>';
+  var r=qlRange(n),p=qlPrefs(),i,o,rs=[[1,'1 fois'],[2,'2 fois'],[3,'3 fois'],[5,'5 fois'],[10,'10 fois'],[20,'20 fois'],[0,'En boucle']],sp=[[0.5,'Très lent (0,5)'],[0.6,'Très lent (0,6)'],[0.75,'Lent (0,75)'],[0.9,'Un peu lent (0,9)'],[1,'Normal'],[1.25,'Rapide (1,25)']];
+  function vopts(sel){var q='';for(i=1;i<=r[2];i++)q+='<option value="'+i+'"'+(i===sel?' selected':'')+'>'+i+'</option>';return q}
+  h+='<div class="qrl"><p class="muted" style="margin:8px 0;font-size:14px">Choisissez les versets à travailler, combien de fois les répéter et à quelle vitesse. Le récitant les redit pour vous.</p>';
+  h+='<div class="qpl">Du verset</div><select class="field qrs" data-f="qlf" aria-label="Premier verset">'+vopts(r[0])+'</select><div class="qpl">Au verset</div><select class="field qrs" data-f="qlt" aria-label="Dernier verset">'+vopts(r[1])+'</select>';
+  h+='<div class="qpl">Répéter</div><div class="qseg"><button data-a="ql-m" data-v="v" aria-pressed="'+(p.m==='v')+'" class="'+(p.m==='v'?'on':'')+'">Chaque verset</button><button data-a="ql-m" data-v="p" aria-pressed="'+(p.m==='p')+'" class="'+(p.m==='p'?'on':'')+'">Tout le passage</button></div>';
+  h+='<select class="field qrs" data-f="qlr" aria-label="Nombre de répétitions">'+rs.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===p.r?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select>';
+  h+='<div class="qpl">Vitesse</div><select class="field qrs" data-f="qls" aria-label="Vitesse">'+sp.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===p.s?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select>';
+  h+='<div class="qpl">Récitant</div><select class="field qrs" id="ql-rec" data-f="qrec" aria-label="Choisir le récitant">'+qRecOpts()+'</select>';
+  var mh=memHas(n,r[0],r[1]);
+  h+='<button class="btn" style="width:100%;margin-top:6px" data-a="ql-go" id="ql-go">'+(st==='pl'?'⏸ Pause':st==='pa'?'▶ Reprendre':st==='ld'?'Chargement…':'▶ Commencer')+'</button>'+(st?'<button class="btn ghost" style="width:100%;margin-top:6px" data-a="ql-stop">■ Arrêter</button>':'');
+  h+='<button class="btn'+(mh?'':' ghost')+'" style="width:100%;margin-top:10px" data-a="ql-mem" aria-pressed="'+mh+'">'+(mh?'✓ Appris par cœur (toucher pour retirer)':'🌟 Je le connais par cœur')+'</button>';
+  h+='<p id="ql-st" class="muted" style="margin:8px 0 0;font-size:14px" aria-live="polite"></p><p id="ql-err" class="muted" style="margin:6px 0 0;color:#a33" hidden></p></div></div>';
+  return h;
+}
+function qlRefresh(){var w=document.getElementById('ql-wrap');if(w&&V.tab==='quran'&&V.qsub==='read'){w.innerHTML=qLearnHtml(V.rs);qlUi()}}
+function qlUi(){
+  var b=document.getElementById('ql-go');
+  if(b){var st=qlState();b.textContent=st==='pl'?'⏸ Pause':st==='pa'?'▶ Reprendre':st==='ld'?'Chargement…':'▶ Commencer'}
+  var se=document.getElementById('ql-st');if(se){se.textContent=(QPL&&QPL.learn&&QPL.msg)||''}
+  var er=document.getElementById('ql-err');if(er){var m=(QPL&&QPL.learn&&QPL.err)||window.QLERR||'';er.textContent=m;er.hidden=!m}
+}
+function qlStopIfLearn(){if(QPL&&QPL.learn)qAudioStop()}
+function qlToggle(){
+  if(!(QPL&&QPL.learn&&QA))return;
+  if(QPL.paused){QPL.paused=false;if(QPL.next!=null){var k=QPL.next;QPL.next=null;qlItem(k)}else QA.play().catch(function(){})}
+  else{QPL.paused=true;try{QA.pause()}catch(e){}if(QPL.gt){clearTimeout(QPL.gt);QPL.gt=null}}
+  qlRefresh();qPlayUi();
+}
+function qlItem(i){
+  var q=QPL;if(!(q&&q.learn&&QA))return;
+  var it=q.seq[i];q.i=i;q.next=null;
+  try{QA.currentTime=it.from;QA.playbackRate=q.rate}catch(e){}
+  QA.play().catch(function(){window.QLERR='Touchez « Reprendre » pour lancer.';q.paused=true;qlRefresh()});
+  q.cur=it.v;q.msg='Verset '+it.v+(it.tot>1||q.loop?' · fois '+it.rep+(q.loop&&it.tot===1?'':' sur '+it.tot):'');
+  qlUi();qPlayUi();
+  var el=document.getElementById('qv'+it.v);
+  if(el){var bar=document.querySelector('.qbar'),top=(bar?bar.getBoundingClientRect().bottom:56)+8,r=el.getBoundingClientRect();
+    if(r.top<top||r.bottom>window.innerHeight-20){V.qlock=true;window.scrollTo({top:Math.max(0,r.top+window.scrollY-top-8),behavior:'smooth'});setTimeout(function(){V.qlock=false},900)}}
+}
+function qlGo(){
+  var n=V.rs;window.QLERR='';
+  if(QPL&&QPL.learn&&QA){qlToggle();return}
+  if(QPL&&QPL.loading)return;
+  if(navigator.onLine===false){window.QLERR='La récitation demande une connexion internet.';qlUi();return}
+  qAudioStop();
+  var r=qlRange(n),a=r[0],b=r[1],p=qlPrefs(),rid=qRecId();
+  QPL={n:n,learn:true,rid:rid,loading:true,err:'',ts:null,cur:0,rname:qRecName(rid),rate:p.s,loop:p.r===0,paused:false,next:null};
+  qlRefresh();qPlayUi();
+  qRelay('/content/api/v4/chapter_recitations/'+rid+'/'+n,'segments=true',function(e,j){
+    if(!QPL||!QPL.learn||QPL.rid!==rid||!QPL.loading)return;
+    var f=j&&j.audio_file,ts=f&&f.timestamps,m={},i,v;
+    if(ts)for(i=0;i<ts.length;i++){v=+ts[i].verse_key.split(':')[1];m[v]=ts[i]}
+    if(e||!f||!f.audio_url||!m[a]||!m[b]||!/^https:\/\//.test(f.audio_url)){qAudioStop();window.QLERR='La récitation n’est pas disponible pour le moment. Réessayez plus tard.';qlRefresh();return}
+    var seq=[],reps=p.r===0?1:p.r,k,q2;
+    if(p.m==='v'){for(v=a;v<=b;v++)for(k=1;k<=reps;k++)seq.push({v:v,from:m[v].timestamp_from/1000+0.01,to:m[v].timestamp_to/1000,rep:k,tot:reps})}
+    else{for(k=1;k<=reps;k++)seq.push({v:a,from:m[a].timestamp_from/1000+0.01,to:m[b].timestamp_to/1000,rep:k,tot:reps})}
+    var au=QA=new Audio();au.preload='auto';au.src=f.audio_url;
+    QPL.loading=false;QPL.ts=ts;QPL.seq=seq;
+    au.addEventListener('error',function(){if(QA!==au)return;qAudioStop();window.QLERR='La récitation n’a pas pu être lue. Vérifiez votre connexion.';qlRefresh()});
+    QPL.iv=setInterval(function(){
+      var q=QPL;if(!(q&&q.learn&&QA===au)||q.paused||q.next!=null||au.paused)return;
+      var it=q.seq[q.i];if(!it)return;
+      if(au.currentTime>=it.to-0.03){
+        var nx=q.i+1;
+        if(nx>=q.seq.length){if(q.loop)nx=0;else{qAudioStop();window.QLERR='';var se=document.getElementById('ql-st');qlRefresh();var s2=document.getElementById('ql-st');if(s2)s2.textContent='Terminé. Vous pouvez recommencer.';return}}
+        au.pause();q.next=nx;
+        q.gt=setTimeout(function(){if(QPL===q&&QA===au&&!q.paused&&q.next!=null){var k2=q.next;q.next=null;qlItem(k2)}},500);
+      }
+    },50);
+    try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:SURAHS[n-1][1]+' · verset '+a+(b>a?' à '+b:''),artist:QPL.rname,album:'Lumière du jour'})}}catch(x){}
+    qlItem(0);
   });
 }
 /* ===== Sourates de protection ===== */
@@ -1828,12 +1918,31 @@ function viewProt(){
   h+='<p class="muted" style="margin:0 0 8px">Touchez une sourate pour l’ouvrir. Les références citées viennent de recueils authentiques (Al-Bukhari et Muslim).</p>';
   PROT.forEach(function(x,k){
     var open=V.protOpen===k;
-    h+='<section class="card" id="prot'+k+'" style="padding:0;scroll-margin-top:72px"><button class="qrh" style="width:100%;padding:14px 16px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px" data-a="prot-tog" data-k="'+k+'" aria-expanded="'+open+'"><span><b style="font-family:var(--serif);font-size:18px">'+esc(x[3])+'</b><br><span class="muted" style="font-size:14px">'+esc(x[4])+'</span></span><span aria-hidden="true" style="font-size:22px">'+(open?'−':'+')+'</span></button>'+(open?'<div style="padding:0 16px 14px"><button class="btn" style="width:100%;margin:0 0 10px" data-a="prot-play" data-k="'+k+'" aria-pressed="false">'+(protState(k)==='pl'?'⏸ Pause':protState(k)==='ld'?'Chargement…':'▶ Écouter')+'</button>'+protBody(x)+'<button class="btn ghost" style="width:100%;margin-top:10px" data-a="q-goto" data-s="'+x[0]+'" data-v="'+x[1]+'">Lire dans le Coran, avec mes favoris et notes</button></div>':'')+'</section>';
+    h+='<section class="card" id="prot'+k+'" style="padding:0;scroll-margin-top:72px"><button class="qrh" style="width:100%;padding:14px 16px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px" data-a="prot-tog" data-k="'+k+'" aria-expanded="'+open+'"><span><b style="font-family:var(--serif);font-size:18px">'+esc(x[3])+'</b><br><span class="muted" style="font-size:14px">'+esc(x[4])+'</span></span><span aria-hidden="true" style="font-size:22px">'+(open?'−':'+')+'</span></button>'+(open?'<div style="padding:0 16px 14px"><button class="btn" style="width:100%;margin:0 0 10px" data-a="prot-play" data-k="'+k+'" aria-pressed="false">'+(protState(k)==='pl'?'⏸ Pause':protState(k)==='ld'?'Chargement…':'▶ Écouter')+'</button><button class="btn ghost" style="width:100%;margin:0 0 10px" data-a="prot-learn" data-k="'+k+'">🎓 Apprendre ce passage (répétition, vitesse)</button>'+protBody(x)+'<button class="btn ghost" style="width:100%;margin-top:10px" data-a="q-goto" data-s="'+x[0]+'" data-v="'+x[1]+'">Lire dans le Coran, avec mes favoris et notes</button></div>':'')+'</section>';
   });
   h+='<p class="qcr">Texte arabe : Tanzil Project (tanzil.net), version Uthmani, licence Creative Commons BY 3.0, reproduit sans modification. Traduction française : Muhammad Hamidullah. Phonétique : Tanzil Project (tanzil.net/trans), usage non commercial, mots reproduits sans modification.</p>';
   return h;
 }
+function learnCta(){return '<button class="card" style="width:100%;text-align:left;display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:14px 16px;border:2px solid var(--gold)" data-a="nav" data-t="quran" data-s="learn"><span aria-hidden="true" style="font-size:30px">🎓</span><span><b style="font-family:var(--serif);font-size:18px">Apprendre le Coran</b><br><span class="muted" style="font-size:14px">Écouter, répéter et retenir : sourates de protection et toutes les autres.</span></span></button>'}
+function learnRow(sn,f,t,title,sub){
+  var mm=memHas(sn,f,t);if(mm)sub+=' · ✓ Appris par cœur';
+  return '<button class="card" style="width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;padding:12px 16px'+(mm?';border:2px solid var(--gold)':'')+'" data-a="learn-open" data-s="'+sn+'" data-f="'+f+'" data-t="'+t+'"><span><b style="font-family:var(--serif);font-size:17px">'+esc(title)+'</b><br><span class="muted" style="font-size:14px">'+esc(sub)+'</span></span><span aria-hidden="true" style="font-size:20px">›</span></button>';
+}
+function viewLearn(){
+  var h=banner()+plain('Apprendre le Coran','Écouter, répéter et retenir, un passage après l’autre.');
+  h+='<section class="card"><p style="margin:0 0 8px"><b>Comment ça marche</b></p><p style="margin:0 0 6px">1. Choisissez une sourate ci-dessous.</p><p style="margin:0 0 6px">2. Choisissez les versets, le nombre de répétitions (1, 2, 3, 5 fois ou en boucle), la vitesse et le récitant.</p><p style="margin:0">3. Touchez ▶ Commencer : le récitant redit les versets autant de fois que vous voulez.</p></section>';
+  h+='<h2 style="margin:16px 4px 8px">Sourates de protection</h2>';
+  PROT.forEach(function(x){var tot=SURAHS[x[0]-1][4],b=x[2]||tot;h+=learnRow(x[0],x[1],b,x[3],x[4].indexOf(':')>=0?x[4]:'Verset'+(b>x[1]?'s ':' ')+x[1]+(b>x[1]?' à '+b:'')+' · '+tot+' versets')});
+  h+='<h2 style="margin:16px 4px 8px">Sourates courtes pour commencer</h2>';
+  [114,113,112,111,110,109,108,107,106,105,104,103,102,101,100,99,98,97,96,95,94,93].forEach(function(n){var x=SURAHS[n-1];h+=learnRow(n,1,x[4],n+'. '+x[1],x[4]+' versets')});
+  h+='<h2 style="margin:16px 4px 8px">Toutes les sourates</h2><input class="field" type="search" inputmode="search" placeholder="Chercher un nom ou un numéro" data-f="lrnq" aria-label="Chercher une sourate à apprendre" style="margin:0 0 10px"><div id="lrn-all">';
+  SURAHS.forEach(function(x,i){var n=i+1;h+='<div class="lrn-row" data-k="'+esc(nrm(n+' '+x[1]))+'">'+learnRow(n,1,x[4],n+'. '+x[1],x[4]+' versets')+'</div>'});
+  h+='</div><p id="lrn-none" class="muted" style="display:none;text-align:center">Aucune sourate ne correspond.</p>';
+  h+='<p class="muted" style="font-size:13px;margin:14px 4px">Pour bien prononcer, écoutez toujours un récitant et répétez après lui. Rien ne remplace un professeur.</p>';
+  return h;
+}
 function viewQuran(){
+  if(V.qsub==='learn')return viewLearn();
   if(V.qsub==='read'&&V.rs>=1&&V.rs<=114)return viewReader();
   if(V.qsub==='prot')return viewProt();
   var sub=V.qsub==='idx'?'idx':V.qsub==='track'?'track':V.qsub==='notes'?'notes':'plan';
@@ -1842,7 +1951,7 @@ function viewQuran(){
   if(sub==='notes')return banner()+plain('Mon Coran','Toutes mes notes, sourate par sourate.')+seg+viewAllNotes();
   if(sub==='track')return banner()+plain('Mon Coran','Ma sourate en cours, mes notes et ce que j’ai déjà lu.')+seg+viewTrack();
   var h=viewQuranPlan();
-  return h.replace('</header>','</header>'+seg+resumeBtn()+keptCard());
+  return h.replace('</header>','</header>'+seg+learnCta()+resumeBtn()+keptCard());
 }
 function viewQuranPlan(){
   var h=banner()+plain('Mon Coran','Pages du mushaf de Médine : 604 pages, environ 20 par juz.'),q=S.quran,p=qPlan(todayKey()),i,nr;
@@ -2833,6 +2942,7 @@ var MIC={ecrire:'<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 
 var HOWTO={
  'quran.plan':['À quoi ça sert ?','Suivre votre lecture du Coran jour après jour.','Comment faire : choisissez le nombre de pages que vous voulez lire par jour, puis notez ce que vous avez lu.','Pour lire le Coran dans l’appli, touchez « Sourates » puis une sourate : le texte s’ouvre ici, sans quitter l’appli.'],
  'quran.track':['À quoi ça sert ?','Retrouver votre sourate en cours, vos notes et ce que vous avez déjà lu.'],
+ 'quran.learn':['À quoi ça sert ?','Écouter un passage du Coran en le répétant autant de fois que vous voulez, pour le retenir.','Comment faire : touchez une sourate, puis choisissez les versets, la répétition et le récitant.'],
  'quran.prot':['À quoi ça sert ?','Retrouver au même endroit les sourates et versets de protection, en arabe avec la traduction française.','Comment faire : touchez une sourate pour l’ouvrir.'],
  'quran.idx':['À quoi ça sert ?','Lire le Coran dans l’appli, en arabe avec la traduction française, et vous orienter parmi les sourates.','Comment faire : touchez une sourate pour la lire.','Sous chaque verset : Favori (☆) pour le garder, Couleur pour le surligner en or, vert ou rose, et Note pour écrire ce que vous voulez retenir.','Le bouton « Aa », en haut de la lecture, règle l’affichage : arabe seul ou arabe + français, taille du texte, notes du traducteur.','Votre place est enregistrée toute seule : « Reprendre ma lecture » vous ramène au bon verset.'],
  'quran.notes':['À quoi ça sert ?','Retrouver au même endroit toutes vos notes sur le Coran, ainsi que vos versets en favori, en couleur ou avec une note.','Comment faire : dans « Mes versets », touchez un verset pour le relire.'],
@@ -2853,7 +2963,7 @@ var HOWTO={
 };
 function howtoKey(){
   var t=V.tab;
-  if(t==='quran')return 'quran.'+(V.qsub==='prot'?'prot':V.qsub==='idx'?'idx':V.qsub==='track'?'track':V.qsub==='notes'?'notes':'plan');
+  if(t==='quran')return 'quran.'+(V.qsub==='learn'?'learn':V.qsub==='prot'?'prot':V.qsub==='idx'?'idx':V.qsub==='track'?'track':V.qsub==='notes'?'notes':'plan');
   if(t==='duas')return 'duas.'+(V.dsub||'lib');
   if(t==='sadaqa')return 'sadaqa.'+(V.ssub||'mine');
   if(t==='moi')return 'moi.'+(V.moi||'hub');
@@ -2934,7 +3044,7 @@ function render(){if(V.cyOK&&!(V.tab==='moi'&&V.moi==='cycle')){V.cyOK=false;V.c
 /* ---------- Actions ---------- */
 var MENU=[
  ['Principal'],
- ['Accueil','sun','today'],['Coran','book','quran','plan'],['Sourates de protection','shield','quran','prot'],['Invocations','star2','duas','lib'],['Noms d’Allah','star','duas','noms'],['Jeûne','clock','fast'],['Jours blancs','moon','fast','','jb'],['Sadaqa','heart','sadaqa','mine'],['Mes projets','star','proj'],['Dhikr','beads','moi','dhikr'],
+ ['Accueil','sun','today'],['Coran','book','quran','plan'],['Apprendre le Coran','cap','quran','learn'],['Sourates de protection','shield','quran','prot'],['Invocations','star2','duas','lib'],['Noms d’Allah','star','duas','noms'],['Jeûne','clock','fast'],['Jours blancs','moon','fast','','jb'],['Sadaqa','heart','sadaqa','mine'],['Mes projets','star','proj'],['Dhikr','beads','moi','dhikr'],
  ['Moi'],
  ['Moi (mon espace)','user','moi','hub'],['Écrire à Allah','pen','moi','ecrire'],['Mon cycle','flower','moi','cycle'],['Quand je suis indisposée','flower','guide','women'],['Mes invocations','star2','duas','mine'],
  ['Prière'],
@@ -2944,7 +3054,7 @@ var MENU=[
  ['Organisation'],
  ['Agenda','cal','more','cal'],['Mes habitudes','check','moi','habits'],['Mes tâches','list','moi','taches'],['Mes notes','notes','more','notes'],['Bilan du soir','chart','more','bilan'],['Mes progrès','chart','more','progress'],['Réglages','gear','more','settings'],['Aide','help','more','help']
 ];
-var MENU_IC={shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>',book:'<path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13"/>',star2:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',star:'<path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',pen:MIC.ecrire,user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',flower:MIC.femme,beads:MIC.dhikr,check:MIC.habits,list:MIC.taches,compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',notes:MIC.notes,chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>',gear:'<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.6"/><circle cx="12" cy="12" r="8.6" stroke-width="3" stroke-dasharray="2.7 4.0" stroke-dashoffset="1.35"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 .900-1 1.700M12 17h.01"/>'};
+var MENU_IC={cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>',shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>',book:'<path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13"/>',star2:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',star:'<path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 17l-5.4 2.8 1-6.1L3.2 9.4l6.1-.8z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',moon:'<path d="M20 14.5A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',pen:MIC.ecrire,user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',flower:MIC.femme,beads:MIC.dhikr,check:MIC.habits,list:MIC.taches,compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',notes:MIC.notes,chart:'<path d="M5 20V10M12 20V4M19 20v-7"/>',gear:'<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="6.6"/><circle cx="12" cy="12" r="8.6" stroke-width="3" stroke-dasharray="2.7 4.0" stroke-dashoffset="1.35"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 .900-1 1.700M12 17h.01"/>'};
 function navTo(t,s,anc){
   V.del=null;V.msg='';V.tab=t;
   if(t==='more'&&s)V.msub=s;else if(t==='quran'&&s)V.qsub=s;else if(t==='duas'&&s)V.dsub=s;else if(t==='sadaqa'&&s){V.ssub=s;V.jar=''}else if(t==='guide'&&s)V.gsub=s;else if(t==='moi')V.moi=s||'hub';
@@ -3202,6 +3312,13 @@ app.addEventListener('click',function(e){
   else if(a==='q-kept'){V.tab='quran';V.qsub='notes';V.del=null;render();var kt=document.getElementById('kept-top');if(kt&&kt.scrollIntoView)kt.scrollIntoView({block:'start'})}
   else if(a==='q-goto'){var gs=Number(t.dataset.s),gv=Number(t.dataset.v);if(gs>=1&&gs<=114){V.tab='quran';V.qsub='read';V.rs=gs;V.rsGo=gv>=1?gv:1;V.rsPos=true;V.del=null;render()}}
   else if(a==='q-play'){qPlay()}
+  else if(a==='ql-tog'){V.qlo=!V.qlo;if(V.qlo){var rq=qlRange(V.rs);if(!V.qlf0){V.qlf0=true;var cv0=qCurVerse()||1;V.qlf=cv0;V.qlt=cv0}}qlRefresh();if(V.qlo)qLoadRecs(qFillRecs)}
+  else if(a==='ql-mem'){var mr=qlRange(V.rs),mk=memKey(V.rs,mr[0],mr[1]);if(!S.quran.mem)S.quran.mem={};if(S.quran.mem[mk])delete S.quran.mem[mk];else{S.quran.mem[mk]=1;celebrate('Machaallah !','Qu’Allah vous récompense.')}persist();qlRefresh()}
+  else if(a==='ql-m'){var pq=qlPrefs();pq.m=t.dataset.v==='p'?'p':'v';qlSave();qlStopIfLearn();qlRefresh()}
+  else if(a==='ql-go'){qlGo()}
+  else if(a==='ql-stop'){qAudioStop();window.QLERR='';qlRefresh()}
+  else if(a==='learn-open'){var ls=Number(t.dataset.s),lf=Number(t.dataset.f),lt=Number(t.dataset.t);if(ls>=1&&ls<=114){V.qlo=true;V.qlf0=true;V.qlf=lf||1;V.qlt=lt||lf||1;V.qlfocus=true;V.tab='quran';V.qsub='read';V.rs=ls;V.rsGo=lf||1;V.rsPos=true;V.del=null;render()}}
+  else if(a==='prot-learn'){var px=PROT[Number(t.dataset.k)];if(px){V.qlo=true;V.qlf0=true;V.qlf=px[1];V.qlt=px[2]||(SURAHS[px[0]-1][4]);V.qlfocus=true;V.tab='quran';V.qsub='read';V.rs=px[0];V.rsGo=px[1];V.rsPos=true;V.del=null;render()}}
   else if(a==='q-aa'){var pn=document.getElementById('q-panel');if(pn){pn.hidden=!pn.hidden;t.setAttribute('aria-expanded',String(!pn.hidden));if(!pn.hidden)qLoadRecs(qFillRecs)}}
   else if(a==='q-mode'){V.qfr=(t.dataset.v==='arfr');try{localStorage.setItem('ldj_qfr',V.qfr?'1':'0')}catch(e){}var cv2=qCurVerse()||qStart(V.rs);qSave(V.rs,cv2);V.rsPos=true;V.qpanOpen=true;render()}
   else if(a==='q-back'){qFlush();V.qsub='idx';V.suro=V.rs;render();window.scrollTo(0,0)}
@@ -3275,7 +3392,7 @@ app.addEventListener('click',function(e){
     var dys=(cpn>=1&&cpn<=100)?Math.ceil(QP/cpn):(cn>=1&&cn<=604)?cn:V.qdays,st=todayKey(),nr2;
     if(!V.qram&&!(dys>0)){V.qmsg='Choisissez d’abord combien de pages par jour, ou en combien de jours.';render();return}
     if(V.qram){nr2=nextRamadan();if(nr2){st=nr2.k;dys=30}}
-    S.quran={start:st,days:dys,log:{}};V.qpp=0;V.qmsg='';persist();render();
+    S.quran=qKeep({start:st,days:dys,log:{}});V.qpp=0;V.qmsg='';persist();render();
   }
   else if(a==='q-add'){
     var tq=todayKey(),pl=qPlan(tq),nn=Math.min(Number(t.dataset.n),QP-qTotal());
@@ -3309,7 +3426,7 @@ app.addEventListener('click',function(e){
     render();
   }
   else if(a==='q-reset'){
-    if(V.del==='qreset'){S.quran={start:'',days:30,log:{}};V.del=null;V.qmsg='';persist()}
+    if(V.del==='qreset'){S.quran=qKeep({start:'',days:30,log:{}});V.del=null;V.qmsg='';persist()}
     else{V.del='qreset'}
     render();
   }
@@ -3428,6 +3545,7 @@ app.addEventListener('input',function(e){
   else if(f==='jrq'){V.jrq=t.value;var jp=t.selectionStart;render();var jn=document.getElementById('jr-q');if(jn){jn.focus();try{jn.setSelectionRange(jp,jp)}catch(x){}}}
   else if(f==='qnq'){V.qnq=t.value;var pos=t.selectionStart;render();var nq=document.getElementById('qn-q');if(nq){nq.focus();try{nq.setSelectionRange(pos,pos)}catch(x){}}}
   else if(f==='surq'){V.surq=t.value;surFilterDom()}
+  else if(f==='lrnq'){var lq=nrm(t.value||''),lrs=document.querySelectorAll('.lrn-row'),ln=0,li;for(li=0;li<lrs.length;li++){var lm=!lq||lrs[li].dataset.k.indexOf(lq)>=0;lrs[li].style.display=lm?'':'none';if(lm)ln++}var lne=document.getElementById('lrn-none');if(lne)lne.style.display=ln?'none':''}
   else if(f==='reform'){d=W(V.date);d.reform[t.dataset.k]=t.value.slice(0,1e6);persist()}
   else if(f==='cynote'){var nk2=V.cysel||todayKey(),cdn=cyLoad().d;cdn[nk2]=cdn[nk2]||{f:'',n:''};cdn[nk2].n=t.value.slice(0,1e6);if(!cdn[nk2].f&&!cdn[nk2].n)delete cdn[nk2];cySave()}
   else if(f==='mnote'){d=W(V.date);d.mnote[t.dataset.k]=t.value.slice(0,1e6);persist()}
@@ -3445,6 +3563,10 @@ app.addEventListener('change',function(e){
   var t=e.target,f=t.dataset&&t.dataset.f;if(!f)return;
   if(f==='qcs'){var ns=parseInt(t.value,10);V.qdraft='';if(ns>=1&&ns<=114)qsLoad(ns);else S.quran.cur={s:0,v:'',p:''};persist();render()}
   else if(f==='qrec'){qSetRec(t.value)}
+  else if(f==='qlf'){V.qlf=parseInt(t.value,10)||1;if((V.qlt||0)<V.qlf)V.qlt=V.qlf;qlStopIfLearn();qlRefresh()}
+  else if(f==='qlt'){V.qlt=parseInt(t.value,10)||1;if((V.qlf||1)>V.qlt)V.qlf=V.qlt;qlStopIfLearn();qlRefresh()}
+  else if(f==='qlr'){var pr=qlPrefs();pr.r=parseInt(t.value,10)||0;qlSave();qlStopIfLearn();qlRefresh()}
+  else if(f==='qls'){var ps=qlPrefs();ps.s=parseFloat(t.value)||1;qlSave();if(QPL&&QPL.learn&&QA){QPL.rate=ps.s;try{QA.playbackRate=ps.s}catch(e){}}qlRefresh()}
   else if(f==='prec'){var pid=parseInt(t.value,10);if(pid>0){V.qrec=pid;try{localStorage.setItem('ldj_qrec',String(pid))}catch(e){}if(QPL&&QPL.prot!==undefined){var pk=QPL.prot;qAudioStop();protPlay(pk)}}}
   else if(f==='pjlname'||f==='pjlamt'){S.projets.forEach(function(p){if(p.id===t.dataset.id&&p.lines)p.lines.forEach(function(l){if(l.id===t.dataset.k){if(f==='pjlname'){var nn=t.value.trim().slice(0,1e6);if(nn)l.t=nn;else t.value=l.t}else{l.amt=nAmt2(t.value)}}});if(p.id===t.dataset.id&&f==='pjlamt')pjRefresh(p)});persist()}
   else if(f==='ptcity'){S.pt.city=t.value;S.pt.set=true;V.ptopen=true;persist();render()}
