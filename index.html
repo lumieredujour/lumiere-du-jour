@@ -1037,7 +1037,7 @@ function taskIcs(x){
 }
 function taskRow(x,k){
   var lab=tdot(x)+(x.time?'<b>'+esc(x.time)+'</b> · ':'')+esc(x.text)+(k&&x.date<k?'<br><span class="muted">prévu le '+esc(frShort(x.date))+'</span>':'');
-  return '<div class="stack" style="margin-bottom:8px">'+tick(lab,x.done,'data-a="task" data-id="'+esc(x.id)+'"')+'<button class="link" style="margin:0" data-a="task-ics" data-id="'+esc(x.id)+'">Mettre un rappel sur mon téléphone</button></div>';
+  var sure=V.del===x.id;return '<div class="stack" style="margin-bottom:8px"><div class="row-wrap" style="margin-bottom:0">'+tick(lab,x.done,'data-a="task" data-id="'+esc(x.id)+'"')+'<button class="del'+(sure?' sure':'')+'" style="min-width:84px" data-a="del-task" data-id="'+esc(x.id)+'">'+(sure?'Confirmer':'Retirer')+'</button></div><button class="link" style="margin:0" data-a="task-ics" data-id="'+esc(x.id)+'">Mettre un rappel sur mon téléphone</button></div>';
 }
 function adhanVoice(id){var m={};try{m=JSON.parse(localStorage.getItem('ldj_adhan_voices')||'{}')||{}}catch(e){m={}}return m[id]===2?2:1}
 function ptCard(){
