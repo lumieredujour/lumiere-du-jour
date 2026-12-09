@@ -1758,17 +1758,21 @@ var PROT=[[1,1,0,'Sourate Al-Fatiha','1',['Des compagnons du Prophète ﷺ ont r
 var PH=null,PHERR=false;
 function phLoad(){if(PH||PHERR)return;fetch('quran-translit.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j['112'])throw 0;PH=j;if(V.tab==='quran'&&V.qsub==='prot')render()}).catch(function(){PHERR=true})}
 function protPref(k){var key='ldj_p'+k;if(V[key]===undefined){var v='1';try{v=localStorage.getItem(key)||'1'}catch(e){}V[key]=(v!=='0')}return V[key]}
-function phHtml(t){return String(t).replace(/<(\/?)([ubi])>/g,'\u0001$1$2\u0002').replace(/[<>&]/g,function(c){return c==='<'?'&lt;':c==='>'?'&gt;':'&amp;'}).replace(/\u0001(\/?)([ubi])\u0002/g,'<$1$2>')}
+function phHtml(t){
+  var M={a:'ā',h:'ḥ',s:'ṣ',d:'ḍ',t:'ṭ',S:'Ṣ',H:'Ḥ',D:'Ḍ',T:'Ṭ'};
+  var r=String(t).replace(/<b>\s*a?l<\/b>/g,'').replace(/<i><u>th<\/u><\/i>/g,'ẓ').replace(/<u>([a-zA-Z]+)<\/u>/g,function(m,x){return x.replace(/th/g,'\u0001').replace(/[ahsdtSHDT]/g,function(c){return M[c]}).replace(/\u0001/g,'dh')}).replace(/<[^>]*>/g,'').replace(/AA/g,'ʿ').replace(/ee/g,'ī').replace(/oo/g,'ū').replace(/[<>&]/g,function(c){return c==='<'?'&lt;':c==='>'?'&gt;':'&amp;'});
+  return r.replace(/(^|\s)(ʿ?)([a-zāīū])/g,function(m,sp,ay,c){return sp+ay+c.toUpperCase()});
+}
 function protBody(x){
   var n=x[0],vs=QV[n],a=x[1],b=x[2]||(vs.length-1),fs=qFs(),bis=(QV[1]&&QV[1][1])||'',h='<div style="--qfs:'+fs+'px">',i;
   if(x[5]&&x[5].length)h+='<div style="border-left:3px solid var(--gold);background:var(--soft);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:15px"><b>Ce que rapporte la Sunna</b>'+x[5].map(function(t){return '<p style="margin:6px 0 0">'+esc(t)+'</p>'}).join('')+'</div>';
-  if(n!==1&&n!==9&&a===1)h+='<p class="qbis" lang="ar" style="font-size:'+(fs+2)+'px">'+esc(bis)+'</p>'+((PH&&PH['1']&&PH['1'][1]&&protPref('ph'))?'<div class="qf" lang="en" style="text-align:center;font-size:'+Math.round(fs*0.62)+'px;font-style:normal">'+phHtml(PH['1'][1])+'</div>':'');
+  if(n!==1&&n!==9&&a===1)h+='<p class="qbis" lang="ar" style="font-size:'+(fs+2)+'px">'+esc(bis)+'</p>'+((PH&&PH['1']&&PH['1'][1]&&protPref('ph'))?'<div class="qf" lang="en" style="text-align:center;font-size:'+Math.round(fs*0.7)+'px;font-style:normal;font-weight:600;color:var(--ink,inherit)">'+phHtml(PH['1'][1])+'</div>':'');
   for(i=a;i<=b&&i<vs.length;i++){
     var t=vs[i]||'';
     if(i===1&&n!==1&&n!==9&&bis&&t.indexOf(bis)===0)t=t.slice(bis.length).replace(/^\s+/,'');
     if(!t)continue;
     var fr=(QF&&QF[n]&&QF[n][i])||null,fh='',ph=(PH&&PH[n]&&PH[n][i])||'',phh='';
-    if(ph&&protPref('ph'))phh='<div class="qf" lang="en" style="font-size:'+Math.round(fs*0.62)+'px;font-style:normal;letter-spacing:.2px">'+phHtml(ph)+'</div>';
+    if(ph&&protPref('ph'))phh='<div class="qf" lang="en" style="font-size:'+Math.round(fs*0.7)+'px;font-style:normal;font-weight:600;color:var(--ink,inherit);margin:6px 0 2px">'+phHtml(ph)+'</div>';
     if(fr&&fr[0]&&protPref('fr'))fh='<div class="qf" style="font-size:'+Math.round(fs*0.6)+'px">'+esc(String(fr[0]).replace(/\[\d+\]/g,''))+'</div>';
     h+='<div class="qw" style="cursor:default"><div class="qv" lang="ar" style="font-size:'+fs+'px">'+esc(t)+'<span class="qn">'+i+'</span></div>'+phh+fh+'</div>';
   }
@@ -1784,7 +1788,7 @@ function viewProt(){
   }
   phLoad();
   var pf=protPref('fr'),pp=protPref('ph');
-  h+='<section class="card"><b style="font-family:var(--serif)">Affichage</b><p class="muted" style="margin:4px 0 8px;font-size:14px">Le texte arabe est toujours affiché. Choisissez ce que vous voulez voir en plus.</p><div class="qpl">Traduction française</div><div class="qseg"><button data-a="prot-opt" data-k="fr" data-v="0" aria-pressed="'+(!pf)+'" class="'+(pf?'':'on')+'">Masquée</button><button data-a="prot-opt" data-k="fr" data-v="1" aria-pressed="'+pf+'" class="'+(pf?'on':'')+'">Affichée</button></div><div class="qpl" style="margin-top:8px">Phonétique (pour lire sans l’alphabet arabe)</div><div class="qseg"><button data-a="prot-opt" data-k="ph" data-v="0" aria-pressed="'+(!pp)+'" class="'+(pp?'':'on')+'">Masquée</button><button data-a="prot-opt" data-k="ph" data-v="1" aria-pressed="'+pp+'" class="'+(pp?'on':'')+'">Affichée</button></div>'+(pp?'<p class="muted" style="margin:8px 0 0;font-size:13px">Cette phonétique est écrite à l’anglaise : « u » se lit « ou », « sh » comme « ch ». Elle aide à lire, mais rien ne remplace d’écouter un récitant.</p>':'')+'</section>';
+  h+='<section class="card"><b style="font-family:var(--serif)">Affichage</b><p class="muted" style="margin:4px 0 8px;font-size:14px">Le texte arabe est toujours affiché. Choisissez ce que vous voulez voir en plus.</p><div class="qpl">Traduction française</div><div class="qseg"><button data-a="prot-opt" data-k="fr" data-v="0" aria-pressed="'+(!pf)+'" class="'+(pf?'':'on')+'">Masquée</button><button data-a="prot-opt" data-k="fr" data-v="1" aria-pressed="'+pf+'" class="'+(pf?'on':'')+'">Affichée</button></div><div class="qpl" style="margin-top:8px">Phonétique (pour lire sans l’alphabet arabe)</div><div class="qseg"><button data-a="prot-opt" data-k="ph" data-v="0" aria-pressed="'+(!pp)+'" class="'+(pp?'':'on')+'">Masquée</button><button data-a="prot-opt" data-k="ph" data-v="1" aria-pressed="'+pp+'" class="'+(pp?'on':'')+'">Affichée</button></div>'+(pp?'<p class="muted" style="margin:8px 0 0;font-size:13px">Le trait sur une voyelle (ā) indique qu’on la prolonge. « ʿ » est une lettre arabe propre (le ʿayn). « sh » se lit « ch », « u » se lit « ou ». Pour bien prononcer, écoutez aussi un récitant.</p>':'')+'</section>';
   h+='<p class="muted" style="margin:0 0 8px">Touchez une sourate pour l’ouvrir. Les références citées viennent de recueils authentiques (Al-Bukhari et Muslim).</p>';
   PROT.forEach(function(x,k){
     var open=V.protOpen===k;
