@@ -103,6 +103,12 @@ button{cursor:pointer}
 .dots i.c{border-radius:1px}
 .cal button.sel .dots i{background:var(--accent-ink)}
 .cal button.sel .dots i.b{background:transparent;border-color:var(--accent-ink)}
+.qrep{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:0 0 10px;box-shadow:0 1px 0 var(--line)}.qrep b{display:block;font-size:14px;margin-bottom:6px}.qrep small{display:block;margin-top:6px;color:var(--muted);font-size:12px}.qrc{display:flex;flex-wrap:wrap;gap:6px}.qrb{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.cal button.lv0{background:rgba(196,72,72,.16)}.cal button.lv1{background:rgba(230,160,40,.24)}.cal button.lv2{background:rgba(90,170,120,.26)}.cal button.lv3{background:rgba(212,175,55,.5);border-color:var(--gold)}
+.cal button .fc{position:absolute;top:1px;right:3px;font-size:11px;line-height:1}.cal button{position:relative}
+.lvrow{display:flex;gap:10px;align-items:center;padding:6px 0}.lvsw{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:15px}
+.lvsw.lv0{background:rgba(196,72,72,.28)}.lvsw.lv1{background:rgba(230,160,40,.4)}.lvsw.lv2{background:rgba(90,170,120,.42)}.lvsw.lv3{background:rgba(212,175,55,.7)}
+.cfl{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}.cfl i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:cfall 2.4s ease-in forwards}@keyframes cfall{to{transform:translate(var(--dx),105vh) rotate(var(--rt));opacity:.9}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin:10px 0 0}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:5px}
 .legend i.b{background:transparent;border:1.5px solid var(--accent);width:7px;height:7px}
@@ -336,7 +342,22 @@ function rawatibHtml(d){
     '<p style="margin:0">Une autre version, celle d’Ibn Omar, en compte 10, avec 2 avant le Dhuhr. Le détail peut un peu varier selon les écoles. En cas de doute, demande à une personne de science de confiance.</p>'+
     '</div></details>';
 }
-var DHIKR=[['sub','SubhanAllah'],['hamd','Alhamdulillah'],['akbar','Allahu akbar'],['istig','Astaghfirullah']];
+var DHIKR=[['lila','La ilaha illa Allah'],['sbhd','SubhanAllah wa bihamdihi'],['sub','SubhanAllah'],['hamd','Alhamdulillah'],['akbar','Allahu akbar'],['istig','Astaghfirullah']];
+var DHG={sbhd:100};
+function dgoal(id){return DHG[id]||33}
+var DHMEAN={
+lila:['Nul n’est digne d’être adoré sauf Allah','C’est la parole de l’unicité d’Allah, le fondement de la foi. La dire, c’est se rappeler qu’Il est le seul à adorer.'],
+sbhd:['Gloire à Allah et par Sa louange','Le Prophète ﷺ a dit que celui qui la dit cent fois dans la journée verra ses péchés effacés, même s’ils sont aussi nombreux que l’écume de la mer (Boukhari et Mouslim).'],
+sub:['Gloire à Allah','Dire qu’Allah est parfait, loin de tout défaut. C’est un rappel d’humilité : Lui seul est parfait.'],
+hamd:['Louange à Allah','Remercier Allah pour Ses bienfaits. Le Prophète ﷺ a dit que « Alhamdulillah » remplit la balance (Mouslim).'],
+akbar:['Allah est le Plus Grand','Plus grand que tout : plus grand que mes soucis, mes peurs et mes épreuves. On la dit pour remettre les choses à leur place.'],
+istig:['Je demande pardon à Allah','Pour demander pardon et revenir à Allah, à tout moment, après une faute ou simplement pour se purifier le cœur.']
+};
+function dhMeanCard(){
+  var hid=S.dhHide||[],L=DHIKR.filter(function(x){return hid.indexOf(x[0])<0});
+  if(!L.length)return '';
+  return '<section class="card"><h2>Ce que veut dire chaque dhikr</h2>'+L.map(function(x){var m=DHMEAN[x[0]];return '<div class="ent" style="display:block"><b dir="auto">'+esc(x[1])+'</b><div style="margin:2px 0"><em>« '+esc(m[0])+' »</em></div><div class="muted" style="font-size:14px">'+esc(m[1])+'</div></div>'}).join('')+'</section>';
+}
 var MOODS=['Épuisée','Bof','Correct','Bien','Rayonnante'];
 var HABIT_IDEAS=['Dhikr du matin','Lecture du Coran','Boire 8 verres d’eau','Marcher 20 minutes','Appeler un proche','Ranger 10 minutes','Dormir avant 23 h'];
 var INTENT_IDEAS=['Être patiente avec mes enfants','Rester constante dans mes prières','Avancer sur mon projet','Prendre soin de moi'];
@@ -669,7 +690,7 @@ function normDay(d){
     fastWhy:['regles','maladie','voyage','autre'].indexOf(d.fastWhy)>=0?d.fastWhy:'',
     dhikr:Object.assign({sub:0,hamd:0,akbar:0},d.dhikr&&typeof d.dhikr==='object'?d.dhikr:{}),
     gratitude:Array.apply(null,{length:Math.min(20,Math.max(3,g.length))}).map(function(_,i){return String(g[i]||'')}),
-    bilan:Object.assign({done:'',better:'',good:'',wrong:'',mood:0},d.bilan&&typeof d.bilan==='object'?d.bilan:{})
+    bilan:Object.assign({done:'',better:'',good:'',wrong:'',mood:0,moodWhy:''},d.bilan&&typeof d.bilan==='object'?d.bilan:{})
   };
 }
 function normState(o){
@@ -687,7 +708,7 @@ function normState(o){
   var mode=['auto','light','dark'].indexOf(o.mode)>=0?o.mode:'auto';
   var palette=(o.paletteSet&&['creme','noir','rose','lilas','marine'].indexOf(o.palette)>=0)?o.palette:'creme';
   var dhOrder=(Array.isArray(o.dhOrder)?o.dhOrder:[]).filter(function(x){return typeof x==='string'&&x.length<=40}).slice(0,100);
-  var dhHide=(Array.isArray(o.dhHide)?o.dhHide:[]).filter(function(x){return x==='sub'||x==='hamd'||x==='akbar'});
+  var dhHide=(Array.isArray(o.dhHide)?o.dhHide:[]).filter(function(x){return ['lila','sbhd','sub','hamd','akbar','istig'].indexOf(x)>=0});
   var dhikrs=(Array.isArray(o.dhikrs)?o.dhikrs:[]).filter(function(c){return c&&c.id&&c.name}).map(function(c){var g=parseInt(c.goal,10);if(!(g>=1))g=33;if(g>100000)g=100000;return {id:String(c.id),name:String(c.name).slice(0,60),goal:g}});
   var simple=function(a,n){return (Array.isArray(a)?a:[]).filter(function(c){return c&&c.id&&c.name}).map(function(c){return {id:String(c.id),name:String(c.name).slice(0,n)}})};
   var extraPrayers=simple(o.extraPrayers,60),ramItems=simple(o.ramItems,100),pmemo=simple(o.pmemo,400).slice(0,40);
@@ -1082,9 +1103,12 @@ function intentionCard(d){
 }
 function habitsCard(d){
   var h='';
-  h+='<section class="card"><h2>Mes habitudes</h2>';
-  if(S.habits.length){h+=S.habits.map(function(x){var on=!!d.habits[x.id];return '<button class="row'+(on?' on':'')+'" data-a="habit" data-id="'+esc(x.id)+'" aria-pressed="'+on+'"><span class="box"></span><span>'+esc(x.name)+'</span></button>'}).join('')}
-  else{h+='<p class="muted" style="margin:0">Ajoutez votre première habitude dans Plus, puis Habitudes.</p>'}
+  h+='<section class="card"><h2>Mes habitudes</h2><p class="muted" style="margin:0 0 10px">Touchez une habitude pour la cocher. Vous pouvez en ajouter et en retirer comme vous voulez.</p>';
+  if(S.habits.length){h+=S.habits.map(function(x){var on=!!d.habits[x.id],sure=V.del===x.id;return '<div class="row-wrap"><button class="row'+(on?' on':'')+'" data-a="habit" data-id="'+esc(x.id)+'" aria-pressed="'+on+'"><span class="box"></span><span>'+esc(x.name)+'</span></button><button class="del'+(sure?' sure':'')+'" data-a="del-habit" data-id="'+esc(x.id)+'" style="min-width:84px">'+(sure?'Confirmer':'Retirer')+'</button></div>'}).join('')}
+  else{h+='<p class="muted" style="margin:0 0 8px">Aucune habitude pour le moment. Ajoutez la vôtre ci-dessous.</p>'}
+  h+='<div class="add" style="margin-top:8px"><input id="newhabit" class="field" dir="auto" type="text" maxlength="100" placeholder="Nouvelle habitude" aria-label="Nouvelle habitude"><button class="btn" data-a="add-habit">Ajouter</button></div>';
+  var avail=HABIT_IDEAS.filter(function(t){return !S.habits.some(function(x){return x.name===t})});
+  if(avail.length)h+='<div class="sub">Idées</div><div class="chips" style="margin-top:0">'+avail.map(function(t){return '<button class="chip" data-a="idea-habit" data-t="'+esc(t)+'">+ '+esc(t)+'</button>'}).join('')+'</div>';
   h+='</section>';
   return h;
 }
@@ -1526,6 +1550,8 @@ function viewReader(){
   var vs=QV[n],cur=qStart(n),fs=qFs(),mk=qsEntry(n).v||(S.quran.cur.s===n?S.quran.cur.v:'');
   var bis=(QV[1]&&QV[1][1])||'';
   h+='<div style="--qfs:'+fs+'px">';
+  var mkv=[];for(var mi=1;mi<vs.length;mi++){var mky=n+':'+mi;if(S.quran.fav[mky]||S.quran.hl[mky]||S.quran.vn[mky])mkv.push(mi)}
+  if(mkv.length)h+='<div class="qrep" role="note"><b>Mes repères dans cette sourate</b><div class="qrc">'+mkv.map(function(mi){var mky=n+':'+mi;return '<button class="qrb" data-a="q-jump" data-v="'+mi+'" aria-label="Aller au verset '+mi+'">'+(S.quran.hl[mky]?'<span class="qsw '+S.quran.hl[mky]+'"></span>':'')+(S.quran.fav[mky]?'★ ':'')+(S.quran.vn[mky]?'✎ ':'')+'verset '+mi+'</button>'}).join('')+'</div><small>★ favori · ✎ note · pastille = couleur choisie. Touchez pour y aller.</small></div>';
   if(n!==1&&n!==9)h+='<p class="qbis" lang="ar" style="font-size:'+(fs+2)+'px">'+esc(bis)+'</p>';
   for(var i=1;i<vs.length;i++){
     var t=vs[i];
@@ -1663,7 +1689,7 @@ function qPlay(){
     a.addEventListener('loadedmetadata',function(){var t=qTsFor(v0);if(t&&v0>1){try{a.currentTime=t.timestamp_from/1000+0.01}catch(x){}}});
     a.addEventListener('timeupdate',qTick);
     a.addEventListener('play',qPlayUi);a.addEventListener('pause',qPlayUi);
-    a.addEventListener('ended',function(){qAudioStop()});
+    a.addEventListener('ended',function(){var en=QPL&&QPL.n;if(en>=1&&en<=114&&!qsEntry(en).r){qsSet(en,'r',true);persist()}qAudioStop()});
     a.addEventListener('error',function(){if(QA!==a)return;qAudioStop();QPL={n:n,err:'La récitation n’a pas pu être lue. Vérifiez votre connexion.'};qPlayUi();QPL=null});
     qShowPlaying(v0);
     try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:SURAHS[n-1][1],artist:QPL.rname,album:'Lumière du jour'});navigator.mediaSession.setActionHandler('play',function(){if(QA)QA.play()});navigator.mediaSession.setActionHandler('pause',function(){if(QA)QA.pause()})}}catch(x){}
@@ -1888,11 +1914,11 @@ function mgrHtml(kind,withGoal,ph){
   var list=S[MGL[kind]];
   var h='<div class="add" style="margin-top:8px"><input id="mg-name" class="field" dir="auto" type="text" placeholder="'+ph+'" aria-label="'+ph+'">'+(withGoal?'<input id="mg-goal" class="field num" type="text" inputmode="numeric" maxlength="6" placeholder="'+(kind==='dhikr'?'Combien de fois ?':'Objectif')+'" aria-label="Combien de fois">':'')+'<button class="btn" data-a="mg-add" data-v="'+kind+'">Ajouter</button></div>';
   h+=list.map(function(x){var sure=V.del===x.id;return '<div class="ent"><span dir="auto">'+esc(x.name)+(withGoal?' · '+x.goal+' fois':'')+'</span><button class="del'+(sure?' sure':'')+'" style="min-height:40px;min-width:84px" data-a="mg-del" data-v="'+kind+'" data-id="'+esc(x.id)+'">'+(sure?'Confirmer':'Supprimer')+'</button></div>'}).join('');
-  if(kind==='dhikr'){var hid=S.dhHide||[];h+=DHIKR.map(function(x){var off=hid.indexOf(x[0])>=0;return '<div class="ent"><span dir="auto">'+esc(x[1])+' · 33'+(off?' (retiré)':'')+'</span><button class="del" style="min-height:40px;min-width:84px" data-a="dh-hide" data-id="'+x[0]+'">'+(off?'Remettre':'Retirer')+'</button></div>'}).join('')}
-  return h+'<button class="link" data-a="mg-open" data-v="'+kind+'">Fermer</button>';
+  if(kind==='dhikr'){var hid=S.dhHide||[];h+=DHIKR.map(function(x){var off=hid.indexOf(x[0])>=0;return '<div class="ent"><span dir="auto">'+esc(x[1])+' · '+dgoal(x[0])+(off?' (retiré)':'')+'</span><button class="del" style="min-height:40px;min-width:84px" data-a="dh-hide" data-id="'+x[0]+'">'+(off?'Remettre':'Retirer')+'</button></div>'}).join('')}
+  return h+(kind==='dhikr'&&(S.dhHide||[]).length?'<button class="link" data-a="dh-restore">Retrouver les dhikr du départ</button>':'')+'<button class="link" data-a="mg-open" data-v="'+kind+'">Fermer</button>';
 }
-function dhList(){var hid=S.dhHide||[],ord=S.dhOrder||[];var L=DHIKR.filter(function(x){return hid.indexOf(x[0])<0}).map(function(x){return {id:x[0],name:x[1],goal:33}}).concat(S.dhikrs);var top=[],rest=L.slice();ord.forEach(function(id){for(var i=0;i<rest.length;i++){if(rest[i].id===id){top.push(rest[i]);rest.splice(i,1);break}}});return top.concat(rest)}
-function dhGoal(id){var g=33;S.dhikrs.forEach(function(x){if(x.id===id)g=x.goal});return g}
+function dhList(){var hid=S.dhHide||[],ord=S.dhOrder||[];var L=DHIKR.filter(function(x){return hid.indexOf(x[0])<0}).map(function(x){return {id:x[0],name:x[1],goal:dgoal(x[0])}}).concat(S.dhikrs);var top=[],rest=L.slice();ord.forEach(function(id){for(var i=0;i<rest.length;i++){if(rest[i].id===id){top.push(rest[i]);rest.splice(i,1);break}}});return top.concat(rest)}
+function dhGoal(id){var g=dgoal(id);S.dhikrs.forEach(function(x){if(x.id===id)g=x.goal});return g}
 var FEELS=['Paix','Gratitude','Émotion','Espoir','Distraction','Lourdeur'];
 function pnSel(d){
   if(V.pn&&PRAYERS.some(function(p){return p[0]===V.pn}))return V.pn;
@@ -1986,7 +2012,7 @@ function taskCard(){
   var list=S.tasks.filter(function(x){return x.date===k||(k===t&&x.date<k&&!x.done)});
   var h='<section class="card"><h2>Mon planning</h2>';
   if(!list.length)h+='<p class="muted" style="margin:0 0 10px">Rien de prévu. Ajoutez ce que vous ne voulez pas oublier.</p>';
-  h+=list.map(function(x){return tick(esc(x.text)+(x.date<k?'<br><span class="muted">prévu le '+esc(frShort(x.date))+'</span>':''),x.done,'data-a="task" data-id="'+esc(x.id)+'"')}).join('');
+  h+=list.map(function(x){var sure=V.del===x.id;return '<div class="row-wrap">'+tick(esc(x.text)+(x.date<k?'<br><span class="muted">prévu le '+esc(frShort(x.date))+'</span>':''),x.done,'data-a="task" data-id="'+esc(x.id)+'"')+'<button class="del'+(sure?' sure':'')+'" data-a="del-task" data-id="'+esc(x.id)+'" style="min-width:84px">'+(sure?'Confirmer':'Retirer')+'</button></div>'}).join('');
   return h+'<div class="add" style="margin-top:6px"><input id="t-text" class="field" dir="auto" type="text" placeholder="Nouvelle tâche" aria-label="Nouvelle tâche"><button class="btn" data-a="add-task">Ajouter</button></div></section>';
 }
 function viewPlan(){
@@ -2030,30 +2056,40 @@ function viewHabits(){
   return h;
 }
 
+function blLines(x){return String(x||'').split('\n').map(function(l){return l.trim()}).filter(Boolean)}
+function blBlock(b,f,label,ph,first){
+  var L=blLines(b[f]);
+  return '<div class="sub" style="display:block;margin-top:'+(first?'0':'14px')+'">'+label+'</div>'+
+    (L.length?'<div class="stack">'+L.map(function(l,i){return '<div class="ent" style="align-items:flex-start"><span dir="auto" style="white-space:pre-wrap;flex:1">'+esc(l)+'</span><button class="del" data-a="bl-del" data-k="'+f+'" data-i="'+i+'" aria-label="Retirer cette ligne">×</button></div>'}).join('')+'</div>':'')+
+    '<div class="add" style="margin-top:8px"><input id="bl-in-'+f+'" class="field" dir="auto" type="text" maxlength="300" placeholder="'+ph+'" aria-label="'+label+'"><button class="btn" data-a="bl-add" data-k="'+f+'">Ajouter</button></div>';
+}
 function viewEvening(){
   var d=view(V.date),b=d.bilan,pr=PRAYERS.filter(function(p){return d.prayers[p[0]]}).length,hb=S.habits.filter(function(x){return d.habits[x.id]}).length,dc=duaCount(V.date);
   var h=header('Mon bilan');
-  h+='<section class="card"><h2>Mon bilan du soir</h2><p class="muted" style="margin:0 0 12px">Ce jour : '+pr+' prière'+(pr>1?'s':'')+' sur 5, '+hb+' habitude'+(hb>1?'s':'')+' sur '+S.habits.length+', '+dc.n+' invocation'+(dc.n>1?'s':'')+' sur '+dc.t+'.</p>'+
-    '<label class="sub" for="bdone" style="display:block;margin-top:0">Ce que j’ai accompli aujourd’hui</label><textarea dir="auto" id="bdone" class="field" data-f="done" maxlength="5000">'+esc(b.done)+'</textarea></section>';
+  h+='<section class="card"><h2>Mon bilan du soir</h2><p class="muted" style="margin:0 0 12px">Ce jour : '+pr+' prière'+(pr>1?'s':'')+' sur 5, '+hb+' habitude'+(hb>1?'s':'')+' sur '+S.habits.length+', '+dc.n+' invocation'+(dc.n>1?'s':'')+' sur '+dc.t+'.</p><p class="muted" style="margin:0 0 10px;font-size:13px">Ajoutez une ligne à la fois. Si vous vous rappelez autre chose plus tard dans la soirée, ajoutez-en une autre. Vous pouvez retirer une ligne avec la croix ×.</p>'+
+    blBlock(b,'done','Ce que j’ai accompli aujourd’hui','Une chose accomplie',true)+'</section>';
   h+='<section class="card"><h2>Mes paroles et mes actes</h2><p class="muted" style="margin:0 0 12px">Écrivez sans vous juger. Noter, c’est déjà avancer.</p>'+
-    '<label class="sub" for="bgood" style="display:block;margin-top:0">Ce que j’ai dit ou fait de bien</label><textarea dir="auto" id="bgood" class="field" data-f="good" maxlength="5000" placeholder="Une parole douce, un service rendu, une patience…">'+esc(b.good)+'</textarea>'+
-    '<label class="sub" for="bwrong" style="display:block">Ce que j’ai dit ou fait de pas bien</label><textarea dir="auto" id="bwrong" class="field" data-f="wrong" maxlength="5000" placeholder="Une parole qui a blessé, un moment d’énervement…">'+esc(b.wrong)+'</textarea>'+
-    '<label class="sub" for="bbetter" style="display:block">L’effort que je veux faire demain</label><textarea dir="auto" id="bbetter" class="field" data-f="better" maxlength="5000" placeholder="Une seule chose, simple et précise">'+esc(b.better)+'</textarea>'+
+    blBlock(b,'good','Ce que j’ai dit ou fait de bien','Une parole douce, un service rendu, une patience…',true)+
+    blBlock(b,'wrong','Ce que j’ai dit ou fait de pas bien','Une parole qui a blessé, un moment d’énervement…')+
+    blBlock(b,'better','L’effort que je veux faire demain','Une seule chose, simple et précise')+
     '<button class="link" data-a="read-dua" data-id="istighfar">Demander pardon : lire le Sayyid al-Istighfar</button></section>';
-  h+='<section class="card"><h2>Comment je me sens</h2><div class="moods">'+MOODS.map(function(m,i){var on=b.mood===i+1;return '<button class="mood'+(on?' on':'')+'" data-a="mood" data-n="'+(i+1)+'" aria-pressed="'+on+'">'+m+'</button>'}).join('')+'</div>'+
+  h+='<section class="card"><h2>Comment je me sens</h2><div class="moods">'+MOODS.map(function(m,i){var on=b.mood===i+1;return '<button class="mood'+(on?' on':'')+'" data-a="bmood" data-n="'+(i+1)+'" aria-pressed="'+on+'">'+esc(m[1])+'</button>'}).join('')+'</div>'+
+    (b.mood?'<label class="sub" for="mood-why" style="display:block;margin-top:12px">Pourquoi je ressens cela ?</label><input id="mood-why" class="field" dir="auto" type="text" maxlength="500" data-f="moodwhy" value="'+esc(b.moodWhy||'')+'" placeholder="Ce qui s’est passé, ce qui m’a fait ressentir ça…">':'')+
     '<p class="muted" style="margin:12px 0 0">Ce qui compte, c’est de reprendre demain, doucement.</p></section>';
   var past=[],i2,kk,dd2,bb;
   for(i2=1;i2<=14;i2++){
     kk=addDays(todayKey(),-i2);dd2=peek(kk);if(!dd2)continue;bb=dd2.bilan;
     var conf=PRAYERS.filter(function(p){return dd2.pfeel[p[0]]||pnAll(dd2,p[0]).length});
-    if(bb.good.trim()||bb.wrong.trim()||bb.better.trim()||conf.length)past.push({k:kk,b:bb,d:dd2,conf:conf});
+    if(bb.done.trim()||bb.good.trim()||bb.wrong.trim()||bb.better.trim()||bb.mood||conf.length)past.push({k:kk,b:bb,d:dd2,conf:conf});
   }
   if(past.length){
     h+='<section class="card"><h2>Mes jours précédents</h2>'+past.map(function(x){
       var r='<div class="ent" style="display:block"><b>'+esc(frShort(x.k))+'</b>';
-      if(x.b.good.trim())r+='<small style="margin-top:4px">De bien</small><div class="fr" style="margin:0" dir="auto">'+esc(x.b.good)+'</div>';
-      if(x.b.wrong.trim())r+='<small style="margin-top:6px">De pas bien</small><div class="fr" style="margin:0" dir="auto">'+esc(x.b.wrong)+'</div>';
-      if(x.b.better.trim())r+='<small style="margin-top:6px">Mon effort</small><div class="fr" style="margin:0" dir="auto">'+esc(x.b.better)+'</div>';
+      if(x.b.done.trim())r+='<small style="margin-top:4px">Accompli</small><div class="fr" style="margin:0;white-space:pre-wrap" dir="auto">'+esc(x.b.done)+'</div>';
+      if(x.b.mood)r+='<small style="margin-top:6px">Moral : '+esc(MOODS[x.b.mood-1][1])+(x.b.moodWhy?' · '+esc(x.b.moodWhy):'')+'</small>';
+      if(x.b.good.trim())r+='<small style="margin-top:4px">De bien</small><div class="fr" style="margin:0;white-space:pre-wrap" dir="auto">'+esc(x.b.good)+'</div>';
+      if(x.b.wrong.trim())r+='<small style="margin-top:6px">De pas bien</small><div class="fr" style="margin:0;white-space:pre-wrap" dir="auto">'+esc(x.b.wrong)+'</div>';
+      if(x.b.better.trim())r+='<small style="margin-top:6px">Mon effort</small><div class="fr" style="margin:0;white-space:pre-wrap" dir="auto">'+esc(x.b.better)+'</div>';
       x.conf.forEach(function(p){r+='<small style="margin-top:6px">Après '+p[1]+(x.d.pfeel[p[0]]?' · '+esc(x.d.pfeel[p[0]]):'')+'</small>'+pnAll(x.d,p[0]).map(function(e){return '<div class="fr" style="margin:0 0 4px;white-space:pre-wrap" dir="auto">'+esc(e.t)+'</div>'}).join('')});
       return r+'</div>';
     }).join('')+'</section>';
@@ -2061,6 +2097,38 @@ function viewEvening(){
   return h;
 }
 
+function dayMood(x){if(!x)return '';if(typeof x.mood==='string'&&x.mood)return x.mood;var n=x.bilan&&x.bilan.mood;return n>=1&&n<=MOODS.length?MOODS[n-1][0]:''}
+function dayMoodWhy(x){return x&&x.bilan&&x.bilan.moodWhy?x.bilan.moodWhy:''}
+function periodCard(){
+  var t=todayKey(),w=V.pper==='m'?'m':'w',days=[],i,now=new Date();
+  if(w==='w'){for(i=6;i>=0;i--)days.push(addDays(t,-i))}
+  else{var dn=now.getDate();for(i=dn-1;i>=0;i--)days.push(addDays(t,-i))}
+  var ML={};MOODS.forEach(function(m){ML[m[0]]=m[1]});
+  var prayed=0,habs=0,good=0,hard=0,noted=0,cnt={},hardDays=[],kept=0,wrongs=0,goods=0;
+  days.forEach(function(k){var x=peek(k);if(!x)return;
+    prayed+=PRAYERS.filter(function(p){return x.prayers[p[0]]}).length;
+    habs+=S.habits.filter(function(hh){return x.habits[hh.id]}).length;
+    goods+=blLines(x.bilan.good).length;wrongs+=blLines(x.bilan.wrong).length;
+    var m=dayMood(x);if(m){noted++;cnt[m]=(cnt[m]||0)+1;if(MOODL.indexOf(m)>=0)good++;else{hard++;hardDays.push({k:k,m:m,why:dayMoodWhy(x)})}}});
+  var top='',tc=0;Object.keys(cnt).forEach(function(m){if(cnt[m]>tc){tc=cnt[m];top=m}});
+  var h='<section class="card"><h2>Mon bilan</h2><div class="seg w2" style="margin-bottom:12px"><button class="'+(w==='w'?'on':'')+'" data-a="pper" data-v="w">Ma semaine</button><button class="'+(w==='m'?'on':'')+'" data-a="pper" data-v="m">Mon mois</button></div>';
+  h+='<p style="margin:0 0 6px">Prières faites : <b>'+prayed+'</b> sur '+(days.length*5)+'</p><p style="margin:0 0 6px">Habitudes cochées : <b>'+habs+'</b></p>';
+  if(goods||wrongs)h+='<p style="margin:0 0 6px">Dans mon bilan du soir : <b>'+goods+'</b> chose'+(goods>1?'s':'')+' de bien, <b>'+wrongs+'</b> à améliorer</p>';
+  if(!noted){h+='<p class="muted" style="margin:8px 0 0">Pour voir l’évolution de votre moral, notez chaque soir « Comment je me sens » dans le Bilan du soir.</p>'}
+  else{
+    h+='<p style="margin:10px 0 6px"><b>Mon moral</b> : '+noted+' jour'+(noted>1?'s':'')+' noté'+(noted>1?'s':'')+' · '+good+' plutôt bien · '+hard+' plus difficile'+(hard>1?'s':'')+(top?' · le plus fréquent : '+esc(ML[top])+' ('+tc+')':'')+'</p>';
+    if(hard){
+      h+='<div class="sub">Les jours plus difficiles</div>'+hardDays.map(function(x){return '<div class="ent" style="display:block"><b>'+esc(frShort(x.k))+'</b> · '+esc(ML[x.m])+(x.why?'<div class="muted" dir="auto" style="font-size:14px">'+esc(x.why)+'</div>':'')+'</div>'}).join('');
+      h+='<p class="muted" style="margin:10px 0 6px">'+(hard>good?'Ces derniers temps ont été lourds. ':'')+'Ça passe, et vous n’êtes pas seule. Quand le cœur est lourd, vous pouvez lire cette invocation :</p><button class="btn ghost" style="width:100%" data-a="read-dua" data-id="hamm">Lire l’invocation contre le souci et la tristesse</button>';
+    }else h+='<p class="muted" style="margin:8px 0 0">Aucun jour difficile noté sur cette période. Alhamdulillah.</p>';
+  }
+  return h+'</section>';
+}
+function quranProgCard(){
+  var n=0,i,last=[];for(i=1;i<=114;i++)if(qsEntry(i).r){n++;last.push(SURAHS[i-1][1])}
+  var pct=Math.round(n/114*100);
+  return '<section class="card"><h2>Mon Coran</h2><p style="margin:0 0 8px"><b>'+n+'</b> sourate'+(n>1?'s':'')+' lue'+(n>1?'s':'')+' sur 114</p><div class="pbar" role="img" aria-label="'+pct+' % du Coran"><i style="width:'+pct+'%"></i></div>'+(n?'<p class="muted" style="margin:8px 0 0;font-size:14px" dir="auto">'+last.slice(0,20).map(esc).join(' · ')+(last.length>20?' …':'')+'</p>':'<p class="muted" style="margin:8px 0 0">Quand vous terminez une sourate, touchez « J’ai terminé cette sourate » : elle apparaît ici. Elle se marque aussi toute seule quand vous écoutez la récitation jusqu’au bout.</p>')+'<button class="link" data-a="nav" data-t="quran" data-s="track">Voir mes sourates</button></section>';
+}
 function viewProgress(){
   var st=streaks(),now=new Date(),mp=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-';
   var month=Object.keys(S.days).filter(function(k){return k.indexOf(mp)===0&&valid(k)}).length;
@@ -2072,6 +2140,7 @@ function viewProgress(){
   h+='<div class="kpis"><div class="kpi"><b>'+st.cur+'</b><span>jours de suite</span></div><div class="kpi"><b>'+st.best+'</b><span>meilleure série</span></div><div class="kpi"><b>'+month+'</b><span>jours ce mois-ci</span></div></div>';
   h+='<section class="card"><h2>Les 7 derniers jours</h2><div class="bars">'+days.map(function(k){var s=score(k);var lab=wf.format(fromKey(k)).replace('.','').slice(0,3);return '<div class="bar-col'+(k===t?' today':'')+'"><div class="bar'+(s.pct>=0.5?' ok':'')+'" style="height:'+Math.max(4,Math.round(s.pct*88))+'px" role="img" aria-label="'+esc(frDate(k))+' : '+Math.round(s.pct*100)+' %"></div><span class="lab">'+esc(lab)+'</span></div>'}).join('')+'</div>'+
     '<p class="muted" style="margin:12px 0 0">Prières faites cette semaine : '+prayed+' sur 35.</p></section>';
+  h+=periodCard()+quranProgCard();
   return h;
 }
 
@@ -2117,6 +2186,22 @@ function dayInfo(k){
   o.any=o.pr>0||!!o.fast||o.sad.n>0||o.q>0||(d&&(d.niyya.trim()||d.bilan.good.trim()||d.bilan.wrong.trim()||d.gratitude.some(function(g){return g.trim()})));
   return o;
 }
+var LVF=['😞','💪','😊','🎉'];
+var LVT=['Rien n’a encore été fait ce jour-là. Une petite étape suffit pour commencer.','Un début. Continuez, chaque petit pas compte. Qu’Allah vous facilite.','La moitié ou plus est faite. Belle journée, vous êtes sur la bonne voie !','Tout est fait. Journée complète, Alhamdulillah !'];
+function calLevel(k){
+  var t=todayKey();if(k>t)return -1;
+  var ks=Object.keys(S.days).sort();if(!ks.length||k<ks[0])return -1;
+  var d=peek(k),dc=duaCount(k),total=5+S.habits.length+dc.t,done=0;
+  if(d){done=PRAYERS.filter(function(p){return d.prayers[p[0]]}).length+S.habits.filter(function(x){return d.habits[x.id]}).length+dc.n}
+  if(done<=0)return 0;
+  var pct=done/total;return pct>=1?3:pct>=0.5?2:1;
+}
+function confetti(){
+  try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var o=document.createElement('div');o.className='cfl';o.setAttribute('aria-hidden','true');var cs=['#d4af37','#e8c968','#c44848','#5aaa78','#6c8ed6','#f0a830'],h='',i;
+  for(i=0;i<60;i++){h+='<i style="left:'+Math.round(Math.random()*100)+'%;background:'+cs[i%cs.length]+';--dx:'+Math.round(Math.random()*160-80)+'px;--rt:'+Math.round(Math.random()*720)+'deg;animation-delay:'+(Math.random()*0.5).toFixed(2)+'s;animation-duration:'+(1.8+Math.random()*1.2).toFixed(2)+'s"></i>'}
+  o.innerHTML=h;document.body.appendChild(o);setTimeout(function(){if(o.parentNode)o.parentNode.removeChild(o)},3600)}catch(e){}
+}
 function calCell(k,n,sel,today){
   var o=dayInfo(k),h=hijri(k),dots='';
   if(o.any)dots+='<i></i>';
@@ -2124,7 +2209,8 @@ function calCell(k,n,sel,today){
   if(o.tasks.length)dots+='<i class="b"></i>';
   if(o.mark)dots+='<i class="c b"></i>';
   var lab=frDate(k)+(h?', '+hijriStr(k):'')+(o.any?', activité notée':'')+(o.fast==='missed'?', jour de jeûne manqué':o.fast==='qada'?', jour rattrapé':o.fast?', jeûne fait':'')+(o.tasks.length?', '+o.tasks.length+' tâche(s)':'')+(o.mark?', '+o.mark:'');
-  return '<button class="'+(sel?'sel ':'')+(today?'today ':'')+(k>todayKey()?'fut':'')+'" data-a="cal-sel" data-k="'+k+'" aria-label="'+esc(lab)+'" aria-pressed="'+sel+'"><span class="n">'+n+'</span><span class="hj">'+(h?h.d:'')+'</span><span class="dots">'+dots+'</span></button>';
+  var lv=calLevel(k);if(lv>=0)lab+=', '+['rien de fait','un début','la moitié ou plus','tout est fait'][lv];
+  return '<button class="'+(sel?'sel ':'')+(today?'today ':'')+(k>todayKey()?'fut ':'')+(lv>=0?'lv'+lv:'')+'" data-a="cal-sel" data-k="'+k+'" aria-label="'+esc(lab)+'" aria-pressed="'+sel+'">'+(lv>=0?'<span class="fc" aria-hidden="true">'+LVF[lv]+'</span>':'')+'<span class="n">'+n+'</span><span class="hj">'+(h?h.d:'')+'</span><span class="dots">'+dots+'</span></button>';
 }
 function viewCal(){
   calInit();
@@ -2138,12 +2224,14 @@ function viewCal(){
   for(i=1;i<=nd;i++){var k=y+'-'+pad(m+1)+'-'+pad(i);h+=calCell(k,i,k===V.csel,k===t)}
   h+='</div><div class="legend"><span><i></i>Activité notée</span><span><i class="c"></i>Jeûne</span><span><i class="b"></i>Tâche prévue</span><span><i class="c b"></i>Date importante</span></div>';
   h+='<div style="margin-top:10px"><button class="btn ghost" data-a="cal-today">Revenir à aujourd’hui</button></div></section>';
+  h+='<section class="card"><h2>Le code couleur</h2><p class="muted" style="margin:0 0 8px">La couleur d’un jour se met toute seule, selon ce que vous avez coché ce jour-là : vos prières, vos invocations et vos habitudes.</p>'+[['Rien n’a été fait'],['Un début, un encouragement'],['La moitié ou plus est faite'],['Tout est fait : journée complète']].map(function(x,i){return '<div class="lvrow"><span class="lvsw lv'+i+'" aria-hidden="true">'+LVF[i]+'</span><span>'+x[0]+'</span></div>'}).join('')+'<p class="muted" style="margin:8px 0 0;font-size:13px">Touchez un jour pour voir le détail. Si tout est fait, des confettis vous attendent.</p></section>';
   h+=calDetail(V.csel||t);
   return h;
 }
 function calDetail(k){
   var o=dayInfo(k),d=view(k),f=fastInfo(k),t=todayKey(),hj=hijriStr(k);
   var h='<section class="card"><h2 style="text-transform:capitalize">'+esc(frDate(k))+'</h2>'+(hj?'<p class="muted" style="margin:0 0 10px">'+esc(hj)+'</p>':'');
+  var lvl=calLevel(k);if(lvl>=0)h+='<div class="note" style="display:flex;gap:10px;align-items:center"><span style="font-size:28px" aria-hidden="true">'+LVF[lvl]+'</span><span>'+LVT[lvl]+'</span></div>';
   if(o.mark)h+='<div class="note">'+esc(o.mark)+'</div>';
   if(f.ban)h+='<p class="dl">'+esc(f.ban)+'</p>';
   else if(o.fast==='missed')h+='<p class="dl"><b>Jeûne :</b> <span style="color:'+whyCol(k)+'">manqué, à rattraper</span>'+(WHY[d0w(k)]?' ('+WHY[d0w(k)]+')':'')+'.</p>';
@@ -2160,9 +2248,9 @@ function calDetail(k){
   var gr=d.gratitude.filter(function(g){return g.trim()});
   if(gr.length)h+='<p class="dl"><b>Gratitude :</b> <span dir="auto">'+gr.map(esc).join(' · ')+'</span></p>';
   var bl=d.bilan;
-  if(bl.good.trim())h+='<p class="dl"><b>Ce que j’ai bien fait :</b> <span dir="auto">'+esc(bl.good)+'</span></p>';
-  if(bl.wrong.trim())h+='<p class="dl"><b>Ce que j’ai mal fait :</b> <span dir="auto">'+esc(bl.wrong)+'</span></p>';
-  if(bl.better.trim())h+='<p class="dl"><b>Mon effort pour demain :</b> <span dir="auto">'+esc(bl.better)+'</span></p>';
+  if(bl.good.trim())h+='<p class="dl"><b>Ce que j’ai bien fait :</b> <span dir="auto" style="white-space:pre-wrap">'+esc(bl.good)+'</span></p>';
+  if(bl.wrong.trim())h+='<p class="dl"><b>Ce que j’ai mal fait :</b> <span dir="auto" style="white-space:pre-wrap">'+esc(bl.wrong)+'</span></p>';
+  if(bl.better.trim())h+='<p class="dl"><b>Mon effort pour demain :</b> <span dir="auto" style="white-space:pre-wrap">'+esc(bl.better)+'</span></p>';
   if(!o.any&&!o.tasks.length)h+='<p class="muted" style="margin:6px 0">'+(k>t?'Jour à venir. Tu peux y prévoir une tâche.':'Rien de noté ce jour-là.')+'</p>';
   h+='<div class="sub">Tâches de ce jour</div>';
   if(o.tasks.length)h+=o.tasks.map(function(x){return tick(esc(x.text),x.done,'data-a="task" data-id="'+esc(x.id)+'"')}).join('');
@@ -2446,7 +2534,7 @@ function viewMoi(){
   h+=((sub==='ecrire'||sub==='journal')?'<div class="gd-top"><button class="btn ghost gd-back" data-a="nav" data-t="moi" data-s="hub">← Moi</button></div>':'<div class="gd-top"><button class="btn ghost gd-back" data-a="nav" data-t="today" data-s="">← Accueil</button></div>')+plain(T[sub]||'Moi','');
   if(sub==='ecrire')h+=intentionCard(d)+ecritsCard(d)+ressentiCard(d)+gratitudeCard(d)+reformCard(d);
   else if(sub==='journal')h+=viewJournal();
-  else if(sub==='dhikr')h+=dhikrCard(d)+whyDhikr();
+  else if(sub==='dhikr')h+=dhikrCard(d)+dhMeanCard()+whyDhikr();
   else if(sub==='habits')h+=habitsCard(d);
   else if(sub==='taches')h+=taskCard();
   return h;
@@ -2694,6 +2782,10 @@ app.addEventListener('click',function(e){
     else{V.del=id}
     render();
   }
+  else if(a==='bmood'){d=W(V.date);var bn=Number(t.dataset.n);d.bilan.mood=(d.bilan.mood===bn?0:bn);if(!d.bilan.mood)d.bilan.moodWhy='';persist();render()}
+  else if(a==='bl-add'){var bk=t.dataset.k,bi=document.getElementById('bl-in-'+bk),bv=bi?bi.value.replace(/\s+/g,' ').trim():'';if(bv&&['done','good','wrong','better'].indexOf(bk)>=0){d=W(V.date);var bL=blLines(d.bilan[bk]);if(bL.length<60){bL.push(bv.slice(0,300));d.bilan[bk]=bL.join('\n');persist()}}render()}
+  else if(a==='bl-del'){var bk2=t.dataset.k;if(['done','good','wrong','better'].indexOf(bk2)>=0){d=W(V.date);var bL2=blLines(d.bilan[bk2]);bL2.splice(Number(t.dataset.i),1);d.bilan[bk2]=bL2.join('\n');persist()}render()}
+  else if(a==='pper'){V.pper=t.dataset.v==='m'?'m':'w';render()}
   else if(a==='mood'){d=W(V.date);d.mood=(d.mood===t.dataset.v?'':t.dataset.v);persist();render()}
   else if(a==='lk-go'){var li=(document.getElementById('lk-in')||{value:''}).value;if(codeHash(li)===moiCode()){V.moiOK=true;V.lkmsg='';V.del=null}else V.lkmsg='Code incorrect.';render()}
   else if(a==='lk-forget'){if(V.del==='lkforget'){lsPut(MOILK,'');lsPut(MOIKK,'');lsPut(MOIHK,'');V.lkrec=false;Object.keys(S.days).forEach(function(k){var x=S.days[k];x.ecrits=[];x.mnote={};x.mood='';x.reform={};x.pfeel={};x.pentries={};x.pnote={}});V.del=null;V.moiOK=true;V.lkmsg='';persist()}else V.del='lkforget';render()}
@@ -2724,6 +2816,7 @@ app.addEventListener('click',function(e){
     }
   }
   else if(a==='dh-top'){S.dhOrder=[id].concat((S.dhOrder||[]).filter(function(x){return x!==id}));persist();render()}
+  else if(a==='dh-restore'){S.dhHide=[];persist();render()}
   else if(a==='dh-hide'){var hh=S.dhHide||[],hi=hh.indexOf(id);if(hi>=0)hh.splice(hi,1);else hh.push(id);S.dhHide=hh;persist();render()}
   else if(a==='mg-del'){
     var ml=MGL[t.dataset.v];
@@ -2816,7 +2909,8 @@ app.addEventListener('click',function(e){
   }
   else if(a==='open-cal'){calInit();V.csel=V.date;var cd=fromKey(V.date);V.cy=cd.getFullYear();V.cm=cd.getMonth();V.tab='more';V.msub='cal';V.del=null;render();window.scrollTo(0,0)}
   else if(a==='cal-m'){calInit();var nm=V.cm+Number(t.dataset.n),ny=V.cy;if(nm<0){nm=11;ny--}else if(nm>11){nm=0;ny++}V.cm=nm;V.cy=ny;render()}
-  else if(a==='cal-sel'){calInit();V.csel=t.dataset.k;render()}
+  else if(a==='q-jump'){var je=document.getElementById('qv'+t.dataset.v);if(je&&je.scrollIntoView)je.scrollIntoView({block:'center',behavior:'smooth'})}
+  else if(a==='cal-sel'){calInit();V.csel=t.dataset.k;render();if(calLevel(t.dataset.k)===3)confetti()}
   else if(a==='cal-today'){var tt0=fromKey(todayKey());V.cy=tt0.getFullYear();V.cm=tt0.getMonth();V.csel=todayKey();render()}
   else if(a==='cal-open'){if(KEYRE.test(t.dataset.k)&&t.dataset.k<=todayKey()){V.date=t.dataset.k;V.tab='today';V.del=null;render();window.scrollTo(0,0)}}
   else if(a==='task'){S.tasks.forEach(function(x){if(x.id===id)x.done=!x.done});persist();render()}
@@ -2975,6 +3069,7 @@ app.addEventListener('click',function(e){
 app.addEventListener('input',function(e){
   var t=e.target,f=t.dataset.f;if(!f)return;
   var d;
+  if(f==='moodwhy'){d=W(V.date);d.bilan.moodWhy=t.value.slice(0,500);persist();return}
   if(f==='pjlamt'){S.projets.forEach(function(p){if(p.id===t.dataset.id&&p.lines){p.lines.forEach(function(l){if(l.id===t.dataset.k)l.amt=nAmt2(t.value)});pjRefresh(p)}});persist();return}
   if(f==='niyya'){d=W(V.date);d.niyya=t.value;persist();refreshScore()}
   else if(f==='grat'){d=W(V.date);d.gratitude[Number(t.dataset.i)]=t.value;persist();refreshScore()}
