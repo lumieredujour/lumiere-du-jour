@@ -2066,9 +2066,9 @@ var PRAY=[
   ['اللَّهُمَّ بَارِكْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ','allaahumma baarik ʿalaa Muḥammadin wa ʿalaa aali Muḥammad','Ô Allah, bénis Muhammad ﷺ et la famille de Muhammad ﷺ,'],
   ['كَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ','kamaa baarakta ʿalaa Ibraahiima wa ʿalaa aali Ibraahiim','comme Tu as béni Ibrahim et la famille d’Ibrahim,'],
   ['إِنَّكَ حَمِيدٌ مَجِيدٌ','innaka ḥamiidun madjiid','Tu es certes digne de louange et de gloire.']]},
- {g:1,au:'audio/inv-1.mp3?v=1',tm:[[0, 12.02], [13.18, 19.72], [20.18, 23.7]],t:"Refuge contre la tombe et l’Enfer",sub:'Invocation 1 · avant le salam',src:"Muslim (n° 588), à dire après le dernier tachahoud, avant le salam. Rapportée comme authentique.",ph:[
-  ["اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ وَمِنْ عَذَابِ جَهَنَّمَ","allaahumma innii aʿuudhu bika min ʿadhaabil-qabr, wa min ʿadhaabi djahannam","Ô Allah, je cherche protection auprès de Toi contre le tourment de la tombe et contre le tourment de l’Enfer,"],
-  ["وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ","wa min fitnatil-maḥyaa wal-mamaat","contre la tentation de la vie et de la mort,"],
+ {g:1,au:'audio/inv-1.mp3?v=1',tm:[[0, 5.1], [5.2, 12.02], [13.18, 23.7]],t:"Refuge contre la tombe et l’Enfer",sub:'Invocation 1 · avant le salam',src:"Muslim (n° 588), à dire après le dernier tachahoud, avant le salam. Rapportée comme authentique.",ph:[
+  ["اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ","allaahumma innii aʿuudhu bika min ʿadhaabil-qabr","Ô Allah, je cherche protection auprès de Toi contre le tourment de la tombe,"],
+  ["وَمِنْ عَذَابِ جَهَنَّمَ وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ","wa min ʿadhaabi djahannam, wa min fitnatil-maḥyaa wal-mamaat","contre le tourment de l’Enfer, contre la tentation de la vie et de la mort,"],
   ["وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ","wa min sharri fitnatil-masiiḥid-dadjdjaal","et contre le mal de la tentation de l’Antéchrist."]]},
  {g:1,au:'audio/inv-2.mp3?v=1',tm:[[0, 3.62], [4.78, 8.72], [9.68, 13.92], [14.98, 18.8]],t:"Refuge contre la tombe, le péché et la dette",sub:'Invocation 2 · avant le salam',src:"Muslim (n° 589), d’après Aïcha. Elle se dit avant le salam.",ph:[
   ["اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ","allaahumma innii aʿuudhu bika min ʿadhaabil-qabr","Ô Allah, je cherche protection auprès de Toi contre le tourment de la tombe,"],
@@ -2137,52 +2137,37 @@ function viewPray(){
   var pl=PRA&&PRA._k===k&&!PRA.paused&&!PRA.ended;
   h+='<section class="card" style="border:2px solid var(--gold)"><p style="margin:0 0 8px"><b style="font-family:var(--serif);font-size:18px">Écouter</b></p><button class="btn" style="width:100%;margin:0 0 8px" data-a="pr-play" aria-pressed="'+pl+'">'+(pl?'⏸ Pause':'▶ Écouter la récitation')+'</button><button class="btn ghost" style="width:100%" data-a="pr-loop" aria-pressed="'+(!!V.ploop)+'">'+(V.ploop?'🔁 Répéter en boucle : activé':'🔁 Répéter en boucle')+'</button><div class="qpl" style="margin-top:10px">Vitesse</div><div class="qseg">'+[[0.5,'Très lent'],[0.75,'Lent'],[1,'Normal']].map(function(x){var on=(V.pspd||1)===x[0];return '<button data-a="pr-spd" data-v="'+x[0]+'" aria-pressed="'+on+'" class="'+(on?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><p class="muted" style="margin:8px 0 0;font-size:13px">Récitation : Hamad Al-Duraihim, d’après « Hisn al-Muslim ». Source : dépôt libre Adhkar-json (hisnmuslim.com). Écoutez, puis répétez après lui.</p></section>';
   h+='<section class="card"><b style="font-family:var(--serif);font-size:18px">Le texte en entier</b>'+X.ph.map(function(p,j){return '<div class="'+prCls(k,j)+'"><div class="lar" lang="ar" style="font-size:30px;line-height:1.9;text-align:center">'+p[0]+'</div><p style="margin:0;text-align:center;font-size:16px;font-family:var(--serif)">'+esc(p[1])+'</p><p class="muted" style="margin:2px 0 0;text-align:center;font-size:14px">'+esc(p[2])+'</p>'+prBtns(k,j)+'</div>'}).join('')+'<p class="muted" style="margin:10px 0 0;font-size:13px">Quand vous connaissez une phrase, touchez « ✓ Je la sais » : elle devient verte. « Couleur » sert à la surligner comme vous voulez.</p></section>';
-  h+='<section class="card" style="border:2px solid var(--gold)"><p style="margin:0 0 4px"><b style="font-family:var(--serif);font-size:18px">Apprendre pas à pas</b></p><p class="muted" style="margin:0 0 8px;font-size:14px">Une phrase à la fois. Lisez-la à voix haute, plusieurs fois, puis passez à la suivante.</p>';
-  h+='<div class="qpl">Nombre de répétitions par phrase</div><div class="qseg" style="margin-bottom:10px">'+[3,5,10].map(function(v){return '<button data-a="pr-t" data-v="'+v+'" aria-pressed="'+(tg===v)+'" class="'+(tg===v?'on':'')+'">'+v+' fois</button>'}).join('')+'</div>';
-  h+='<p class="muted" style="margin:0;text-align:center;font-size:14px">Phrase '+(i+1)+' sur '+n+'</p>';
-  if(V.pchain&&i>0){h+='<div style="background:var(--soft);border-radius:14px;padding:6px 8px;margin:6px 0">'+X.ph.slice(0,i+1).map(function(p){return '<div class="lar" lang="ar" style="font-size:26px;line-height:1.8;text-align:center">'+p[0]+'</div>'}).join('')+'</div><p class="muted" style="margin:0 0 6px;text-align:center;font-size:14px">Récitez les phrases 1 à '+(i+1)+' d’un trait.</p>'}
-  else h+='<div class="'+prCls(k,i)+'">'+prPhrase(X.ph[i],hide)+'</div>';
-  var done=c>=tg;
-  h+='<div style="display:flex;gap:6px;justify-content:center;margin:8px 0">'+Array.apply(null,Array(tg)).map(function(_,j){return '<span style="width:12px;height:12px;border-radius:50%;background:'+(j<c?'var(--gold)':'var(--line)')+'"></span>'}).join('')+'</div>';
-  var fin=done&&V.pchain&&i===n-1;
-  var hearing=!!(PRH&&PRH.k===k);
-  if(X.tm&&!done&&!fin){h+='<button class="btn" style="width:100%;margin:0 0 8px" data-a="pr-hear" aria-pressed="'+hearing+'">'+(hearing?'⏹ Arrêter ('+c+' sur '+tg+')':'🔊 Écouter '+(V.pchain&&i>0?'les phrases 1 à '+(i+1):'cette phrase')+' '+tg+' fois')+'</button><p class="muted" style="margin:0 0 8px;font-size:13px;text-align:center">Écoutez, puis répétez après elle à voix haute : un temps de silence est laissé entre chaque écoute.</p>'}
-  h+='<button class="btn'+((X.tm&&!done&&!fin)?' ghost':'')+'" style="width:100%;margin:0 0 8px" data-a="'+(fin?'pr-mem':(done?'pr-next':'pr-rep'))+'">'+(fin?'🌟 Bravo ! Je le connais par cœur':(done?(i<n-1?'Phrase suivante ›':'✓ Terminé : tout réciter d’un trait'):'🔁 Je l’ai répétée ('+c+' sur '+tg+')'))+'</button>';
-  if(!V.pchain){var acx=!!prGet()['a'+k+'_'+i];h+='<button class="btn ghost" style="width:100%;margin:0 0 8px'+(acx?';color:#2f7a4d;border-color:#5aaa78':'')+'" data-a="pr-acqn">✓ '+(acx?'Phrase acquise':'Je connais cette phrase')+'</button>'}
-  h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" style="flex:1;min-width:120px" data-a="pr-prev"'+(i===0?' disabled':'')+'>‹ Précédente</button><button class="btn ghost" style="flex:1;min-width:120px" data-a="pr-skip"'+(i>=n-1?' disabled':'')+'>Suivante ›</button><button class="btn ghost" style="flex:1;min-width:120px" data-a="pr-hide">'+(V.phd?'Montrer le texte':'Cacher le texte')+'</button>'+(i>0?'<button class="btn ghost" style="flex:1;min-width:120px" data-a="pr-chain">'+(V.pchain?'Une seule phrase':'1 à '+(i+1)+' ensemble')+'</button>':'')+'</div></section>';
   h+='<section class="card" style="text-align:center"><button class="btn'+(prMem(k)?'':' ghost')+'" style="width:100%" data-a="pr-mem">'+(prMem(k)?'🌟 Je le connais par cœur · toucher pour retirer':'🌟 Je le connais par cœur')+'</button></section>';
   h+='<p class="muted" style="font-size:13px;margin:10px 4px">Pour bien prononcer, écoutez la récitation, puis répétez après elle. Rien ne remplace un professeur.</p>';
   return h;
 }
 var PRA=null;
 var PRH=null;
-function prHearStop(){if(PRH){clearInterval(PRH.iv);clearTimeout(PRH.to);PRH=null}if(PRA&&PRA._ph){try{PRA.pause()}catch(e){}}}
+function prPh(k,j){return 'audio/ph/p'+k+'-'+j+'.mp3?v=1'}
+function prHearStop(){if(PRH){clearTimeout(PRH.to);try{PRH.a.onended=null;PRH.a.pause()}catch(e){}PRH=null}}
 function prStop(){prHearStop();if(PRA){try{PRA.pause()}catch(e){}PRA=null}}
-function prEnded(){if(V.ploop&&PRA&&!PRA._ph){try{PRA.currentTime=0;PRA.play()}catch(e2){}}else if(!PRA||!PRA._ph){render()}}
+function prEnded(){if(V.ploop&&PRA){try{PRA.currentTime=0;PRA.play()}catch(e2){}}else{render()}}
 function prHear(){
-  var k=V.pray,X=PRAY[k],i=V.pi||0,tg=V.pt||3;if(!X||!X.tm)return;
-  var rg=(V.pchain&&i>0)?[X.tm[0][0],X.tm[i][1]]:X.tm[i];
+  var k=V.pray,X=PRAY[k],i=V.pi||0,tg=V.pt||3;if(!X)return;
   if(PRH&&PRH.k===k){prHearStop();render();return}
-  prHearStop();
-  if(!PRA||PRA._k!==k){prStop();PRA=new Audio(X.au);PRA._k=k;PRA.preload='auto';try{PRA.preservesPitch=true;PRA.webkitPreservesPitch=true;PRA.mozPreservesPitch=true}catch(e3){}PRA.onerror=function(){window.PRAERR=1}}
-  PRA._ph=1;PRA.onended=prEnded;
-  var spd=V.pspd||1;V.pc=0;PRH={k:k};var me=PRH;
-  function once(){
+  prHearStop();if(PRA){try{PRA.pause()}catch(e0){}}
+  var urls=[],from=(V.pchain&&i>0)?0:i,q;for(q=from;q<=i;q++)urls.push(prPh(k,q));
+  var spd=V.pspd||1,me={k:k,a:new Audio()},rep=0,idx=0;PRH=me;V.pc=0;
+  try{me.a.preservesPitch=true;me.a.webkitPreservesPitch=true;me.a.mozPreservesPitch=true}catch(e3){}
+  function go(){
     if(PRH!==me)return;
-    try{PRA.playbackRate=spd;PRA.currentTime=rg[0]}catch(e4){}
-    var pp=PRA.play();if(pp&&pp.catch)pp.catch(function(){});
-    me.iv=setInterval(function(){
-      if(PRH!==me){clearInterval(me.iv);return}
-      if(PRA.currentTime>=rg[1]||PRA.ended){
-        clearInterval(me.iv);try{PRA.pause()}catch(e5){}
-        V.pc=(V.pc||0)+1;
-        if(V.pc<tg){me.to=setTimeout(once,((rg[1]-rg[0])/spd+0.9)*1000)}else{PRH=null}
-        render();
-      }
-    },40);
+    me.a.src=urls[idx];try{me.a.playbackRate=spd}catch(e4){}
+    me.a.onended=function(){
+      if(PRH!==me)return;
+      idx++;
+      if(idx<urls.length){go();return}
+      rep++;V.pc=rep;
+      if(rep<tg){idx=0;me.to=setTimeout(go,1100)}else{PRH=null}
+      render();
+    };
+    var pp=me.a.play();if(pp&&pp.catch)pp.catch(function(){if(PRH===me){PRH=null;render()}});
   }
-  if(PRA.readyState>=1)once();else{PRA.addEventListener('loadedmetadata',function f(){PRA.removeEventListener('loadedmetadata',f);once()});try{PRA.load()}catch(e6){}}
-  render();
+  go();render();
 }
 function prGo(k){V.pray=k;V.pi=0;V.pc=0;V.pt=V.pt||3;V.phd=false;V.pshow=false;V.pchain=false;render();window.scrollTo(0,0)}
 function viewLearn(){
@@ -4056,7 +4041,7 @@ app.addEventListener('click',function(e){
   else if(a==='pr-acq'){var pj=Number(t.dataset.j),pd2=prGet(),kk='a'+V.pray+'_'+pj;pd2[kk]=pd2[kk]?0:1;prSet(pd2);render()}
   else if(a==='pr-hl'){var pj2=Number(t.dataset.j);V.pcp=(V.pcp===pj2)?null:pj2;render()}
   else if(a==='pr-hlset'){var pj3=Number(t.dataset.j),pd3=prGet(),k3='h'+V.pray+'_'+pj3,cc=t.dataset.c;if(cc)pd3[k3]=cc;else delete pd3[k3];prSet(pd3);V.pcp=null;render()}
-  else if(a==='pr-play'){var pk=V.pray;prHearStop();if(PRA&&PRA._ph){PRA._ph=0;try{PRA.pause();PRA.currentTime=0}catch(e7){}}if(PRA&&PRA._k===pk&&!PRA.paused&&!PRA.ended){PRA.pause();render()}else{if(!PRA||PRA._k!==pk){prStop();PRA=new Audio(PRAY[pk].au);PRA._k=pk;PRA.preload='auto';try{PRA.preservesPitch=true;PRA.webkitPreservesPitch=true;PRA.mozPreservesPitch=true}catch(e3){}PRA.playbackRate=V.pspd||1;PRA.onended=prEnded;PRA.onerror=function(){window.PRAERR=1}}try{PRA.playbackRate=V.pspd||1}catch(e5){}var pp2=PRA.play();if(pp2&&pp2.catch)pp2.catch(function(){});render()}}
+  else if(a==='pr-play'){var pk=V.pray;prHearStop();if(PRA&&PRA._k===pk&&!PRA.paused&&!PRA.ended){PRA.pause();render()}else{if(!PRA||PRA._k!==pk){prStop();PRA=new Audio(PRAY[pk].au);PRA._k=pk;PRA.preload='auto';try{PRA.preservesPitch=true;PRA.webkitPreservesPitch=true;PRA.mozPreservesPitch=true}catch(e3){}PRA.playbackRate=V.pspd||1;PRA.onended=prEnded;PRA.onerror=function(){window.PRAERR=1}}try{PRA.playbackRate=V.pspd||1}catch(e5){}var pp2=PRA.play();if(pp2&&pp2.catch)pp2.catch(function(){});render()}}
   else if(a==='pr-spd'){V.pspd=Number(t.dataset.v);if(PRA){try{PRA.playbackRate=V.pspd}catch(e4){}}render()}
   else if(a==='pr-loop'){V.ploop=!V.ploop;render()}
   else if(a==='pray-open'){prGo(Number(t.dataset.k))}
