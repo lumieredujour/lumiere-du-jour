@@ -301,6 +301,18 @@ textarea.field{min-height:88px;resize:vertical}
 .gd-seq{color:var(--ink);font-weight:600}
 .gd-rn{grid-column:2;grid-row:1/3;text-align:center;min-width:54px;border-radius:12px;background:var(--soft);padding:8px 6px}
 .gd-rn b{display:block;font-size:20px;line-height:1}.gd-rn span{font-size:11px;color:var(--muted)}
+.bsm{position:relative;margin:0 0 16px;padding:26px 20px 20px;border-radius:24px;text-align:center;background:radial-gradient(120% 70% at 50% 0%,var(--surface) 0%,var(--surface) 35%,var(--soft) 100%);border:1px solid var(--gold);box-shadow:0 14px 34px rgba(120,90,20,.12)}
+.bsm:before{content:"";position:absolute;inset:6px;border-radius:19px;border:1px solid var(--line);pointer-events:none}
+.bsm-ar{font-family:"Amiri","Noto Naskh Arabic",serif;direction:rtl;font-size:clamp(30px,9.2vw,40px);line-height:1.8;color:var(--accent);margin:0;font-weight:700;white-space:nowrap}
+.bsm-ph{margin:0 0 4px;white-space:nowrap;font-family:var(--serif);font-size:clamp(15px,4.8vw,19px);font-style:italic;font-weight:500;color:var(--gold-ink);letter-spacing:.2px}
+.bsm-fr{text-wrap:balance;margin:0;font-family:var(--serif);font-size:14.5px;font-style:italic;color:var(--muted)}
+.bsm-orn{display:flex;align-items:center;gap:12px;margin:18px 14px 16px;color:var(--gold)}.bsm-orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}.bsm-orn b{font-size:12px;line-height:1;font-weight:400;letter-spacing:6px;padding-left:6px}
+.bsm-k{margin:0 0 6px;font-size:11.5px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:var(--gold-ink)}
+.bsm-t{text-wrap:balance;margin:0 0 6px;font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.25;color:var(--accent)}
+.bsm-by{margin:0 0 8px;font-family:var(--serif);font-size:14.5px;font-style:italic;color:var(--muted)}
+.bsm-hd{font-family:"Amiri","Noto Naskh Arabic",serif;direction:rtl;font-size:23px;line-height:2.1;color:var(--ink);margin:0 0 10px}
+.bsm-q{margin:0;font-family:var(--serif);font-size:17px;line-height:1.7;color:var(--ink)}.bsm-q b{color:var(--gold-ink);font-weight:600;font-style:italic}
+.bsm-src{margin:14px 0 0;font-size:12px;letter-spacing:.6px;color:var(--muted)}
 .hp-why{margin:0 0 10px;font-size:15px;line-height:1.65}.hp-sign{margin:12px 0 0;font-size:15px;font-style:italic}.hp-row{padding:12px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;align-items:flex-start}.hp-row:first-of-type{border-top:0;padding-top:0}.hp-row b{font-size:15px}.hp-row span{font-size:14px;line-height:1.55;color:var(--muted)}.hp-q{border-top:1px solid var(--line);padding:10px 0}.hp-q:first-of-type{border-top:0}.hp-q summary{cursor:pointer;font-size:15px;font-weight:600;line-height:1.5}.hp-q div{margin-top:8px;font-size:14px;line-height:1.6;color:var(--muted)}
 .gd-list{margin:0;padding:0 0 0 18px;font-size:14px;line-height:1.6}.gd-list li{margin:0 0 6px}
 .gd-steps{list-style:none;margin:0;padding:0;counter-reset:gd}.gd-steps li{counter-increment:gd;display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;font-size:14px;line-height:1.5}
@@ -951,6 +963,19 @@ function banner(){
   return storageOk?'':'<div class="banner">Votre navigateur ne garde pas les données ici. Allez dans Plus, puis Réglages, et copiez vos données pour ne rien perdre.</div>';
 }
 function qadaLeft(){var made=Object.keys(S.days).filter(function(x){return S.days[x].fast==='qada'}).length;return Math.max(0,missedDays().length+S.qadaTotal-made)}
+function bsmCard(){
+  if(V.date!==todayKey())return '';
+  return '<section class="bsm" aria-label="Bismillah et hadith">'+
+    '<p class="bsm-ar" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>'+
+    '<p class="bsm-ph">Bismi-llāhi r-raḥmāni r-raḥīm</p>'+
+    '<p class="bsm-fr">Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux</p>'+
+    '<div class="bsm-orn" aria-hidden="true"><i></i><b>✦ ✦ ✦</b><i></i></div>'+
+    '<p class="bsm-k">Hadith</p><h2 class="bsm-t">Une aumône qui ne s’arrête jamais</h2>'+
+    '<p class="bsm-by">Le Prophète ﷺ a dit :</p>'+
+    '<p class="bsm-hd" lang="ar">إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو لَهُ</p>'+
+    '<p class="bsm-q">« Quand l’être humain meurt, ses œuvres s’arrêtent, sauf trois : <b>une aumône continue</b>, <b>une science utile</b>, ou <b>un enfant vertueux qui invoque pour lui</b>. »</p>'+
+    '<p class="bsm-src">Rapporté par Muslim (n° 1631)</p></section>';
+}
 function repCard(){
   if(V.date!==todayKey())return '';
   var t=todayKey(),h=hijri(t),i,hh,wd=null,wl='',ws='',rn='',rl='',rs='',nm,q=qadaLeft();
@@ -1130,7 +1155,7 @@ function homeNotesCard(){
 }
 function viewToday(){
   var d=view(V.date),s=score(V.date),dc=duaCount(V.date),h='';
-  h+=banner()+repCard()+header()+progressCard()+dhBtn()+welcomeCard()+remindCard();
+  h+=banner()+bsmCard()+repCard()+header()+progressCard()+dhBtn()+welcomeCard()+remindCard();
   h+='<section class="card score"><div class="ring-wrap">'+ring(s.pct)+'<div class="ring-num" id="scoreNum">'+s.done+'/'+s.total+'</div></div><div><div class="score-title">Ma journée</div><div class="muted" id="scoreMsg">'+scoreText(s.pct)+'</div></div></section>';
   h+=whiteDaysCard();
   h+=ptCard();
