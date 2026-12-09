@@ -1930,8 +1930,21 @@ function learnRow(sn,f,t,title,sub){
   var mm=memHas(sn,f,t);if(mm)sub+=' · ✓ Appris par cœur';
   return '<button class="card" style="width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;padding:12px 16px'+(mm?';border:2px solid var(--gold)':'')+'" data-a="learn-open" data-s="'+sn+'" data-f="'+f+'" data-t="'+t+'"><span><b style="font-family:var(--serif);font-size:17px">'+esc(title)+'</b><br><span class="muted" style="font-size:14px">'+esc(sub)+'</span></span><span aria-hidden="true" style="font-size:20px">›</span></button>';
 }
+function memCard(){
+  var mem=(S.quran&&S.quran.mem)||{},ks=Object.keys(mem).filter(function(k){return mem[k]}),L=[];
+  ks.forEach(function(k){var m=/^(\d+):(\d+)-(\d+)$/.exec(k);if(!m)return;var n=+m[1],f=+m[2],t=+m[3],sr=SURAHS[n-1];if(!sr)return;var tot=sr[4],ttl='';
+    PROT.forEach(function(x){if(x[0]===n&&x[1]===f&&(x[2]||tot)===t)ttl=x[3]});
+    if(!ttl)ttl=(f===1&&t===tot)?n+'. '+sr[1]:sr[1]+' · '+(t>f?'versets '+f+' à '+t:'verset '+f);
+    L.push({n:n,f:f,t:t,ttl:ttl})});
+  L.sort(function(a,b){return a.n-b.n||a.f-b.f});
+  var h='<section class="card" style="border:2px solid var(--gold)"><p style="margin:0 0 8px"><b style="font-family:var(--serif);font-size:18px">🌟 Appris par cœur</b>'+(L.length?' <span class="muted">· '+L.length+'</span>':'')+'</p>';
+  if(!L.length)return h+'<p class="muted" style="margin:0">Rien pour l’instant. Quand vous connaissez un passage par cœur, touchez 🌟 Je le connais par cœur : il apparaîtra ici.</p></section>';
+  h+=L.map(function(x){return '<button class="qrr" style="width:100%;text-align:left" data-a="learn-open" data-s="'+x.n+'" data-f="'+x.f+'" data-t="'+x.t+'"><span class="qrt">✓ '+esc(x.ttl)+'</span></button>'}).join('');
+  return h+'</section>';
+}
 function viewLearn(){
   var h=banner()+plain('Apprendre le Coran','Écouter, répéter et retenir, un passage après l’autre.');
+  h+=memCard();
   h+='<section class="card"><p style="margin:0 0 8px"><b>Comment ça marche</b></p><p style="margin:0 0 6px">1. Choisissez une sourate ci-dessous.</p><p style="margin:0 0 6px">2. Choisissez les versets, le nombre de répétitions (1, 2, 3, 5 fois ou en boucle), la vitesse et le récitant.</p><p style="margin:0">3. Touchez ▶ Commencer : le récitant redit les versets autant de fois que vous voulez.</p></section>';
   h+='<h2 style="margin:16px 4px 8px">Sourates de protection</h2>';
   PROT.forEach(function(x){var tot=SURAHS[x[0]-1][4],b=x[2]||tot;h+=learnRow(x[0],x[1],b,x[3],x[4].indexOf(':')>=0?x[4]:'Verset'+(b>x[1]?'s ':' ')+x[1]+(b>x[1]?' à '+b:'')+' · '+tot+' versets')});
