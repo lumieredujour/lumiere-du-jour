@@ -2148,7 +2148,7 @@ function viewPray(){
   var fin=done&&V.pchain&&i===n-1;
   if(!V.pchain){var acx=!!prGet()['a'+k+'_'+i];h+='<button class="btn ghost" style="width:100%;margin:0 0 8px'+(acx?';color:#2f7a4d;border-color:#5aaa78':'')+'" data-a="pr-acq" data-j="'+i+'">✓ '+(acx?'Phrase acquise':'Je connais cette phrase')+'</button>'}
   h+='<button class="btn" style="width:100%;margin:0 0 8px" data-a="'+(fin?'pr-mem':(done?'pr-next':'pr-rep'))+'">'+(fin?'🌟 Bravo ! Je le connais par cœur':(done?(i<n-1?'Phrase suivante ›':'✓ Terminé : tout réciter d’un trait'):'🔁 Je l’ai répétée ('+c+' sur '+tg+')'))+'</button>';
-  h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" style="flex:1;min-width:120px" data-a="pr-prev"'+(i===0?' disabled':'')+'>‹ Précédente</button><button class="btn ghost" style="flex:1;min-width:120px" data-a="pr-hide">'+(V.phd?'Montrer le texte':'Cacher le texte')+'</button>'+(i>0?'<button class="btn ghost" style="flex:1;min-width:120px" data-a="pr-chain">'+(V.pchain?'Une seule phrase':'1 à '+(i+1)+' ensemble')+'</button>':'')+'</div></section>';
+  h+='<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" style="flex:1;min-width:120px" data-a="pr-prev"'+(i===0?' disabled':'')+'>‹ Précédente</button><button class="btn ghost" style="flex:1;min-width:120px" data-a="pr-skip"'+(i>=n-1?' disabled':'')+'>Suivante ›</button><button class="btn ghost" style="flex:1;min-width:120px" data-a="pr-hide">'+(V.phd?'Montrer le texte':'Cacher le texte')+'</button>'+(i>0?'<button class="btn ghost" style="flex:1;min-width:120px" data-a="pr-chain">'+(V.pchain?'Une seule phrase':'1 à '+(i+1)+' ensemble')+'</button>':'')+'</div></section>';
   h+='<section class="card" style="text-align:center"><button class="btn'+(prMem(k)?'':' ghost')+'" style="width:100%" data-a="pr-mem">'+(prMem(k)?'🌟 Je le connais par cœur · toucher pour retirer':'🌟 Je le connais par cœur')+'</button></section>';
   h+='<p class="muted" style="font-size:13px;margin:10px 4px">Pour bien prononcer, écoutez la récitation, puis répétez après elle. Rien ne remplace un professeur.</p>';
   return h;
@@ -4034,6 +4034,7 @@ app.addEventListener('click',function(e){
   else if(a==='pr-t'){V.pt=Number(t.dataset.v);V.pc=0;render()}
   else if(a==='pr-rep'){V.pc=(V.pc||0)+1;render()}
   else if(a==='pr-next'){var pn=PRAY[V.pray].ph.length;if((V.pi||0)<pn-1){V.pi=(V.pi||0)+1;V.pc=0;V.pshow=false;render()}else{V.pi=0;V.pc=0;V.pchain=true;V.pi=pn-1;V.pc=0;render()}}
+  else if(a==='pr-skip'){var pn2=PRAY[V.pray].ph.length;V.pi=Math.min(pn2-1,(V.pi||0)+1);V.pc=0;V.pshow=false;render()}
   else if(a==='pr-prev'){V.pi=Math.max(0,(V.pi||0)-1);V.pc=0;V.pshow=false;render()}
   else if(a==='pr-hide'){V.phd=!V.phd;V.pshow=false;render()}
   else if(a==='pr-reveal'){V.pshow=true;render()}
