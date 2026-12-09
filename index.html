@@ -301,6 +301,7 @@ textarea.field{min-height:88px;resize:vertical}
 .gd-seq{color:var(--ink);font-weight:600}
 .gd-rn{grid-column:2;grid-row:1/3;text-align:center;min-width:54px;border-radius:12px;background:var(--soft);padding:8px 6px}
 .gd-rn b{display:block;font-size:20px;line-height:1}.gd-rn span{font-size:11px;color:var(--muted)}
+.mtx{color:#b3261e;text-decoration:line-through;font-weight:600}.mtm{color:#1c6b3a;font-weight:700;text-decoration:underline}
 .bsm{position:relative;margin:0 0 16px;padding:26px 20px 20px;border-radius:24px;text-align:center;background:radial-gradient(120% 70% at 50% 0%,var(--surface) 0%,var(--surface) 35%,var(--soft) 100%);border:1px solid var(--gold);box-shadow:0 14px 34px rgba(120,90,20,.12)}
 .bsm:before{content:"";position:absolute;inset:6px;border-radius:19px;border:1px solid var(--line);pointer-events:none}
 .bsm-ar{font-family:"Amiri","Noto Naskh Arabic",serif;direction:rtl;font-size:clamp(30px,9.2vw,40px);line-height:1.8;color:var(--accent);margin:0;font-weight:700;white-space:nowrap}
@@ -2334,8 +2335,119 @@ function lGameHtml(){
   h+='<button class="btn ghost" style="width:100%;margin-top:8px" data-a="lg-quit">Arrêter</button></section>';
   return h;
 }
+
+var MTX=[
+['a1',1,'هَٰذَا بَيْتِي','haadhaa baytii','Voici ma maison.',[]],
+['a2',1,'هَٰذَا كِتَابِي','haadhaa kitaabii','Voici mon livre.',[]],
+['a3',1,'هَٰذَا قَلَمِي','haadhaa qalamii','Voici mon stylo.',[]],
+['a4',1,'هَٰذِهِ مَدْرَسَتِي','haadhihi madrasatii','Voici mon école.',[]],
+['a5',1,'أَنَا فِي الْبَيْتِ','ʾanaa fii l-bayti','Je suis dans la maison.',[]],
+['a6',1,'أُحِبُّ اللَّهَ','ʾuḥibbu-llaaha','J’aime Allah.',[]],
+['a7',1,'الشَّمْسُ فِي السَّمَاءِ','ash-shamsu fii s-samaaʾi','Le soleil est dans le ciel.',[]],
+['a8',1,'أُمِّي فِي الْمَطْبَخِ','ʾummii fii l-maṭbakhi','Ma mère est dans la cuisine.',[]],
+['b1',2,'بِسْمِ اللَّهِ','bismi-llaah','Au nom d’Allah.',['bismi-llaahi']],
+['b2',2,'الْحَمْدُ لِلَّهِ','al-ḥamdu li-llaah','Louange à Allah.',['al-ḥamdu li-llaahi']],
+['b3',2,'سُبْحَانَ اللَّهِ','subḥaana-llaah','Gloire à Allah.',['subḥaana-llaahi']],
+['b4',2,'اللَّهُ أَكْبَرُ','allaahu ʾakbar','Allah est le plus grand.',['allaahu ʾakbaru']],
+['b5',2,'لَا إِلَٰهَ إِلَّا اللَّهُ','laa ʾilaaha ʾillaa-llaah','Il n’y a de divinité qu’Allah.',['laa ʾilaaha ʾillaa-llaahu']],
+['b6',2,'أَسْتَغْفِرُ اللَّهَ','ʾastaghfiru-llaah','Je demande pardon à Allah.',['ʾastaghfiru-llaaha']],
+['b7',2,'إِنْ شَاءَ اللَّهُ','ʾin shaaʾa-llaah','Si Allah le veut.',['ʾin shaaʾa-llaahu']],
+['b8',2,'السَّلَامُ عَلَيْكُمْ','as-salaamu ʿalaykum','Que la paix soit sur vous.',[]],
+['b9',2,'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ','laa ḥawla wa laa quwwata ʾillaa bi-llaah','Il n’y a de force ni de puissance qu’avec Allah.',['laa ḥawla wa laa quwwata ʾillaa bi-llaahi']],
+['b10',2,'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ','ḥasbunaa-llaahu wa niʿma l-wakiil','Allah nous suffit, et quel excellent garant.',['ḥasbunaa-llaahu wa niʿma l-wakiilu']],
+['c1',3,'قُلْ هُوَ اللَّهُ أَحَدٌ','qul huwa-llaahu ʾaḥad','Dis : « Il est Allah, Unique. » (sourate Al-Ikhlas, verset 1)',['qul huwa-llaahu ʾaḥadun']],
+['c2',3,'اللَّهُ الصَّمَدُ','allaahu ṣ-ṣamad','Allah, le Maître absolu, celui vers qui tous se tournent. (Al-Ikhlas, verset 2)',['allaahu ṣ-ṣamadu']],
+['c3',3,'لَمْ يَلِدْ وَلَمْ يُولَدْ','lam yalid wa lam yuulad','Il n’a pas engendré et n’a pas été engendré. (Al-Ikhlas, verset 3)',[]],
+['c4',3,'إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ','ʾinnaa ʾaʿṭaynaaka l-kawthar','Nous t’avons certes donné l’abondance. (sourate Al-Kawthar, verset 1)',[]],
+['c5',3,'فَصَلِّ لِرَبِّكَ وَانْحَرْ','fa-ṣalli li-rabbika wa-nḥar','Accomplis donc la prière pour ton Seigneur, et sacrifie. (Al-Kawthar, verset 2)',[]],
+['c6',3,'إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ','ʾinna shaaniʾaka huwa l-ʾabtar','C’est celui qui te hait qui sera sans postérité. (Al-Kawthar, verset 3)',[]],
+['c7',3,'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ','bismi-llaahi r-raḥmaani r-raḥiim','Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux. (Al-Fatiha, verset 1)',['bismi-llaahi ar-raḥmaani ar-raḥiim']],
+['c8',3,'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ','al-ḥamdu li-llaahi rabbi l-ʿaalamiin','Louange à Allah, Seigneur des mondes. (Al-Fatiha, verset 2)',[]],
+['c9',3,'مَالِكِ يَوْمِ الدِّينِ','maaliki yawmi d-diin','Maître du jour de la rétribution. (Al-Fatiha, verset 4)',[]],
+['c10',3,'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ','ʾiyyaaka naʿbudu wa ʾiyyaaka nastaʿiin','C’est Toi que nous adorons, et c’est Toi dont nous implorons l’aide. (Al-Fatiha, verset 5)',[]],
+['c11',3,'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ','ihdinaa ṣ-ṣiraaṭa l-mustaqiim','Guide-nous dans le droit chemin. (Al-Fatiha, verset 6)',[]]
+];
+var MTN=['','Phrases simples','Invocations','Petits versets'];
+function mtLoad(){var d={};try{d=JSON.parse(localStorage.getItem('ldj_mt')||'{}')||{}}catch(e){}return d.p?d:{p:{}}}
+function mtSave(d){try{localStorage.setItem('ldj_mt',JSON.stringify(d))}catch(e){}}
+function mtPassed(id){return !!mtLoad().p[id]}
+function mtUnlocked(k){var j;for(j=0;j<k;j++){if(!mtPassed(MTX[j][0]))return false}return true}
+function mtNorm(x){
+  x=String(x||'').toLowerCase().replace(/[’'`ʼʾʿ]/g,'').replace(/ḥ/g,'h').replace(/ṣ/g,'s').replace(/ḍ/g,'d').replace(/ṭ/g,'t').replace(/ẓ/g,'z').replace(/[āâ]/g,'aa').replace(/[īî]/g,'ii').replace(/[ūû]/g,'uu').replace(/dj/g,'j').replace(/ou/g,'u');
+  return x.replace(/[^a-z]/g,'');
+}
+function mtStrip(x){return (/[aiu]$/.test(x)&&!/(aa|ii|uu)$/.test(x))?x.slice(0,-1):x}
+function mtForms(t){return [t[3]].concat(t[5]||[])}
+function mtOk(t,typed){var u=mtStrip(mtNorm(typed));if(!u)return false;return mtForms(t).some(function(f){return mtStrip(mtNorm(f))===u})}
+function mtLev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++){d[i]=[i]}for(j=1;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function mtBest(t,typed){var u=mtStrip(mtNorm(typed)),best=null,bd=1e9;mtForms(t).forEach(function(f){var c=mtStrip(mtNorm(f)),dd=mtLev(c,u);if(dd<bd){bd=dd;best=f}});return best}
+function mtDiff(t,typed){
+  var f=mtBest(t,typed),c=mtStrip(mtNorm(f)),u=mtStrip(mtNorm(typed)),m=c.length,n=u.length,L=[],i,j,ops=[];
+  for(i=0;i<=m;i++){L[i]=[];for(j=0;j<=n;j++)L[i][j]=0}
+  for(i=m-1;i>=0;i--)for(j=n-1;j>=0;j--)L[i][j]=c[i]===u[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  i=0;j=0;
+  while(i<m&&j<n){if(c[i]===u[j]){ops.push(['=',c[i],i]);i++;j++}else if(L[i+1][j]>=L[i][j+1]){ops.push(['+',c[i],i]);i++}else{ops.push(['-',u[j],-1]);j++}}
+  while(i<m){ops.push(['+',c[i],i]);i++}
+  while(j<n){ops.push(['-',u[j],-1]);j++}
+  var starts={},acc=0;f.split(/[\s-]+/).forEach(function(w){var wn=mtNorm(w);if(wn){starts[acc]=1;acc+=wn.length}});
+  var h='',any=false;
+  ops.forEach(function(o){
+    if(o[0]!=='-'&&starts[o[2]]&&h)h+=' ';
+    if(o[0]==='=')h+=esc(o[1]);else if(o[0]==='+'){h+='<span class="mtm">'+esc(o[1])+'</span>';any=true}else{h+='<span class="mtx">'+esc(o[1])+'</span>';any=true}
+  });
+  var tips=[],cl=(c.match(/aa|ii|uu/g)||[]).length,ul=(u.match(/aa|ii|uu/g)||[]).length;
+  var cd=(c.match(/([bcdfgjklmnpqrstvwxyz])\1/g)||[]).length,ud=(u.match(/([bcdfgjklmnpqrstvwxyz])\1/g)||[]).length;
+  if(ul<cl)tips.push('<b>Voyelles longues.</b> Quand la voyelle est longue, on l’écrit deux fois : <b>aa</b>, <b>ii</b>, <b>uu</b>. Il en manque ici.');
+  else if(ul>cl)tips.push('<b>Voyelles longues.</b> Vous en avez écrit trop : une de ces voyelles est courte, on l’écrit une seule fois.');
+  if(ud<cd)tips.push('<b>Lettres doublées.</b> Quand il y a une shadda (ّ), la lettre est dite deux fois : on l’écrit deux fois. Devant une lettre solaire, le « l » de « al » se fond dans la lettre suivante, qu’on double aussi (ash-shams, ar-raḥmaan).');
+  else if(ud>cd)tips.push('<b>Lettres doublées.</b> Vous avez doublé une lettre qui n’a pas de shadda.');
+  if(!tips.length)tips.push('Comparez lettre par lettre : il y a une petite différence dans une lettre.');
+  var far=mtLev(c,u)>c.length*0.6;
+  if(far){h='';tips=['Cette réponse est assez éloignée du texte. Relisez les lettres une à une, puis comparez avec la bonne phonétique ci-dessus.'].concat(tips.filter(function(x){return x.indexOf('Comparez')<0}))}
+  return {html:h,tips:tips,any:any,ref:f};
+}
+function mtView(){
+  var M=V.mt,h='',d=mtLoad(),np=MTX.filter(function(t){return d.p[t[0]]}).length;
+  if(M.list){
+    h+='<button class="btn ghost" style="width:100%;margin:0 0 10px" data-a="mt-quit">← Retour aux jeux</button>';
+    h+='<section class="card" style="margin:0 0 10px"><b style="font-family:var(--serif);font-size:19px">Mini-textes : lis et écris</b><p class="muted" style="margin:6px 0 0;font-size:14px">Lisez le texte arabe, puis écrivez-le en phonétique. Vous avez 2 essais. Il faut réussir un texte pour débloquer le suivant. <b>'+np+' sur '+MTX.length+'</b> réussis.</p></section>';
+    [1,2,3].forEach(function(lv){
+      h+='<h2 style="margin:16px 4px 8px">'+MTN[lv]+'</h2>';
+      MTX.forEach(function(t,k){
+        if(t[1]!==lv)return;
+        var ok=!!d.p[t[0]],un=mtUnlocked(k);
+        h+='<button class="row" style="width:100%;text-align:left;margin:0 0 8px;min-height:58px'+(un?'':';opacity:.55')+'" data-a="mt-text" data-k="'+k+'"'+(un?'':' aria-disabled="true"')+'><span style="flex:none;width:28px;font-size:18px">'+(ok?'✅':(un?'▶':'🔒'))+'</span><span class="lar" lang="ar" style="flex:1;font-size:24px;line-height:1.7;text-align:right">'+(un?t[2]:'· · ·')+'</span></button>';
+      });
+    });
+    return h;
+  }
+  var t=MTX[M.i],last=M.i>=MTX.length-1;
+  h+='<button class="btn ghost" style="width:100%;margin:0 0 10px" data-a="mt-list">← Tous les textes</button>';
+  h+='<section class="card" style="text-align:center"><p class="muted" style="margin:0 0 6px;font-size:13px">'+MTN[t[1]]+' · texte '+(M.i+1)+' sur '+MTX.length+'</p>';
+  h+='<div class="lar" lang="ar" style="font-size:clamp(30px,9.4vw,40px);line-height:2;text-align:center;direction:rtl;margin:6px 0 10px;color:var(--accent)">'+t[2]+'</div>';
+  if(M.res==='ok'){
+    h+='<p style="margin:6px 0;font-size:20px;font-family:var(--serif)"><b>Bravo ! ✅</b></p><p style="margin:0 0 4px;font-style:italic;color:var(--gold-ink);font-size:19px;font-family:var(--serif)">'+esc(t[3])+'</p><p class="muted" style="margin:0 0 12px">'+esc(t[4])+'</p>';
+    h+=last?'<button class="btn" style="width:100%" data-a="mt-list">Voir tous les textes</button>':'<button class="btn" style="width:100%" data-a="mt-next">Texte suivant →</button>';
+  }else if(M.res==='fail'){
+    var df=M.df;
+    h+='<p style="margin:6px 0 8px;font-family:var(--serif);font-size:19px"><b>Voici la correction</b></p>';
+    if(df.html)h+='<div style="text-align:left;background:var(--soft);border-radius:14px;padding:12px 14px;margin:0 0 10px"><div class="muted" style="font-size:13px;margin:0 0 2px">Votre réponse, corrigée</div><div style="font-size:21px;line-height:1.6;word-break:break-word">'+df.html+'</div><div class="muted" style="font-size:12.5px;margin-top:4px"><span class="mtm">vert souligné</span> : ce qui manquait · <span class="mtx">rouge barré</span> : en trop</div></div>';
+    h+='<div style="text-align:left;margin:0 0 10px"><div class="muted" style="font-size:13px">La bonne phonétique</div><div style="font-size:21px;font-style:italic;color:var(--gold-ink);font-family:var(--serif)">'+esc(t[3])+'</div><div class="muted" style="margin-top:2px">'+esc(t[4])+'</div></div>';
+    h+='<div style="text-align:left;font-size:15px;line-height:1.55;margin:0 0 12px">'+df.tips.map(function(x){return '<p style="margin:0 0 6px">'+x+'</p>'}).join('')+'</div>';
+    h+='<button class="btn" style="width:100%" data-a="mt-retry">Réessayer ce texte</button>';
+  }else{
+    h+='<p class="muted" style="margin:0 0 6px;font-size:14px">Écrivez-le en phonétique ci-dessous.</p>';
+    if(M.tries>0)h+='<p style="margin:0 0 8px;color:#a33"><b>Pas tout à fait.</b> Relisez bien : il vous reste 1 essai.</p>';
+    h+='<input id="mt-in" type="text" value="'+esc(M.val||'')+'" placeholder="Votre phonétique ici" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="width:100%;box-sizing:border-box;min-height:54px;padding:0 14px;border:1px solid var(--line);border-radius:14px;font-size:18px;background:var(--surface);color:var(--ink);text-align:center">';
+    h+='<button class="btn" style="width:100%;margin-top:10px" data-a="mt-check">Vérifier</button>';
+    h+='<p class="muted" style="margin:8px 0 0;font-size:13px">Essai '+(M.tries+1)+' sur 2</p>';
+  }
+  h+='</section>';
+  if(M.res!=='ok'&&M.res!=='fail')h+='<details class="card" style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">Petits rappels pour écrire</summary><div style="font-size:14.5px;line-height:1.6;margin-top:8px"><p style="margin:0 0 6px"><b>Voyelle longue</b> = lettre doublée : <b>aa</b>, <b>ii</b>, <b>uu</b>.</p><p style="margin:0 0 6px"><b>Shadda</b> (ّ) = la lettre est doublée : ummii, rabbi.</p><p style="margin:0 0 6px"><b>« al » devant une lettre solaire</b> : le l disparaît et la lettre est doublée (ash-shams, as-salaam).</p><p style="margin:0 0 6px"><b>Quelques a longs ne s’écrivent pas en arabe mais se disent</b> : Allah (allaah), haadhaa, ʾilaaha. On écrit quand même <b>aa</b>.</p><p style="margin:0">Pas besoin des accents : vous pouvez écrire h pour ḥ, s pour ṣ, t pour ṭ, et « j » ou « dj ». Les signes ʾ et ʿ sont facultatifs.</p></div></details>';
+  return h;
+}
 function lgMenuHtml(){
-  var h='<p class="muted" style="margin:0 4px 10px">Chaque jeu a 3 niveaux, de plus en plus difficiles. Chaque test a 15 questions. Réussissez-en 12 pour débloquer le niveau suivant. Une question ratée revient plus tard, jusqu’à ce que vous la réussissiez. Votre score est gardé : vous voyez si vous progressez.</p>'+(V.lmsg?'<p style="margin:0 4px 10px;color:#a33">'+esc(V.lmsg)+'</p>':'');
+  var mtn=MTX.filter(function(t){return mtPassed(t[0])}).length,h='<section class="card" style="margin:0 0 12px;border:2px solid var(--gold)"><b style="font-family:var(--serif);font-size:19px">Mini-textes : lis et écris</b><br><span class="muted" style="font-size:14px">Lisez un petit texte arabe, puis écrivez-le en phonétique. 2 essais, et une correction détaillée.</span><div style="margin-top:10px"><button class="btn" style="width:100%" data-a="mt-open">Jouer · '+mtn+' sur '+MTX.length+' réussis</button></div></section><p class="muted" style="margin:0 4px 10px">Chaque jeu a 3 niveaux, de plus en plus difficiles. Chaque test a 15 questions. Réussissez-en 12 pour débloquer le niveau suivant. Une question ratée revient plus tard, jusqu’à ce que vous la réussissiez. Votre score est gardé : vous voyez si vous progressez.</p>'+(V.lmsg?'<p style="margin:0 4px 10px;color:#a33">'+esc(V.lmsg)+'</p>':'');
   [['g5','Lis et trouve','Le mot est écrit en phonétique : retrouvez-le écrit en arabe.'],['g1','Quelle est cette lettre ?','On vous montre une lettre. Trouvez son nom.'],['g2','Trouve la lettre','On vous donne un nom. Touchez la bonne lettre.'],['g9','Solaire ou lunaire ?','Le lam de « al » se dit-il ou disparaît-il ?'],['g8','Les visages de l’alif','Reconnaissez l’alif en rouge.'],['g6','Quel mot contient la lettre ?','Trouvez le mot qui contient la lettre.'],['g3','Court ou long ?','Lisez la syllabe : a, i, u, aa, ii, uu.'],['g7','Repère les voyelles longues','Comptez les voyelles longues dans un mot.'],['g4','Quel mot ?','Lisez le mot arabe et trouvez son sens.']].forEach(function(x){
     h+='<section class="card" style="margin:0 0 10px"><b style="font-family:var(--serif);font-size:18px">'+x[1]+'</b><br><span class="muted" style="font-size:14px">'+x[2]+'</span><div class="lvls">'+[1,2,3].map(function(lv){var un=lUnlocked(x[0],lv),r=lRec(x[0],lv);return '<button class="lvb'+(un?'':' lk')+'" data-a="lg-start" data-g="'+x[0]+'" data-l="'+lv+'" '+(un?'':'aria-disabled="true"')+'><b>Niveau '+lv+'</b><small>'+(un?(r?'Meilleur : '+r.b+'/15':'Pas encore joué'):'🔒 verrouillé')+'</small></button>'}).join('')+'</div></section>';
   });
@@ -2473,7 +2585,8 @@ function viewLetters(){
     h+='</table></section><h2 style="margin:16px 4px 8px">Lire des mots, syllabe par syllabe</h2><p class="muted" style="margin:0 4px 8px;font-size:14px">Chaque mot est découpé en bas : lisez les syllabes l’une après l’autre. Les voyelles longues sont en rouge, les courtes en bleu. Touchez les flèches pour changer de mot.</p>'+lWordView();
     h+='<p class="muted" style="font-size:13px;margin:14px 4px">Pour entendre la bonne prononciation, écoutez un professeur ou un récitant. Rien ne remplace l’écoute.</p>';
   }else{
-    if(V.lg)h+=lGameHtml();
+    if(V.mt)h+=mtView();
+    else if(V.lg)h+=lGameHtml();
     else h+=lgMenuHtml();
   }
   h+='<p class="muted" style="font-size:13px;margin:14px 4px">Ces leçons suivent l’ordre classique : lettres, formes, voyelles courtes, voyelles longues, puis lecture. Elles sont écrites pour cette application.</p>';
@@ -3633,7 +3746,7 @@ document.getElementById('mdrawer').addEventListener('click',function(e){
     closeDrawer();doLogout('Déconnexion faite. Vos données restent sur ce téléphone.');
   }
 });
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();if(e.key==='Enter'&&e.target&&(e.target.id==='lk-in'||e.target.id==='cy-in')){var g=document.querySelector('[data-a="'+(e.target.id==='cy-in'?'cy-go':'lk-go')+'"]');if(g)g.click()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();if(e.key==='Enter'&&e.target&&(e.target.id==='lk-in'||e.target.id==='cy-in')){var g=document.querySelector('[data-a="'+(e.target.id==='cy-in'?'cy-go':'lk-go')+'"]');if(g)g.click()}if(e.key==='Enter'&&e.target&&e.target.id==='mt-in'){var g2=document.querySelector('[data-a="mt-check"]');if(g2)g2.click()}});
 document.addEventListener('visibilitychange',function(){if(document.hidden)V.moiOK=false});
 
 document.querySelector('.tabbar').addEventListener('click',function(e){
@@ -3887,7 +4000,17 @@ app.addEventListener('click',function(e){
   else if(a==='ls-prev'){V.ls=((V.ls||0)-1+LSL.length)%LSL.length;render()}
   else if(a==='lw-next'){V.lw=((V.lw||0)+1)%LWORDS.length;render()}
   else if(a==='lw-prev'){V.lw=((V.lw||0)-1+LWORDS.length)%LWORDS.length;render()}
-  else if(a==='lsub'){V.lsub=t.dataset.v;V.lg=null;render();window.scrollTo(0,0)}
+  else if(a==='lsub'){V.lsub=t.dataset.v;V.lg=null;V.mt=null;render();window.scrollTo(0,0)}
+  else if(a==='mt-open'){V.mt={list:true};render();window.scrollTo(0,0)}
+  else if(a==='mt-quit'){V.mt=null;render();window.scrollTo(0,0)}
+  else if(a==='mt-list'){V.mt={list:true};render();window.scrollTo(0,0)}
+  else if(a==='mt-text'){var mk=Number(t.dataset.k);if(mtUnlocked(mk)){V.mt={i:mk,tries:0,val:'',res:''};render();window.scrollTo(0,0)}}
+  else if(a==='mt-next'){if(V.mt&&V.mt.i<MTX.length-1){V.mt={i:V.mt.i+1,tries:0,val:'',res:''};render();window.scrollTo(0,0)}}
+  else if(a==='mt-retry'){if(V.mt){V.mt={i:V.mt.i,tries:0,val:'',res:''};render();window.scrollTo(0,0)}}
+  else if(a==='mt-check'){var M=V.mt,mi=document.getElementById('mt-in');if(M&&mi){var tx=MTX[M.i],ty=mi.value;if(!mtNorm(ty)){mi.focus();return}
+    if(mtOk(tx,ty)){var dd=mtLoad();dd.p[tx[0]]=1;mtSave(dd);M.res='ok';render();window.scrollTo(0,0);celebrate('Félicitations !','Vous avez réussi ce texte.')}
+    else if(M.tries>=1){M.res='fail';M.typed=ty;M.df=mtDiff(tx,ty);render();window.scrollTo(0,0)}
+    else{M.tries=1;M.val=ty;render();var m2=document.getElementById('mt-in');if(m2)m2.focus()}}}
   else if(a==='lg-start'){lgStart(t.dataset.g,Number(t.dataset.l)||1)}
   else if(a==='lg-play'){var pq2=V.lg&&V.lg.qs&&V.lg.qs[V.lg.i];if(pq2&&pq2.play)wTap(pq2.play.n,pq2.play.v,pq2.play.w)}
   else if(a==='lg-pick'){var G=V.lg;if(G&&G.a<0){G.a=Number(t.dataset.v);var qq=G.qs[G.i];if(G.a===qq.c){if(!qq.retry)G.sc++}else{if(!qq.retry&&qq.tag)G.miss.push('<span class="lmi">'+qq.tag+'</span>');var ix=lShuf(qq.o.map(function(x,k){return k})),cp={},kk;for(kk in qq)cp[kk]=qq[kk];cp.o=ix.map(function(k){return qq.o[k]});cp.c=ix.indexOf(qq.c);cp.retry=true;G.qs.splice(Math.min(G.qs.length,G.i+1+4),0,cp)}render()}}
