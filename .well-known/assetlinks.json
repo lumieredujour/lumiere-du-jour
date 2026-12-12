@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.laqueteduncoeur.lumieredujour",
+    "sha256_cert_fingerprints": ["EA:60:84:4B:AD:3A:AD:43:90:56:84:44:0A:2D:77:99:CC:88:DB:80:30:A5:99:B6:71:92:D5:10:DD:28:AA:79"]
+  }
+}]
