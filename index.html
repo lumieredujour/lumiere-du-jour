@@ -1666,7 +1666,7 @@ function viewReader(){
 function qVnEditor(i,v){return '<div class="qvn"><textarea dir="auto" class="field" data-f="qvn" data-v="'+i+'" maxlength="1000000" placeholder="Ma note sur ce verset…" aria-label="Ma note sur le verset '+i+'">'+esc(v||'')+'</textarea></div>'}
 function qGrow(el){el.style.height='auto';el.style.height=Math.max(76,el.scrollHeight+2)+'px'}
 function qAfterRender(){qAudioGuard();
-  if((V.tab==='quran'&&V.qsub==='read'&&V.qlo)||(V.tab==='quran'&&V.qsub==='prot'))qLoadRecs(qFillRecs);
+  if((V.tab==='quran'&&V.qsub==='read')||(V.tab==='quran'&&V.qsub==='prot'))qLoadRecs(qFillRecs);
   if(V.tab==='quran'&&V.qsub==='read')Array.prototype.forEach.call(document.querySelectorAll('.qvn textarea'),qGrow);
   if(!(V.tab==='quran'&&V.qsub==='read'&&V.rsPos&&QV))return;
   V.rsPos=false;V.qlock=true;if(V.qpanOpen){V.qpanOpen=false;var pn0=document.getElementById('q-panel');if(pn0)pn0.hidden=false}
@@ -1713,7 +1713,7 @@ function qRecOpts(){
   if(!QRECS)return '<option value="'+cur+'" selected>'+esc(cur===7?'Mishari Rashid al-Afasy':'Récitant choisi')+'</option>';
   return QRECS.map(function(r){return '<option value="'+r.id+'"'+(r.id===cur?' selected':'')+'>'+esc(qRecLabel(r))+'</option>'}).join('');
 }
-function qFillRecs(){var e2=document.getElementById('ql-rec');if(e2&&QRECS)e2.innerHTML=qRecOpts();var el=document.getElementById('q-rec');if(el&&QRECS){el.innerHTML=qRecOpts();var l=document.getElementById('q-recl');if(l)l.textContent='Récitant : '+QRECS.length+' voix proposées (écoute avec le bouton ▶ en haut)'}}
+function qFillRecs(){var nr=document.getElementById('q-nrec');if(nr&&QRECS)nr.textContent='Au choix : '+QRECS.length+' récitants.';var e2=document.getElementById('ql-rec');if(e2&&QRECS)e2.innerHTML=qRecOpts();var el=document.getElementById('q-rec');if(el&&QRECS){el.innerHTML=qRecOpts();var l=document.getElementById('q-recl');if(l)l.textContent='Récitant : '+QRECS.length+' voix proposées (écoute avec le bouton ▶ en haut)'}}
 function qLoadRecs(cb){
   if(QRECS){cb();return}
   if(QRLOAD)return;QRLOAD=true;
@@ -2036,7 +2036,7 @@ function viewProt(){
   h+='<p class="qcr">Texte arabe : Tanzil Project (tanzil.net), version Uthmani, licence Creative Commons BY 3.0, reproduit sans modification. Traduction française : Muhammad Hamidullah. Phonétique : Tanzil Project (tanzil.net/trans), usage non commercial, mots reproduits sans modification.</p>';
   return h;
 }
-function learnCta(){return '<button class="card" style="width:100%;text-align:left;display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:14px 16px;border:2px solid var(--gold)" data-a="nav" data-t="quran" data-s="learn"><span aria-hidden="true" style="font-size:30px">🎓</span><span><b style="font-family:var(--serif);font-size:18px">Apprendre le Coran</b><br><span class="muted" style="font-size:14px">Écouter, répéter et retenir : sourates de protection et toutes les autres.</span></span></button>'}
+function learnCta(){return '<button class="card" style="width:100%;text-align:left;display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:14px 16px;border:2px solid var(--gold)" data-a="nav" data-t="quran" data-s="learn"><span aria-hidden="true" style="font-size:30px">🎓</span><span><b style="font-family:var(--serif);font-size:18px">Apprendre le Coran</b><br><span class="muted" style="font-size:14px">Écouter, répéter et retenir : sourates de protection et toutes les autres.</span><span id="q-nrec" class="muted" style="font-size:14px;display:block;margin-top:2px">'+(QRECS?'Au choix : '+QRECS.length+' récitants.':'')+'</span></span></button>'}
 function learnRow(sn,f,t,title,sub){
   var mm=memHas(sn,f,t),ac=acqCount(sn,f,t);if(mm)sub+=' · ✓ Appris par cœur';else if(ac)sub+=' · '+ac+' sur '+(t-f+1)+' versets acquis';
   return '<button class="card" style="width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;padding:12px 16px'+(mm?';border:2px solid var(--gold)':'')+'" data-a="learn-open" data-s="'+sn+'" data-f="'+f+'" data-t="'+t+'"><span><b style="font-family:var(--serif);font-size:17px">'+esc(title)+'</b><br><span class="muted" style="font-size:14px">'+esc(sub)+'</span></span><span aria-hidden="true" style="font-size:20px">›</span></button>';
