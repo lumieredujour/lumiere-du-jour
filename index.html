@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FBF8F1">
-<meta name="description" content="Lumière du jour : votre planificateur musulman. Prières, invocations, Coran, agenda.">
+<meta name="description" content="La quête d’un cœur : votre planificateur musulman. Prières, invocations, Coran, agenda.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Lumière du jour">
-<title>Lumière du jour</title>
+<meta name="apple-mobile-web-app-title" content="La quête d’un cœur">
+<title>La quête d’un cœur</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Figtree:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
@@ -329,7 +329,7 @@ textarea.field{min-height:88px;resize:vertical}
 .dcnt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0}.dcnt b{width:100%;font-size:14px}.dcnt small{width:100%;color:var(--muted,#777);font-size:12px}.dcbtn{min-width:120px;min-height:52px;padding:10px 18px;border-radius:26px;border:2px solid var(--accent);background:transparent;color:var(--ink);font:inherit;font-size:18px;font-weight:700;cursor:pointer}.dcbtn:active{transform:scale(.97)}.dcbtn.full{background:#2e7d5b;border-color:#2e7d5b;color:#fff}
 </style>
 
-<div class="topbar"><button class="mbtn bback" id="bback" aria-label="Retour" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Retour</span></button><button class="mbtn" id="mbtn" aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><span class="mtitle">Lumière du jour</span></div>
+<div class="topbar"><button class="mbtn bback" id="bback" aria-label="Retour" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Retour</span></button><button class="mbtn" id="mbtn" aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><span class="mtitle">La quête d’un cœur</span></div>
 <div class="mveil" id="mveil"></div>
 <nav class="mdrawer" id="mdrawer" aria-label="Menu principal"></nav>
 <main class="app" id="app"></main>
@@ -1091,7 +1091,7 @@ function ptCard(){
   if(V.ptadj){var an0='',av=(S.pt.adj&&S.pt.adj[V.ptadj])||0;PT_NAMES.forEach(function(x){if(x[0]===V.ptadj)an0=x[1]});h+='<div class="ptq"><div class="ptqt">Heure de '+esc(an0)+' dans ma mosquée</div><div class="ptqr"><button class="icon-btn" data-a="pt-adj" data-q="1" data-id="'+V.ptadj+'" data-n="-1" aria-label="Une minute de moins pour '+esc(an0)+'">−</button><b>'+ptFmt(r[V.ptadj])+'</b><button class="icon-btn" data-a="pt-adj" data-q="1" data-id="'+V.ptadj+'" data-n="1" aria-label="Une minute de plus pour '+esc(an0)+'">+</button></div><p class="muted" style="margin:6px 0 0;font-size:13px">Touchez − ou + pour corriger l’heure, une minute à la fois ('+(av>0?'+':'')+av+' min). Ça reste valable tous les jours.</p>'+(av?'<button class="btn ghost" style="margin-top:6px" data-a="pt-adj" data-q="1" data-id="'+V.ptadj+'" data-n="'+(-av)+'">Remettre l’heure calculée</button>':'')+'</div>'}
   var anyAdj=['fajr','dhuhr','asr','maghrib','isha'].some(function(id){return S.pt.adj&&S.pt.adj[id]});
   h+='<p class="muted" style="margin:10px 0 0;font-size:13px">'+(anyAdj?'Ajustées selon vos réglages. ':'')+'Heures calculées pour la date affichée. Elles peuvent différer de quelques minutes de celles de votre mosquée : touchez une prière pour corriger l’heure avec − et +.</p>';
-  h+='<p class="muted" style="margin:8px 0 0;font-size:13px"><b>L’adhan ne sonne pas tout seul.</b> Lumière du jour vous montre les heures de prière et vous laisse écouter l’adhan quand vous le souhaitez. Pour qu’il retentisse à l’heure, même téléphone verrouillé, utilisez aussi une appli d’adhan sur votre téléphone.</p>';
+  h+='<p class="muted" style="margin:8px 0 0;font-size:13px"><b>L’adhan ne sonne pas tout seul.</b> La quête d’un cœur vous montre les heures de prière et vous laisse écouter l’adhan quand vous le souhaitez. Pour qu’il retentisse à l’heure, même téléphone verrouillé, utilisez aussi une appli d’adhan sur votre téléphone.</p>';
   h+='<div style="margin-top:10px"><button class="btn ghost" data-a="pt-open" aria-expanded="'+open+'">'+gearI(17)+(V.ptopen?'Fermer les réglages':(S.pt.set?'Changer de ville ou de méthode':'Choisir ma ville'))+'</button></div>';var adhanH='<details class="hp-q" style="margin-top:10px"><summary>Écouter l’adhan</summary><div><p class="muted" style="margin:0 0 8px;font-size:13px">Pour chaque prière, choisissez la voix que vous préférez, puis touchez la flèche pour écouter. Votre choix est gardé. L’adhan se joue quand vous appuyez : il ne sonne pas tout seul à l’heure de la prière. Les crédits sont dans Plus, puis Aide.</p>'+[['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha']].map(function(p){var cur=adhanVoice(p[0]);return '<div style="margin:14px 0 0"><b style="font-size:15px">'+p[1]+'</b><div style="display:flex;gap:6px;margin-top:6px">'+[1,2].map(function(n){return '<button class="btn'+(cur===n?'':' ghost')+'" data-a="adhan-sel" data-id="'+p[0]+'" data-v="'+n+'" aria-pressed="'+(cur===n)+'" style="flex:1;padding:0 4px">'+(cur===n?'✓ ':'')+'Voix '+n+'</button>'}).join('')+'<button class="btn ghost" data-a="adhan-play" data-id="'+p[0]+'" style="flex:1;padding:0 4px">▶ Écouter</button></div></div>'}).join('')+'<p class="muted" style="margin:12px 0 0;font-size:13px">Pour Fajr, l’adhan a une phrase en plus. Il sera ajouté quand les enregistrements auront été vérifiés par une personne qui connaît bien.</p></div></details>';
   if(open){
     h+='<div class="stack" style="margin-top:12px"><label class="sub" for="pt-city" style="margin:0">Ville</label><select id="pt-city" class="field" data-f="ptcity">'+
@@ -1116,11 +1116,11 @@ function quickCard(){
   var L=[['istikhara','Istikhara (prière de consultation)'],['yunus','Dou’a de Yunus'],['rabi','Le Coran, printemps du cœur'],['hamm','Tristesse et soucis'],['karb','Détresse'],['yahayy','Ya Hayyu ya Qayyum'],['moussa','Examen ou entretien'],['ibrahim','Salutations sur le Prophète ﷺ'],['tachahhoud','Tachahhoud']];
   return '<section class="card"><h2>Accès rapide</h2><p class="muted" style="margin:0 0 10px">Les invocations pour les moments importants.</p><div class="chips" style="margin:0">'+L.map(function(x){return '<button class="chip" data-a="read-dua" data-id="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><button class="btn ghost" data-a="open-notes" style="margin-top:12px;width:100%">Ajouter une note personnelle</button><button class="btn ghost" data-a="goto" data-t="more" data-s="help" style="margin-top:8px;width:100%">Comment utiliser l’appli ?</button></section>';
 }
-function brandLine(){return '<div class="brand"><span class="brand-n">Lumière du jour</span><span class="brand-t">Se rapprocher d’Allah, jour après jour</span></div>'}
+function brandLine(){return '<div class="brand"><span class="brand-n">La quête d’un cœur</span><span class="brand-t">Votre journée de foi</span></div>'}
 function welcomeHidden(){try{return localStorage.getItem('ldj_welcome_hide')==='1'}catch(e){return false}}
 function welcomeCard(){
   if(welcomeHidden()||V.date!==todayKey())return '';
-  return '<section class="card remind"><h2 style="margin:0 0 6px">Bienvenue dans Lumière du jour</h2><p class="muted" style="margin:0 0 10px">Votre coin à vous, pour tout noter et garder au même endroit votre rituel de chaque jour. En haut à gauche, le bouton <b>Menu</b> ouvre toutes les rubriques. En bas, voici à quoi servent les boutons :</p><div class="muted" style="margin:0 0 12px;line-height:1.55"><div><b>Accueil</b> : votre journée (prières, habitudes, gratitude).</div><div><b>Coran</b> : votre plan de lecture et vos notes.</div><div><b>Invocations</b> : la bibliothèque et les Noms d’Allah.</div><div><b>Jeûne</b> : vos jours de jeûne et le Ramadan.</div><div><b>Sadaqa</b> : ce que vous donnez et vos projets de foi.</div><div><b>Plus</b> : Agenda, Planning, Notes, Bilan, Habitudes, Progrès, Réglages et Aide.</div></div><button class="btn" data-a="goto" data-t="more" data-s="help" style="width:100%">Comment utiliser l’appli ?</button><div class="remb" style="margin-top:8px"><span></span><button class="link" data-a="welcome-hide" style="margin-top:0">Je connais, masquer</button></div></section>';
+  return '<section class="card remind"><h2 style="margin:0 0 6px">Bienvenue dans La quête d’un cœur</h2><p class="muted" style="margin:0 0 10px">Votre coin à vous, pour tout noter et garder au même endroit votre rituel de chaque jour. En haut à gauche, le bouton <b>Menu</b> ouvre toutes les rubriques. En bas, voici à quoi servent les boutons :</p><div class="muted" style="margin:0 0 12px;line-height:1.55"><div><b>Accueil</b> : votre journée (prières, habitudes, gratitude).</div><div><b>Coran</b> : votre plan de lecture et vos notes.</div><div><b>Invocations</b> : la bibliothèque et les Noms d’Allah.</div><div><b>Jeûne</b> : vos jours de jeûne et le Ramadan.</div><div><b>Sadaqa</b> : ce que vous donnez et vos projets de foi.</div><div><b>Plus</b> : Agenda, Planning, Notes, Bilan, Habitudes, Progrès, Réglages et Aide.</div></div><button class="btn" data-a="goto" data-t="more" data-s="help" style="width:100%">Comment utiliser l’appli ?</button><div class="remb" style="margin-top:8px"><span></span><button class="link" data-a="welcome-hide" style="margin-top:0">Je connais, masquer</button></div></section>';
 }
 function resumeBtn(){
   var c=S.quran.cur,x=c.s?SURAHS[c.s-1]:null;
@@ -1863,7 +1863,7 @@ function qPlay(){
     a.addEventListener('ended',function(){var en=QPL&&QPL.n;if(en>=1&&en<=114&&!qsEntry(en).r){qsSet(en,'r',true);persist()}qAudioStop()});
     a.addEventListener('error',function(){if(QA!==a)return;qAudioStop();QPL={n:n,err:'La récitation n’a pas pu être lue. Vérifiez votre connexion.'};qPlayUi();QPL=null});
     qShowPlaying(v0);
-    try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:SURAHS[n-1][1],artist:QPL.rname,album:'Lumière du jour'});navigator.mediaSession.setActionHandler('play',function(){if(QA)QA.play()});navigator.mediaSession.setActionHandler('pause',function(){if(QA)QA.pause()})}}catch(x){}
+    try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:SURAHS[n-1][1],artist:QPL.rname,album:'La quête d’un cœur'});navigator.mediaSession.setActionHandler('play',function(){if(QA)QA.play()});navigator.mediaSession.setActionHandler('pause',function(){if(QA)QA.pause()})}}catch(x){}
     a.play().catch(function(){if(QA===a){qErr('Touchez ▶ pour lancer la récitation.')}});
   });
 }
@@ -1953,7 +1953,7 @@ function qlGo(){
         q.gt=setTimeout(function(){if(QPL===q&&QA===au&&!q.paused&&q.next!=null){var k2=q.next;q.next=null;qlItem(k2)}},500);
       }
     },50);
-    try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:SURAHS[n-1][1]+' · verset '+a+(b>a?' à '+b:''),artist:QPL.rname,album:'Lumière du jour'})}}catch(x){}
+    try{if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:SURAHS[n-1][1]+' · verset '+a+(b>a?' à '+b:''),artist:QPL.rname,album:'La quête d’un cœur'})}}catch(x){}
     qlItem(0);
   });
 }
@@ -3114,9 +3114,9 @@ function trialPreview(){
   var k=V.proPrev||'start',tabs=[['start','Début'],['mid','Pendant'],['end','Fin'],['lock','Fonction Pro']];
   var h='<div class="sub" style="margin:16px 0 6px">Aperçus de l’essai gratuit de 7 jours</div><div class="chips" style="margin:0 0 10px">'+tabs.map(function(t){return '<button class="chip'+(k===t[0]?' on':'')+'" data-a="pro-prev" data-v="'+t[0]+'" aria-pressed="'+(k===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>';
   var body='';
-  if(k==='start')body='<div class="mock"><h3>Bienvenue dans Lumière du jour Pro</h3><p>Profite de <b>7 jours gratuits</b> pour tout essayer. À la fin, vous choisissez : continuer en Pro, ou garder la version gratuite.</p><button class="btn" disabled style="width:100%">Commencer mes 7 jours</button><p class="muted" style="margin:8px 0 0;font-size:13px">Vous gardez toujours l’essentiel gratuitement.</p></div>';
+  if(k==='start')body='<div class="mock"><h3>Bienvenue dans La quête d’un cœur Pro</h3><p>Profite de <b>7 jours gratuits</b> pour tout essayer. À la fin, vous choisissez : continuer en Pro, ou garder la version gratuite.</p><button class="btn" disabled style="width:100%">Commencer mes 7 jours</button><p class="muted" style="margin:8px 0 0;font-size:13px">Vous gardez toujours l’essentiel gratuitement.</p></div>';
   else if(k==='mid')body='<div class="mock slim"><div class="slimr"><b>Essai Pro</b><span>Il vous reste 5 jours</span></div><div class="bar"><i style="width:29%"></i></div><button class="link" disabled style="margin:6px 0 0">Voir les offres</button></div><p class="muted" style="font-size:13px;margin:8px 0 0">Ce petit bandeau reste discret en haut de l’accueil pendant l’essai.</p>';
-  else if(k==='end')body='<div class="mock"><h3>Ton essai est terminé</h3><p>Merci d’avoir essayé Lumière du jour Pro. Tu gardes toute la version gratuite. Pour retrouver le Pro :</p><div class="offers"><div class="offer"><span>Mensuel</span><b>Prix à définir</b></div><div class="offer best"><span>Annuel</span><b>Prix à définir</b><small>Le plus avantageux</small></div></div><button class="btn" disabled style="width:100%;margin-top:10px">Choisir mon offre</button><button class="link" disabled style="margin-top:6px">Continuer avec la version gratuite</button></div>';
+  else if(k==='end')body='<div class="mock"><h3>Ton essai est terminé</h3><p>Merci d’avoir essayé La quête d’un cœur Pro. Tu gardes toute la version gratuite. Pour retrouver le Pro :</p><div class="offers"><div class="offer"><span>Mensuel</span><b>Prix à définir</b></div><div class="offer best"><span>Annuel</span><b>Prix à définir</b><small>Le plus avantageux</small></div></div><button class="btn" disabled style="width:100%;margin-top:10px">Choisir mon offre</button><button class="link" disabled style="margin-top:6px">Continuer avec la version gratuite</button></div>';
   else body='<div class="mock"><div class="blur"><b>Mon bilan de la semaine</b><div class="bar"><i style="width:70%"></i></div><div class="bar"><i style="width:45%"></i></div><div class="bar"><i style="width:85%"></i></div></div><div class="lockc"><svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Fonction Pro</b><span>Débloquez votre bilan détaillé.</span><button class="btn" disabled>Essayer 7 jours gratuits</button></div></div>';
   return h+body+'<p class="muted" style="margin:10px 0 0;font-size:13px">Ce sont des maquettes de démonstration : les boutons ne font rien, et aucun paiement n’existe encore.</p>';
 }
@@ -3124,7 +3124,7 @@ function proCard(){
   var lock='<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   var free=['Heures de prière de votre ville','Suivi des 5 prières','Compteur de dhikr (33 fois…)','Invocations du matin et du soir'];
   var pro=['Agenda et historique de vos journées','Bilan et progrès détaillés','Planning de lecture du Coran','Index des 114 sourates','Invocations selon votre situation (istikhara, tristesse, examen…)','Notes, pense-bête et carnet d’invocations','Planificateur de tâches','Thèmes de couleurs','Connexion et sauvegarde sur tous vos appareils (à venir)'];
-  return '<section class="card pro"><div class="prot"><h2 style="margin:0">Lumière du jour Pro</h2><span class="badge">Bientôt</span></div><p class="muted" style="margin:6px 0 12px">Aperçu de ce que pourrait être l’offre. Pour l’instant, rien n’est verrouillé : tout est ouvert pendant la version d’essai.</p>'+
+  return '<section class="card pro"><div class="prot"><h2 style="margin:0">La quête d’un cœur Pro</h2><span class="badge">Bientôt</span></div><p class="muted" style="margin:6px 0 12px">Aperçu de ce que pourrait être l’offre. Pour l’instant, rien n’est verrouillé : tout est ouvert pendant la version d’essai.</p>'+
     '<div class="sub" style="margin:0 0 6px">Gratuit pour toujours</div><ul class="pl">'+free.map(function(x){return '<li><span class="ok">✓</span>'+esc(x)+'</li>'}).join('')+'</ul>'+
     '<div class="sub" style="margin:12px 0 6px">Avec Pro</div><ul class="pl">'+pro.map(function(x){return '<li>'+lock+esc(x)+'</li>'}).join('')+'</ul>'+
     '<p class="muted" style="margin:12px 0 0;font-size:13px">Ce partage est une proposition : on le décidera ensemble avant la mise en vente.</p>'+trialPreview()+'</section>';
@@ -3264,7 +3264,7 @@ function hpQ(q,a){return '<details class="hp-q"><summary>'+q+'</summary><div>'+a
 function viewHelp(){
   var h='';
   /* 1. Présentation */
-  h+='<section class="card"><h2>Bienvenue dans Lumière du jour</h2><p class="muted" style="margin:0 0 10px">Une application douce et simple pour vous accompagner dans votre rituel de chaque jour, avec Allah au centre. Elle s’adresse aux femmes comme aux hommes.</p><p class="muted" style="margin:0">Voici ce que vous y trouvez. Touchez un bouton pour aller directement à l’endroit dont on parle.</p></section>';
+  h+='<section class="card"><h2>Bienvenue dans La quête d’un cœur</h2><p class="muted" style="margin:0 0 10px">Une application douce et simple pour vous accompagner dans votre rituel de chaque jour, avec Allah au centre. Elle s’adresse aux femmes comme aux hommes.</p><p class="muted" style="margin:0">Voici ce que vous y trouvez. Touchez un bouton pour aller directement à l’endroit dont on parle.</p></section>';
   h+='<section class="card"><h2>Ce que vous y trouvez</h2>'+
     hpRow('Accueil : votre journée','Vos cinq prières à toucher quand elles sont faites, avec les prières en plus. Les heures de prière de votre ville. Votre intention du jour, vos habitudes, votre dhikr, votre gratitude, et ce que vous ressentez autour de la prière. Les invocations à ne pas oublier et votre planning du jour.','today','','Aller à l’Accueil')+
     hpRow('Coran','Un plan de lecture, le suivi de votre sourate en cours, la liste des 114 sourates et vos notes sourate par sourate.','quran','plan','Aller au Coran')+
@@ -3282,7 +3282,7 @@ function viewHelp(){
   /* 2. Pourquoi */
   h+='<section class="card"><h2>Pourquoi cette application ?</h2>'+
     '<p class="hp-why"><b>Au milieu de tout ce que la vie vous demande, vous méritez aussi un espace pour nourrir votre cœur et votre foi.</b></p>'+
-    '<p class="hp-why">C’est avec beaucoup d’amour que j’ai créé Lumière du jour, votre petit refuge spirituel.</p>'+
+    '<p class="hp-why">C’est avec beaucoup d’amour que j’ai créé La quête d’un cœur, votre petit refuge spirituel.</p>'+
     '<p class="hp-why">Un véritable coin à vous, où réunir vos prières, vos invocations, vos habitudes, vos pensées et vos projets. Un espace qui vous ressemble et qui vous accompagne, sans pression ni jugement.</p>'+
     '<p class="hp-why">Parce que les journées se suivent mais ne se ressemblent pas, chacun avance à son propre rythme.</p>'+
     '<p class="hp-why">Mon souhait est que cette application vous accompagne chaque jour, avec douceur, sur votre chemin vers Allah.</p>'+
@@ -4467,7 +4467,7 @@ function authDraw(){
     h+='<h1 id="au-t">Deux versions trouvées</h1><p class="au-sub">Votre compte et ce téléphone ont chacun des données différentes. Laquelle voulez-vous garder ?</p><div class="au-card"><button class="btn au-go" style="margin-top:0" data-au="use-cloud">Utiliser celles de mon compte</button><button class="btn ghost au-go" data-au="use-local">Garder celles de ce téléphone</button><p class="au-fine" style="margin:12px 0 0">L’autre version sera remplacée. Si vous hésitez, gardez celles de votre compte.</p></div></div>';
     el.innerHTML=h;return;
   }
-  h+='<h1 id="au-t">Lumière du jour</h1><p class="au-sub">'+(m==='newpw'?'Choisissez un nouveau mot de passe.':m==='reset'?'Retrouvez l’accès à votre compte.':m==='check'?'Presque terminé.':'Votre rituel quotidien, avec douceur.')+'</p><div class="au-card">';
+  h+='<h1 id="au-t">La quête d’un cœur</h1><p class="au-sub">'+(m==='newpw'?'Choisissez un nouveau mot de passe.':m==='reset'?'Retrouvez l’accès à votre compte.':m==='check'?'Presque terminé.':'Votre journée de foi.')+'</p><div class="au-card">';
   if(m==='check'){
     h+='<p class="au-big">Vérifiez votre boîte mail</p><p>Nous avons envoyé un message à <b>'+esc(AUV.email)+'</b>. Touchez le lien dedans pour confirmer votre adresse, puis revenez ici.</p><p class="muted" style="font-size:14px">Vous ne le voyez pas ? Regardez dans les courriers indésirables.</p><button class="btn au-go" data-au="mode" data-v="in">J’ai confirmé, me connecter</button>';
   }else if(m==='newpw'){
